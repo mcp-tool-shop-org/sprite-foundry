@@ -88,7 +88,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "pipeline",
-      "qualifyingSourceCommits": 6,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     },
     {
@@ -120,7 +120,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "render-lab",
-      "qualifyingSourceCommits": 2,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -177,13 +177,8 @@
     "files": [
       {
         "commits": 12,
-        "lines": 137,
+        "lines": 135,
         "path": ".github/workflows/ci.yml"
-      },
-      {
-        "commits": 1,
-        "lines": 8,
-        "path": ".github/workflows/pages.yml"
       },
       {
         "commits": 2,
@@ -287,12 +282,7 @@
       },
       {
         "commits": 1,
-        "lines": 160,
-        "path": "HUNYUAN3D-HANDOFF.md"
-      },
-      {
-        "commits": 5,
-        "lines": 308,
+        "lines": 2,
         "path": "OPTION-A-ROADMAP.md"
       },
       {
@@ -346,13 +336,13 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 2,
-        "lines": 222,
+        "commits": 1,
+        "lines": 2,
         "path": "STYLE-LAB-HANDOFF.md"
       },
       {
-        "commits": 5,
-        "lines": 190,
+        "commits": 6,
+        "lines": 197,
         "path": "atlas/README.md"
       },
       {
@@ -361,18 +351,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 5,
-        "lines": 629,
+        "commits": 6,
+        "lines": 655,
         "path": "atlas/page.json"
       },
       {
-        "commits": 5,
-        "lines": 3670,
+        "commits": 6,
+        "lines": 3704,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 5,
-        "lines": 6453,
+        "commits": 6,
+        "lines": 6461,
         "path": "atlas/structure.json"
       },
       {
@@ -411,8 +401,8 @@
         "path": "foundry/mechanical.py"
       },
       {
-        "commits": 3,
-        "lines": 108,
+        "commits": 2,
+        "lines": 100,
         "path": "game/godot/render-lab/scripts/auto_lab.gd"
       },
       {
@@ -426,104 +416,24 @@
         "path": "game/godot/render-lab/scripts/pack_viewer_launcher.gd"
       },
       {
-        "commits": 1,
-        "lines": 227,
-        "path": "pipeline/blender_rotate.py"
-      },
-      {
-        "commits": 1,
-        "lines": 16,
-        "path": "pipeline/chars/claude_opus.json"
-      },
-      {
-        "commits": 1,
-        "lines": 7,
-        "path": "pipeline/chars/h3d_armored_knight.json"
-      },
-      {
-        "commits": 1,
-        "lines": 9,
-        "path": "pipeline/chars/h3d_dire_wolf.json"
-      },
-      {
-        "commits": 1,
-        "lines": 7,
-        "path": "pipeline/chars/h3d_knight_battleaxe.json"
-      },
-      {
-        "commits": 1,
-        "lines": 7,
-        "path": "pipeline/chars/h3d_knight_bow.json"
-      },
-      {
-        "commits": 1,
-        "lines": 7,
-        "path": "pipeline/chars/h3d_knight_dual_daggers.json"
-      },
-      {
-        "commits": 1,
-        "lines": 7,
-        "path": "pipeline/chars/h3d_knight_greatsword.json"
-      },
-      {
-        "commits": 1,
-        "lines": 7,
-        "path": "pipeline/chars/h3d_knight_hammer.json"
-      },
-      {
-        "commits": 1,
-        "lines": 7,
-        "path": "pipeline/chars/h3d_knight_sword_shield.json"
-      },
-      {
-        "commits": 1,
-        "lines": 7,
-        "path": "pipeline/chars/h3d_moth_shaman.json"
-      },
-      {
-        "commits": 1,
-        "lines": 9,
-        "path": "pipeline/chars/h3d_scorpion_beast.json"
-      },
-      {
-        "commits": 1,
-        "lines": 7,
-        "path": "pipeline/chars/h3d_spear_lancer.json"
-      },
-      {
-        "commits": 1,
-        "lines": 9,
-        "path": "pipeline/chars/h3d_winged_demon.json"
-      },
-      {
         "commits": 2,
         "lines": 290,
         "path": "pipeline/foundry_finish.py"
       },
       {
-        "commits": 4,
-        "lines": 361,
+        "commits": 3,
+        "lines": 320,
         "path": "pipeline/foundry_gen.py"
       },
       {
-        "commits": 3,
-        "lines": 937,
+        "commits": 2,
+        "lines": 226,
         "path": "pipeline/foundry_gen_iterative.py"
       },
       {
         "commits": 2,
         "lines": 370,
         "path": "pipeline/foundry_gen_morph.py"
-      },
-      {
-        "commits": 2,
-        "lines": 465,
-        "path": "pipeline/foundry_gen_turnaround.py"
-      },
-      {
-        "commits": 1,
-        "lines": 395,
-        "path": "pipeline/foundry_gen_zero123.py"
       },
       {
         "commits": 3,
@@ -536,29 +446,19 @@
         "path": "pipeline/foundry_maps.py"
       },
       {
-        "commits": 1,
-        "lines": 175,
-        "path": "pipeline/prep_hunyuan3d_input.py"
-      },
-      {
-        "commits": 3,
-        "lines": 338,
+        "commits": 2,
+        "lines": 124,
         "path": "pipeline/render_mesh_views.py"
       },
       {
-        "commits": 3,
-        "lines": 493,
+        "commits": 2,
+        "lines": 392,
         "path": "pipeline/test_hunyuan3d_shape.py"
       },
       {
-        "commits": 3,
-        "lines": 408,
+        "commits": 2,
+        "lines": 324,
         "path": "pipeline/test_hunyuan3d_texture.py"
-      },
-      {
-        "commits": 1,
-        "lines": 200,
-        "path": "pipeline/zero123_direct.py"
       },
       {
         "commits": 1,
@@ -566,8 +466,8 @@
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 3,
-        "lines": 5726,
+        "commits": 4,
+        "lines": 8017,
         "path": "site/package-lock.json"
       },
       {
@@ -656,9 +556,17 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-11-11T22:43:14.665Z",
+  "generatedAt": "2026-12-05T18:22:44.990Z",
   "generatedFrom": {
-    "commit": "9f0f3f75dce79d638f9ad2e6ae0b73cf015edaac"
+    "commit": "3d94fda271cf6a289f2ae4335f14f9b31787272a"
+  },
+  "packageImports": {
+    "filesWithLeftOutImports": 0,
+    "importSitesNotPackageNames": 0,
+    "importSitesPackageInternal": 0,
+    "importSitesResolvedInRepository": 0,
+    "namesLeftOut": {},
+    "namesLeftOutOmitted": 0
   },
   "pairs": [],
   "parameters": {
@@ -671,16 +579,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-10-01T13:34:00-07:00",
+    "headDate": "2026-12-01T06:01:34-05:00",
     "inScopeFiles": 208,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 27,
+    "qualifyingCommits": 22,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-04-04T20:34:00.000Z",
+    "since": "2026-06-04T11:01:34.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
