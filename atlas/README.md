@@ -1,14 +1,14 @@
 # sprite-foundry: how it works
 
-Mapped at 2026-11-11 from commit 9f0f3f7 by Atlas 1.26.0.
+Mapped at 2026-12-05 from commit 3d94fda by Atlas 1.28.0.
 
 ## What this is
 
 10 parts, mostly Python (65 files), GDScript (4), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 3 doors; the busiest is CI, which reaches 4 parts. It deploys a site to GitHub Pages. People run the Godot project.
 
-## What changed since 2026-10-01 (571f7a0)
+## What changed since 2026-11-11 (9f0f3f7)
 
-Nothing structural changed since 2026-10-01; 2 files changed content.
+Nothing structural changed since 2026-11-11; 2 files changed content.
 
 ## What comes in
 
@@ -68,7 +68,7 @@ These are candidates from names and call order, not a judgement.
 
 ## Hand-authored
 
-People write .github/, pipeline/chars/, the repository root and site/; 15 writes with paths built at run time may land here.
+People write .github/, the repository root and site/. The data in pipeline/chars/ is written by no code this map names; 15 writes with paths built at run time may land here.
 
 ## Where to start
 
