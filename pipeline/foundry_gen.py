@@ -476,7 +476,7 @@ def generate_and_register(config: dict):
     print(f"\n  Generated {len(generated_dirs)}/8 directions")
 
     # ── Registry Integration ────────────────────────────
-    print(f"\n--- Registering in foundry ---")
+    print("\n--- Registering in foundry ---")
 
     # Register run
     foundry_cmd(
@@ -514,7 +514,7 @@ def generate_and_register(config: dict):
     # pollute gate results and drift reports with false failures).
 
     # Run mechanical gates
-    print(f"\n--- Running mechanical gates ---")
+    print("\n--- Running mechanical gates ---")
     foundry_cmd("check", run_id)
 
     print(f"\n{'=' * 60}")

@@ -12,7 +12,6 @@ built across two distinct rows (A -> B -> A), which the CHECK permits and which
 only the runtime visited-set guard can catch.
 """
 
-import sqlite3
 
 import pytest
 

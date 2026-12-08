@@ -4,11 +4,15 @@
 
 | Version | Supported |
 |---------|-----------|
+| 1.2.x   | Yes       |
 | 1.0.x   | Yes       |
 
 ## Reporting a Vulnerability
 
-Email: **64996768+mcp-tool-shop@users.noreply.github.com**
+Please report security vulnerabilities privately through GitHub Security Advisories:
+
+- **GitHub Security Advisories (preferred):** https://github.com/mcp-tool-shop-org/sprite-foundry/security/advisories/new
+- **Email:** **64996768+mcp-tool-shop@users.noreply.github.com**
 
 Include:
 - Description of the vulnerability

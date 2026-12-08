@@ -651,10 +651,10 @@ def cmd_status(args):
             print(f"  [{r['phase']:14s}] {r['subject']:12s}  {r['run_id']}")
             print(f"                   -> {r['next_cmd']}")
     else:
-        print(f"\n  No actions pending. All runs complete or failed.")
+        print("\n  No actions pending. All runs complete or failed.")
 
     # ── Run Summary ───────────────────────────────────────
-    print(f"\n--- RUNS ---")
+    print("\n--- RUNS ---")
     for r in run_data:
         finish_str = f"{r['finish_dirs']}/8"
         fail_str = f"  FAIL:{r['terminal_fails']}" if r['terminal_fails'] else ""
@@ -677,7 +677,7 @@ def cmd_status(args):
         all_rejects.extend(r["reject_codes"])
 
     if all_rejects:
-        print(f"\n--- REJECT CODES ---")
+        print("\n--- REJECT CODES ---")
         # Aggregate across runs
         code_totals = {}
         for rc in all_rejects:
@@ -704,7 +704,7 @@ def cmd_status(args):
 
     yield_pct = f"{100 * total_finish / max(total_attempts, 1):.0f}%"
 
-    print(f"\n--- YIELD ---")
+    print("\n--- YIELD ---")
     print(f"  Subjects: {total_subjects}  Runs: {total_runs}  Attempts: {total_attempts}")
     print(f"  Finish-accepted: {total_finish}  Rejects: {total_fails}  Reviews: {total_reviews}")
     print(f"  Captures: {total_captures}  Yield: {total_finish}/{total_attempts} ({yield_pct})")
@@ -911,7 +911,7 @@ def cmd_winner(args):
 
     # Verbose: show explanations
     if args.verbose:
-        print(f"\n--- Explanations ---")
+        print("\n--- Explanations ---")
         for w in winners:
             print(f"\n  {w['direction']}:")
             print(f"    {w['explanation']}")
@@ -936,36 +936,36 @@ def cmd_drift(args):
     print(f"{'=' * 70}")
 
     # State distribution
-    print(f"\n--- State Distribution ---")
+    print("\n--- State Distribution ---")
     for s in summary["state_distribution"]:
         print(f"  {s['state']:24s}  {s['cnt']}")
 
     # Pass rates
     if summary["pass_rates"]:
-        print(f"\n--- Pass Rate by Stage ---")
+        print("\n--- Pass Rate by Stage ---")
         for pr in summary["pass_rates"]:
             print(f"  {pr['review_type']:14s}  {pr['passes']} pass / {pr['failures']} fail  ({pr['pass_rate']})")
 
     # Top reject codes
     if summary["top_reject_codes"]:
-        print(f"\n--- Top Reject Codes ---")
+        print("\n--- Top Reject Codes ---")
         for rc in summary["top_reject_codes"]:
             print(f"  {rc['code']:36s}  {rc['cnt']}x")
 
     # Top gate failures
     if summary["top_gate_failures"]:
-        print(f"\n--- Top Gate Failures ---")
+        print("\n--- Top Gate Failures ---")
         for gf in summary["top_gate_failures"]:
             print(f"  {gf['gate_name']:24s}  {gf['cnt']}x")
 
     # Regen reasons
     if summary["regen_reasons"]:
-        print(f"\n--- Regen Reasons ---")
+        print("\n--- Regen Reasons ---")
         for rr in summary["regen_reasons"]:
             print(f"  {rr['regen_reason']:36s}  {rr['cnt']}x")
 
     if not any([summary["top_reject_codes"], summary["top_gate_failures"], summary["regen_reasons"]]):
-        print(f"\n  No failures or regens recorded. Clean run.")
+        print("\n  No failures or regens recorded. Clean run.")
 
     conn.close()
 
@@ -992,7 +992,6 @@ def cmd_produce(args):
         conn.close()
         sys.exit(1)
 
-    subject_id = run["subject_id"]
     char_name = run["display_name"]
     start_time = _time.time()
 
@@ -1030,14 +1029,14 @@ def cmd_produce(args):
         return
 
     if not accepted and not finish_pending:
-        print(f"\n  No accepted attempts to produce. Run review-accept first.")
+        print("\n  No accepted attempts to produce. Run review-accept first.")
         conn.close()
         return
 
     conn.close()  # Close before subprocess calls
 
     # Step 1: Map derivation (skip if maps already exist)
-    print(f"\n--- Step 1: Map derivation ---")
+    print("\n--- Step 1: Map derivation ---")
     conn = db.init_db()
     needs_maps = False
     for a in accepted:
@@ -1061,7 +1060,7 @@ def cmd_produce(args):
             for line in result.stdout.strip().split("\n")[-5:]:
                 print(f"  {line}")
         if result.returncode != 0:
-            print(f"  Map derivation failed!")
+            print("  Map derivation failed!")
             if result.stderr:
                 print(f"  {result.stderr.strip()}")
             sys.exit(1)
@@ -1069,7 +1068,7 @@ def cmd_produce(args):
         print("  Maps already derived (skipping)")
 
     # Step 2: Finish captures (skip if already done)
-    print(f"\n--- Step 2: Finish captures ---")
+    print("\n--- Step 2: Finish captures ---")
     conn = db.init_db()
     needs_captures = False
     for a in accepted:
@@ -1093,7 +1092,7 @@ def cmd_produce(args):
             for line in result.stdout.strip().split("\n")[-8:]:
                 print(f"  {line}")
         if result.returncode != 0:
-            print(f"  Finish capture failed!")
+            print("  Finish capture failed!")
             if result.stderr:
                 print(f"  {result.stderr.strip()}")
             sys.exit(1)
@@ -1101,7 +1100,7 @@ def cmd_produce(args):
         print("  Finish captures already exist (skipping)")
 
     # Step 3: Verify final state
-    print(f"\n--- Result ---")
+    print("\n--- Result ---")
     conn = db.init_db()
     final = conn.execute(
         """SELECT state, COUNT(*) as c FROM attempts
@@ -1335,7 +1334,7 @@ def cmd_metrics(args):
         return
 
     print(f"\n{'=' * 70}")
-    print(f"THROUGHPUT METRICS")
+    print("THROUGHPUT METRICS")
     print(f"{'=' * 70}")
 
     total_attempts = 0
@@ -1418,7 +1417,7 @@ def cmd_metrics(args):
 
     # Global summary
     print(f"\n{'=' * 70}")
-    print(f"TOTALS")
+    print("TOTALS")
     print(f"{'=' * 70}")
     print(f"  Runs: {len(runs)}")
     print(f"  Attempts: {total_attempts}")
@@ -1483,7 +1482,7 @@ def cmd_export(args):
     export_root = db.FOUNDRY_ROOT / "exports" / subject_id / run_id
     if export_root.exists() and not args.overwrite:
         print(f"Error: export already exists at {export_root}")
-        print(f"  Use --overwrite to replace.")
+        print("  Use --overwrite to replace.")
         conn.close()
         sys.exit(1)
 
@@ -1573,7 +1572,7 @@ def cmd_export(args):
         dst = export_root / "preview" / "contact_sheet.png"
         shutil.copy2(contact_src, dst)
         file_checksums["preview/contact_sheet.png"] = hash_file(dst)
-        print(f"  [preview] contact_sheet.png  OK")
+        print("  [preview] contact_sheet.png  OK")
 
     # -- Gather provenance data --
     # Reject/regen counts for this run
@@ -1743,7 +1742,7 @@ def cmd_ship_check(args):
 
     checkable = [a for a in attempts if a["state"] == "generated"]
     if not checkable:
-        print(f"  No attempts in 'generated' state to check.")
+        print("  No attempts in 'generated' state to check.")
         conn.close()
         return
 
@@ -1815,7 +1814,7 @@ def cmd_ship_check(args):
     try:
         run_results = mechanical_ships.gate_ship_footprint_consistency(conn, args.run_id)
         if run_results:
-            print(f"\n  --- Run-level footprint consistency ---")
+            print("\n  --- Run-level footprint consistency ---")
             for gr in run_results:
                 status = "PASS" if gr["result"] == "pass" else "WARN"
                 print(f"  [{status}] {gr['gate_name']}: {gr['measured']}")
@@ -1911,7 +1910,7 @@ def cmd_ship_export(args):
 
     if not accepted_dirs:
         print(f"Error: run '{run_id}' has no accepted or finish_accepted attempts.")
-        print(f"  Ship export requires pixel-reviewed attempts (state='accepted').")
+        print("  Ship export requires pixel-reviewed attempts (state='accepted').")
         conn.close()
         sys.exit(1)
 
@@ -1923,7 +1922,7 @@ def cmd_ship_export(args):
     # Check if this state slot is already populated
     if state_dir.exists() and any(state_dir.iterdir()) and not args.overwrite:
         print(f"Error: state '{state}' already exported at {state_dir}")
-        print(f"  Use --overwrite to replace.")
+        print("  Use --overwrite to replace.")
         conn.close()
         sys.exit(1)
 

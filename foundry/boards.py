@@ -295,7 +295,6 @@ def generate_attempt_detail(conn, attempt_id: int, output_path: Path) -> Path:
     font_sm, font_md, font_lg = _fonts()
 
     # Collect data
-    artifacts = db.get_attempt_artifacts(conn, attempt_id)
     reviews = db.get_attempt_reviews(conn, attempt_id)
     lineage = db.get_attempt_lineage(conn, attempt_id)
     gate_results = db.get_attempt_gates(conn, attempt_id)
@@ -342,7 +341,6 @@ def generate_attempt_detail(conn, attempt_id: int, output_path: Path) -> Path:
     oy = 8
     draw.text((10, oy), f"ATTEMPT #{attempt_id}: {attempt['display_name']} - {attempt['direction']}", fill=ACCENT, font=font_lg)
     oy += 18
-    state_color = _state_color(attempt["state"])
     draw.text((10, oy), f"State: {attempt['state']}  |  Seed: {attempt['seed']}  |  Run: {attempt['run_id']}", fill=TEXT, font=font_sm)
     oy += 14
     if attempt["parent_attempt_id"]:

@@ -14,7 +14,6 @@ As a library:
 """
 
 import argparse
-import sys
 from pathlib import Path
 from PIL import Image
 
@@ -36,20 +35,18 @@ def pixelate_sprite(
     Returns:
         Path to the saved output file.
     """
-    img = Image.open(input_path)
+    if target_size <= 0:
+        raise ValueError(f"target_size must be positive, got {target_size}")
 
-    # Preserve alpha if present
-    if img.mode == "RGBA":
-        # Nearest-neighbor resize preserves hard pixel edges
-        result = img.resize((target_size, target_size), Image.NEAREST)
-    elif img.mode == "RGB":
-        result = img.resize((target_size, target_size), Image.NEAREST)
-    elif img.mode == "L":
-        # Grayscale (depth maps, masks)
-        result = img.resize((target_size, target_size), Image.NEAREST)
-    else:
-        # Convert to RGBA and resize
-        result = img.convert("RGBA").resize((target_size, target_size), Image.NEAREST)
+    with Image.open(input_path) as img:
+        orig_mode = img.mode
+        # Preserve alpha if present
+        if orig_mode in ("RGBA", "RGB", "L"):
+            # Nearest-neighbor resize preserves hard pixel edges
+            result = img.resize((target_size, target_size), Image.NEAREST)
+        else:
+            # Convert to RGBA and resize
+            result = img.convert("RGBA").resize((target_size, target_size), Image.NEAREST)
 
     # Optional palette reduction
     if palette_colors is not None and palette_colors > 0:
@@ -63,7 +60,7 @@ def pixelate_sprite(
             result.putalpha(alpha)
         else:
             quantized = result.quantize(colors=palette_colors, method=Image.Quantize.MEDIANCUT)
-            result = quantized.convert(img.mode)
+            result = quantized.convert(orig_mode)
 
     out = Path(output_path)
     out.parent.mkdir(parents=True, exist_ok=True)

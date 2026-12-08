@@ -49,14 +49,20 @@ def pick_patch_color(colors, lum, mask, percentile):
     lum: (N,) float array of per-sample luminance, same indexing as colors.
     mask: (N,) bool array selecting the candidate pool (e.g. non-skin/garment samples
         within the target band).
-    percentile: luminance percentile within the masked pool; only samples at or above
-        this percentile contribute (favors well-lit over creased/shadowed samples).
+    percentile: luminance percentile within the masked pool; only samples above
+        this percentile contribute (falling back to >= thresh when all samples share
+        the threshold luminance so uniform regions never yield NaN).
     Returns: (3,) float array — the median color of the selected samples, scaled by 255.
     """
     sel_colors = colors[mask]
+    if len(sel_colors) == 0:
+        raise ValueError("mask must select at least one sample")
     sel_lum = lum[mask]
     thresh = np.percentile(sel_lum, percentile)
-    return np.median(sel_colors[sel_lum > thresh], axis=0) * 255
+    bright = sel_colors[sel_lum > thresh]
+    if len(bright) == 0:
+        bright = sel_colors[sel_lum >= thresh]
+    return np.median(bright, axis=0) * 255
 
 
 def rasterize_and_dilate(px, py, faces, gap_face_mask, shape, iterations):
@@ -138,7 +144,8 @@ if __name__ == "__main__":
     print('gap faces:', len(gap_faces), '/', len(F), flush=True)
 
     pre_hit = np.zeros((H, W), dtype=bool)
-    tpx = px[gap_faces]; tpy = py[gap_faces]
+    tpx = px[gap_faces]
+    tpy = py[gap_faces]
     for i in range(len(gap_faces)):
         x0, x1 = tpx[i].min(), tpx[i].max()
         y0, y1 = tpy[i].min(), tpy[i].max()

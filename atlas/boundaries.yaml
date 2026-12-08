@@ -12,6 +12,10 @@ boundaries:
     globs:
       - foundry/**
     role: code
+  - name: fuzz
+    globs:
+      - fuzz/**
+    role: test
   - name: chars
     globs:
       - pipeline/chars/**
