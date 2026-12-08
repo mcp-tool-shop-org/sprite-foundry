@@ -18,6 +18,9 @@ foundry/foundry.db
 __pycache__/
 *.pyc
 *.pyo
+.venv/
+.pytest_cache/
+.ruff_cache/
 
 # Generated morph ref images (keep the generators, not the outputs)
 pipeline/morph_refs/*_depth/

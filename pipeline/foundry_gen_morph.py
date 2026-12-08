@@ -20,7 +20,7 @@ from pathlib import Path
 from urllib.error import URLError, HTTPError
 from urllib.request import urlopen, Request
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 import numpy as np
 
 COMFY_URL = "http://127.0.0.1:8188"
@@ -554,7 +554,7 @@ def generate_morph(config: dict, depth_refs_dir: Path,
     print(f"\n  Generated {len(generated_dirs)}/8 directions")
 
     # Registry
-    print(f"\n--- Registering in foundry ---")
+    print("\n--- Registering in foundry ---")
     foundry_cmd(
         "register-run", run_id,
         "--subject", subject_id,
@@ -583,7 +583,7 @@ def generate_morph(config: dict, depth_refs_dir: Path,
             "--artifacts", "pixel", str(pixel_path),
         )
 
-    print(f"\n--- Running mechanical gates ---")
+    print("\n--- Running mechanical gates ---")
     foundry_cmd("check", run_id)
 
     print(f"\n{'=' * 60}")

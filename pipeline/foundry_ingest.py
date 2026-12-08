@@ -97,7 +97,8 @@ def process_direction(
     artifacts: dict[str, Path] = {}
 
     # --- raw: keep the original render bytes as the run's raw source ---
-    raw_img = Image.open(src).convert("RGBA")
+    with Image.open(src) as _raw_src:
+        raw_img = _raw_src.convert("RGBA")
     raw_path = out_dir / f"{direction}_raw.png"
     raw_img.save(str(raw_path))
     artifacts["raw"] = raw_path
@@ -136,7 +137,8 @@ def process_direction(
         map_src = render_dir / f"{direction}_{kind}.png"
         if not map_src.exists():
             continue
-        map_img = Image.open(map_src)
+        with Image.open(map_src) as _map_src:
+            map_img = _map_src.copy()
         if box_result is not None:
             box, side = box_result
             aligned = apply_crop_box(map_img, box, side)
@@ -255,7 +257,7 @@ def ingest(
         )
 
     # --- Register the run via the foundry CLI's own command logic ---
-    print(f"\n--- Registering in foundry ---")
+    print("\n--- Registering in foundry ---")
     cli.cmd_register_run(
         _ns(
             run_id=run_id,
@@ -302,7 +304,7 @@ def ingest(
     print(f"\n{'=' * 60}")
     print(f"INGEST COMPLETE: {subject_id}")
     print(f"Run: {run_id}  ({len(DIRECTION_NAMES)} attempts in 'generated')")
-    print(f"Next steps:")
+    print("Next steps:")
     print(f"  python -m foundry check {run_id}")
     print(f"  python -m foundry review-show {run_id}")
     print(f"  python -m foundry produce {run_id}")

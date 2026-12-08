@@ -202,45 +202,44 @@ MIGRATIONS = {
 def init_db(db_path: Path = DB_PATH) -> sqlite3.Connection:
     """Initialize the database schema. Idempotent."""
     conn = get_connection(db_path)
-    conn.executescript(SCHEMA_SQL)
+    try:
+        conn.executescript(SCHEMA_SQL)
 
-    # Set schema version if not present
-    existing = conn.execute(
-        "SELECT value FROM meta WHERE key = 'schema_version'"
-    ).fetchone()
-    if not existing:
-        conn.execute(
-            "INSERT INTO meta (key, value) VALUES ('schema_version', ?)",
-            (str(SCHEMA_VERSION),),
-        )
-        conn.commit()
-        return conn
-
-    current_ver = int(existing["value"])
-    # Apply migrations in sequence inside a single transaction. Only advance
-    # schema_version when the corresponding migration actually runs — never
-    # stamp a new version onto an old physical schema.
-    while current_ver < SCHEMA_VERSION:
-        migration_fn = MIGRATIONS.get(current_ver)
-        if migration_fn is None:
-            raise RuntimeError(
-                f"No migration registered for schema version {current_ver} -> "
-                f"{current_ver + 1}; cannot safely upgrade to v{SCHEMA_VERSION}."
+        # Set schema version if not present
+        existing = conn.execute(
+            "SELECT value FROM meta WHERE key = 'schema_version'"
+        ).fetchone()
+        if not existing:
+            conn.execute(
+                "INSERT INTO meta (key, value) VALUES ('schema_version', ?)",
+                (str(SCHEMA_VERSION),),
             )
-        try:
+            conn.commit()
+            return conn
+
+        current_ver = int(existing["value"])
+        # Apply migrations in sequence inside a single transaction. Only advance
+        # schema_version when the corresponding migration actually runs — never
+        # stamp a new version onto an old physical schema.
+        while current_ver < SCHEMA_VERSION:
+            migration_fn = MIGRATIONS.get(current_ver)
+            if migration_fn is None:
+                raise RuntimeError(
+                    f"No migration registered for schema version {current_ver} -> "
+                    f"{current_ver + 1}; cannot safely upgrade to v{SCHEMA_VERSION}."
+                )
             with conn:  # transaction: migration + version bump commit together
                 migration_fn(conn)
                 conn.execute(
                     "UPDATE meta SET value = ? WHERE key = 'schema_version'",
                     (str(current_ver + 1),),
                 )
-        except Exception:
-            # `with conn` already rolled back; surface so the caller sees the
-            # registry was NOT silently renamed to a version it never reached.
-            raise
-        current_ver += 1
+            current_ver += 1
 
-    return conn
+        return conn
+    except Exception:
+        conn.close()
+        raise
 
 
 def transition_attempt(conn: sqlite3.Connection, attempt_id: int, new_state: str) -> None:

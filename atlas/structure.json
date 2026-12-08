@@ -9,12 +9,20 @@
       "externals": 0,
       "files": [
         {
-          "hash": "4915acf86d8ec25730fb6e70541f0d0a6e027bec3078c8bdb702bc257dac37ac",
+          "hash": "bbf9909a1bb4797b193ff7b70b2d93c29eaff593c2f0b1c9f6aa46e804e8da6c",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "c7b60db3d694b06679311489ee5368ecd26d1e8c055dd5c3549574696c1d0800",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "93dc62c74dfddae3a1dc3291b236a3e266cc0f9963100f2967357b3f3833b310",
+          "hash": "3acb66c1cd8f7b22d0d61ca593a4231992f5d67c98d4d8bb1ed9c29d3f46d6ba",
           "path": ".github/workflows/pages.yml"
+        },
+        {
+          "hash": "90572d92a81fe740bc827a5f7b7b3daa579cabbdc3d3fc7c1beea3f8c785414e",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -548,23 +556,28 @@
           ],
           "failurePaths": [
             {
+              "in": "pick_patch_color",
               "kind": "raise",
-              "line": 100
+              "line": 59
             },
             {
               "kind": "raise",
-              "line": 110
+              "line": 106
             },
             {
               "kind": "raise",
-              "line": 128
+              "line": 116
             },
             {
               "kind": "raise",
-              "line": 132
+              "line": 134
+            },
+            {
+              "kind": "raise",
+              "line": 138
             }
           ],
-          "hash": "d7243779f5dadb78ae0e391c7e87dc43789df8476d51cfd3b160f13597924fe3",
+          "hash": "39eb605c437998c4b73c15556d7653d449f7f0df2ab02939f287e376aae74f0d",
           "path": "3d-prerender/texture_patch_region.py",
           "sequences": []
         },
@@ -629,7 +642,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 1,
+      "testedBy": 2,
       "unresolvedSites": 0
     },
     {
@@ -959,10 +972,10 @@
             {
               "in": "generate_finish_board",
               "kind": "raise",
-              "line": 468
+              "line": 466
             }
           ],
-          "hash": "4e0e48c25777b7f8a9112523b752c1879fdff68d3c1f28bdf394bd6d78fa62ef",
+          "hash": "c27d814aa8aafcc16524a944cfe27a4e31bc3192c11ce620a8c5f24d3b77c28d",
           "importsFiles": [
             "foundry/__init__.py",
             "foundry/db.py"
@@ -1055,75 +1068,75 @@
             {
               "in": "cmd_batch_accept",
               "kind": "except",
-              "line": 1234
+              "line": 1233
             },
             {
               "in": "cmd_batch_accept",
               "kind": "raise",
-              "line": 1237
+              "line": 1236
             },
             {
               "in": "cmd_batch_reject",
               "kind": "except",
-              "line": 1312
+              "line": 1311
             },
             {
               "in": "cmd_batch_reject",
               "kind": "raise",
-              "line": 1315
+              "line": 1314
             },
             {
               "in": "cmd_export",
               "kind": "except",
-              "line": 1616
+              "line": 1615
             },
             {
               "in": "cmd_export",
               "kind": "except",
-              "line": 1618
+              "line": 1617
             },
             {
               "in": "cmd_export",
               "kind": "except",
-              "line": 1632
+              "line": 1631
             },
             {
               "in": "cmd_ship_check",
               "kind": "except",
-              "line": 1803
+              "line": 1802
             },
             {
               "in": "cmd_ship_check",
               "kind": "raise",
-              "line": 1806
+              "line": 1805
             },
             {
               "in": "cmd_ship_check",
               "kind": "except",
-              "line": 1835
+              "line": 1834
             },
             {
               "in": "cmd_ship_check",
               "kind": "raise",
-              "line": 1838
+              "line": 1837
             },
             {
               "in": "cmd_ship_export",
               "kind": "except",
-              "line": 2032
+              "line": 2031
             },
             {
               "in": "cmd_ship_export",
               "kind": "except",
-              "line": 2034
+              "line": 2033
             },
             {
               "in": "cmd_ship_export",
               "kind": "except",
-              "line": 2049
+              "line": 2048
             }
           ],
-          "hash": "3576044638e926c60dd14850e5127ecfd64fa88fd2e528eec609fe3b5b977aae",
+          "hash": "57865a1ca4650fc642ce7ba7d428a9ecaf481d372259187b1e80cdd2136ec698",
           "importOrder": [
             "foundry/__init__.py",
             "foundry/db.py",
@@ -1552,21 +1565,21 @@
             {
               "calls": [
                 {
-                  "line": 1139,
+                  "line": 1138,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 1201,
+                  "line": 1200,
                   "name": "add_review",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 1202,
+                  "line": 1201,
                   "name": "transition_attempt",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1581,21 +1594,21 @@
             {
               "calls": [
                 {
-                  "line": 1250,
+                  "line": 1249,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 1305,
+                  "line": 1304,
                   "name": "add_review",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 1307,
+                  "line": 1306,
                   "name": "transition_attempt",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1610,7 +1623,7 @@
             {
               "calls": [
                 {
-                  "line": 1325,
+                  "line": 1324,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1625,7 +1638,7 @@
             {
               "calls": [
                 {
-                  "line": 1449,
+                  "line": 1448,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1640,63 +1653,63 @@
             {
               "calls": [
                 {
-                  "line": 1716,
+                  "line": 1715,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 1759,
+                  "line": 1758,
                   "name": "run_per_attempt_gates",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 1762,
+                  "line": 1761,
                   "name": "add_gate_result",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 1781,
+                  "line": 1780,
                   "name": "add_review",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 1782,
+                  "line": 1781,
                   "name": "transition_attempt",
+                  "target": {
+                    "file": "foundry/__init__.py"
+                  }
+                },
+                {
+                  "line": 1787,
+                  "name": "add_review",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
                   "line": 1788,
-                  "name": "add_review",
-                  "target": {
-                    "file": "foundry/__init__.py"
-                  }
-                },
-                {
-                  "line": 1789,
                   "name": "transition_attempt",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 1816,
+                  "line": 1815,
                   "name": "gate_ship_footprint_consistency",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 1824,
+                  "line": 1823,
                   "name": "add_gate_result",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1711,7 +1724,7 @@
             {
               "calls": [
                 {
-                  "line": 1870,
+                  "line": 1869,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1744,55 +1757,55 @@
             {
               "in": "init_db",
               "kind": "raise",
-              "line": 226
+              "line": 227
             },
             {
               "in": "init_db",
               "kind": "except",
-              "line": 237
+              "line": 240
             },
             {
               "in": "init_db",
               "kind": "raise",
-              "line": 240
+              "line": 242
             },
             {
               "in": "transition_attempt",
               "kind": "raise",
-              "line": 252
+              "line": 251
             },
             {
               "in": "transition_attempt",
               "kind": "raise",
-              "line": 257
+              "line": 256
             },
             {
               "in": "transition_attempt",
               "kind": "raise",
-              "line": 271
+              "line": 270
             },
             {
               "in": "add_review",
               "kind": "raise",
-              "line": 290
+              "line": 289
             },
             {
               "in": "add_review",
               "kind": "raise",
-              "line": 292
+              "line": 291
             },
             {
               "in": "get_attempt_lineage",
               "kind": "raise",
-              "line": 396
+              "line": 395
             },
             {
               "in": "get_attempt_lineage",
               "kind": "raise",
-              "line": 401
+              "line": 400
             }
           ],
-          "hash": "f5d6b4579ec8ffb820ff2c43b9df7f29d4e5dd6a24b79679354df65b33c22654",
+          "hash": "ebd25b304c0eadda8eba513c131c339e2f111207099e8ac7907de138625afc30",
           "path": "foundry/db.py",
           "sequences": [
             {
@@ -1811,7 +1824,7 @@
             {
               "calls": [
                 {
-                  "line": 248,
+                  "line": 247,
                   "name": "execute",
                   "target": null
                 }
@@ -1824,7 +1837,7 @@
             {
               "calls": [
                 {
-                  "line": 298,
+                  "line": 297,
                   "name": "execute",
                   "target": null
                 }
@@ -1837,7 +1850,7 @@
             {
               "calls": [
                 {
-                  "line": 308,
+                  "line": 307,
                   "name": "execute",
                   "target": null
                 }
@@ -1850,7 +1863,7 @@
             {
               "calls": [
                 {
-                  "line": 321,
+                  "line": 320,
                   "name": "execute",
                   "target": null
                 }
@@ -1863,7 +1876,7 @@
             {
               "calls": [
                 {
-                  "line": 333,
+                  "line": 332,
                   "name": "execute",
                   "target": null
                 }
@@ -1876,7 +1889,7 @@
             {
               "calls": [
                 {
-                  "line": 345,
+                  "line": 344,
                   "name": "execute",
                   "target": null
                 }
@@ -1889,7 +1902,7 @@
             {
               "calls": [
                 {
-                  "line": 371,
+                  "line": 370,
                   "name": "execute",
                   "target": null
                 }
@@ -1902,7 +1915,7 @@
             {
               "calls": [
                 {
-                  "line": 406,
+                  "line": 405,
                   "name": "execute",
                   "target": null
                 }
@@ -1976,7 +1989,105 @@
       "outsideReads": 1,
       "outsideWrites": 4,
       "role": "code",
-      "testedBy": 9,
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 10,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "exports": [
+            "TestOneInput",
+            "main",
+            "validate_char_config",
+            "validate_export_manifest"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 24
+            },
+            {
+              "in": "validate_char_config",
+              "kind": "except",
+              "line": 68
+            },
+            {
+              "in": "validate_export_manifest",
+              "kind": "except",
+              "line": 99
+            },
+            {
+              "in": "_fuzz_cli_parser",
+              "kind": "except",
+              "line": 137
+            },
+            {
+              "in": "_fuzz_image_and_gates",
+              "kind": "except",
+              "line": 149
+            },
+            {
+              "in": "_fuzz_db_state_and_decisions",
+              "kind": "except",
+              "line": 265
+            },
+            {
+              "in": "_fuzz_db_state_and_decisions",
+              "kind": "except",
+              "line": 274
+            },
+            {
+              "in": "main",
+              "kind": "raise",
+              "line": 337
+            }
+          ],
+          "hash": "ec301bc1e17543c3da338bf539b207a3251344ac72e63647313467337397b4a7",
+          "importOrder": [
+            "foundry/__init__.py",
+            "foundry/cli.py",
+            "foundry/db.py",
+            "foundry/decisions.py",
+            "foundry/mechanical.py",
+            "pipeline/foundry_gen.py",
+            "pipeline/foundry_gen_morph.py",
+            "pipeline/pixelate.py",
+            "3d-prerender/texture_patch_region.py"
+          ],
+          "importsFiles": [
+            "3d-prerender/texture_patch_region.py",
+            "foundry/__init__.py",
+            "foundry/cli.py",
+            "foundry/db.py",
+            "foundry/decisions.py",
+            "foundry/mechanical.py",
+            "pipeline/foundry_gen.py",
+            "pipeline/foundry_gen_morph.py",
+            "pipeline/pixelate.py"
+          ],
+          "path": "fuzz/fuzz_sprite_foundry.py"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "full",
+      "name": "fuzz",
+      "origin": "authored",
+      "role": "test",
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 1,
       "unresolvedSites": 0
     },
     {
@@ -2233,7 +2344,7 @@
               "line": 444
             }
           ],
-          "hash": "bd7dbe1e8225d577fc56fc7550dc2e90cd747cad3b8b84d72459425793af490e",
+          "hash": "5e1d3c562e76ef0b48a87ddaf85f503010954da4d7cbd52f432289aabbc8009b",
           "path": "pipeline/foundry_gen.py"
         },
         {
@@ -2403,7 +2514,7 @@
               "line": 526
             }
           ],
-          "hash": "4526ec6e1336ddc59126111179d3aaadcc706561f467b52e447073f93740e6d3",
+          "hash": "9466b7dfcd1d36d59bc44a61b8d7c2d729d242171a48ef07a788782fdc622cb4",
           "path": "pipeline/foundry_gen_morph.py"
         },
         {
@@ -2490,25 +2601,25 @@
             {
               "in": "ingest",
               "kind": "raise",
-              "line": 177
+              "line": 179
             },
             {
               "in": "ingest",
               "kind": "raise",
-              "line": 186
+              "line": 188
             },
             {
               "in": "ingest",
               "kind": "raise",
-              "line": 285
+              "line": 287
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 356
+              "line": 358
             }
           ],
-          "hash": "e4947e66e5a47f232cba3658d0539598a48ddc1777ac20b237b5a3b0d30a3eea",
+          "hash": "0934fe962b6ba0442f6e4ffb56e548e721e8470f5317bf6a4227deadf901fa37",
           "importsFiles": [
             "foundry/__init__.py",
             "foundry/cli.py",
@@ -2744,7 +2855,14 @@
             "main",
             "pixelate_sprite"
           ],
-          "hash": "10faf8173e46283ae5de5c9a5ebb16f8ec0de9964c5442a1d668e11f1af50c78",
+          "failurePaths": [
+            {
+              "in": "pixelate_sprite",
+              "kind": "raise",
+              "line": 39
+            }
+          ],
+          "hash": "c63934dec0fb2160dcf3e27c0611b9880efe2492c979d3c974a769c6775dcd51",
           "path": "pipeline/pixelate.py"
         },
         {
@@ -3084,7 +3202,10 @@
       "outsideReads": 7,
       "outsideWrites": 8,
       "role": "code",
-      "testedBy": 1,
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 2,
       "unresolvedSites": 0
     },
     {
@@ -3284,7 +3405,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "c00e02f314d60d05ca05049a2d20d6a29fbaf6e99679b58c78a575542b7e025a",
+          "hash": "39b8ac893f8e1719c530ac01deb93b29997b031e73bf75e6af5d6db87d98dde0",
           "path": ".gitignore"
         },
         {
@@ -3294,6 +3415,10 @@
         {
           "hash": "080b2d45a603feafd989561990837c0231d8ab093d47fd3e0a214ea0faead7b0",
           "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "8634bbad296871d2ff2f2f6b81a4a3dd7356264cf644fbd44bbedaef4705f202",
+          "path": "CONTRIBUTING.md"
         },
         {
           "hash": "7d6748c3c4270bba8deb627987e9defb05ec98973dbba09a4a591537fbc49d9b",
@@ -3332,7 +3457,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "c8f5eb270886669290e335b0235a6b07d359f5e948a32a00ceafd4481619acd7",
+          "hash": "c479e13ee23d0919fe806935a6e4f59ff0c465cbde3240a8466566e32278d590",
           "path": "README.md"
         },
         {
@@ -3348,7 +3473,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "f6b4049126cc3481ab90a5bb7c44d94ef5c99e7a3fddae61b06ca84bbda3a033",
+          "hash": "21b2ea5334ba06be82b85897431865b2b4b67e31937f6acc3c0c235752fe44ff",
           "path": "SECURITY.md"
         },
         {
@@ -3375,6 +3500,14 @@
         {
           "hash": "082290b874cf964c2cb6dc69145fe2e5581116aba02e9cc71b90d38c89f408ef",
           "path": "phase2-spec.md"
+        },
+        {
+          "hash": "f36698ec89a9f3548f58dcc079643c0b3da4ebb1fe792f44191c2db3d52ae810",
+          "path": "pyproject.toml"
+        },
+        {
+          "hash": "f6bcd12ce3eac3277bbbc3272eb5081fc59581cdd2c55c331d281eac62dfc002",
+          "path": "uv.lock"
         },
         {
           "hash": "96ed1d26580bfa450a25d0df0520c30675c4363fb01a335ce169ec0be3c8bf99",
@@ -3739,7 +3872,7 @@
             "test_root_only_chain_is_single_element",
             "test_two_node_cycle_raises_not_hangs"
           ],
-          "hash": "aef93664e8bf9c1e1a5fc03affa2eb9d0cf096566a6cf7afad156d09bb10dc3d",
+          "hash": "f1ce537bc5ecee30803504cf3ed5265b9ac8c4fe4f37fdbfea7ad9756b923181",
           "importsFiles": [
             "foundry/__init__.py",
             "foundry/db.py"
@@ -3830,6 +3963,26 @@
         },
         {
           "exports": [
+            "test_fuzz_corpus_inputs_do_not_crash",
+            "test_fuzz_uniform_garment_percentile_100_no_nan",
+            "test_real_repo_character_configs_parse_through_fuzz_target",
+            "test_real_repo_manifests_parse_through_fuzz_target"
+          ],
+          "hash": "dfcb9217a3641148c80b200289f530a660917c424848caed3c088af415a4826f",
+          "importOrder": [
+            "fuzz/fuzz_sprite_foundry.py",
+            "3d-prerender/texture_patch_region.py"
+          ],
+          "importsFiles": [
+            "3d-prerender/texture_patch_region.py",
+            "fuzz/fuzz_sprite_foundry.py"
+          ],
+          "path": "tests/test_fuzz_corpus.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
             "isolated_foundry",
             "test_ingest_registers_run_and_eight_attempts",
             "test_ingested_maps_are_aligned_to_albedo",
@@ -3892,6 +4045,9 @@
       "name": "tests",
       "origin": "authored",
       "role": "test",
+      "testRunners": [
+        "pytest"
+      ],
       "testedBy": 0,
       "unresolvedSites": 0
     }
@@ -3902,8 +4058,16 @@
   ],
   "doors": [
     {
-      "checksCount": 4,
+      "checksCount": 12,
       "commands": [
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "uv"
+          ],
+          "step": "Install locked dependencies"
+        },
         {
           "dir": "",
           "job": "verify",
@@ -3916,7 +4080,7 @@
           "dir": "",
           "job": "verify",
           "programs": [
-            "python"
+            "uv"
           ],
           "step": "Verify foundry module (fast pre-check)"
         },
@@ -3924,7 +4088,7 @@
           "dir": "",
           "job": "verify",
           "programs": [
-            "python"
+            "uv"
           ],
           "step": "Syntax-check 3d-prerender scripts"
         },
@@ -3932,23 +4096,23 @@
           "dir": "",
           "job": "verify",
           "programs": [
-            "python"
+            "uv"
           ],
-          "step": "Install 3d-prerender test dependencies"
+          "step": "Lint maintained Python modules"
         },
         {
           "dir": "",
           "job": "verify",
           "programs": [
-            "pytest"
+            "uv"
           ],
-          "step": "Run 3d-prerender pure-logic tests"
+          "step": "Run CPU test suite (with warnings as errors)"
         },
         {
           "dir": "",
           "job": "verify",
           "programs": [
-            "bash"
+            "uv"
           ],
           "step": "Run verify.sh"
         },
@@ -3956,7 +4120,7 @@
           "dir": "",
           "job": "verify",
           "programs": [
-            "python"
+            "uv"
           ],
           "step": "Validate export manifests"
         }
@@ -3983,21 +4147,6 @@
             {
               "ranges": [
                 {
-                  "from": "3.11",
-                  "range": ">=3.11.0 <3.12.0-0"
-                },
-                {
-                  "from": "3.12",
-                  "range": ">=3.12.0 <3.13.0-0"
-                }
-              ],
-              "step": "1",
-              "uses": "actions/setup-python",
-              "version": "${{ matrix.python-version }}"
-            },
-            {
-              "ranges": [
-                {
                   "from": "22",
                   "range": ">=22.0.0 <23.0.0-0"
                 }
@@ -4014,7 +4163,9 @@
       ],
       "mentions": [],
       "name": "CI",
-      "permissions": [],
+      "permissions": [
+        "contents:read"
+      ],
       "pushes": false,
       "reach": [
         {
@@ -4028,18 +4179,24 @@
           "files": 6
         },
         {
-          "boundary": "root",
+          "boundary": "fuzz",
           "depth": 0,
-          "files": 5
+          "files": 1
         },
         {
           "boundary": "pipeline",
-          "depth": 1,
-          "enters": {
-            "file": "pipeline/foundry_finish.py",
-            "from": "foundry/cli.py"
-          },
-          "files": 2
+          "depth": 0,
+          "files": 8
+        },
+        {
+          "boundary": "root",
+          "depth": 0,
+          "files": 6
+        },
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 10
         }
       ],
       "readers": [
@@ -4055,6 +4212,11 @@
           "job": "verify",
           "path": "3d-prerender/test_texture_patch_region.py",
           "runKind": "executes"
+        },
+        {
+          "job": "verify",
+          "path": "3d-prerender/texture_patch_region.py",
+          "runKind": "checks"
         },
         {
           "job": "verify",
@@ -4082,6 +4244,17 @@
         },
         {
           "job": "verify",
+          "path": "conftest.py",
+          "runKind": "checks"
+        },
+        {
+          "directory": true,
+          "job": "verify",
+          "path": "foundry/",
+          "runKind": "checks"
+        },
+        {
+          "job": "verify",
           "path": "foundry/__init__.py",
           "runKind": "executes"
         },
@@ -4097,12 +4270,58 @@
           "via": "verify.sh"
         },
         {
+          "directory": true,
+          "job": "verify",
+          "path": "fuzz/",
+          "runKind": "checks"
+        },
+        {
+          "job": "verify",
+          "path": "pipeline/foundry_gen.py",
+          "runKind": "checks"
+        },
+        {
+          "job": "verify",
+          "path": "pipeline/foundry_gen_morph.py",
+          "runKind": "checks"
+        },
+        {
+          "job": "verify",
+          "path": "pipeline/foundry_ingest.py",
+          "runKind": "checks"
+        },
+        {
+          "job": "verify",
+          "path": "pipeline/pixelate.py",
+          "runKind": "checks"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "pipeline/test_hunyuan3d_shape.py",
+          "runKind": "executes",
+          "via": "pytest"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "pipeline/test_hunyuan3d_texture.py",
+          "runKind": "executes",
+          "via": "pytest"
+        },
+        {
+          "directory": true,
+          "job": "verify",
+          "path": "tests/",
+          "runKind": "executes"
+        },
+        {
           "job": "verify",
           "path": "verify.sh",
           "runKind": "executes"
         }
       ],
-      "runsCount": 9,
+      "runsCount": 20,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -4117,10 +4336,10 @@
       "stages": [],
       "tests": [
         {
-          "files": 1,
+          "files": 13,
           "job": "verify",
           "runner": "pytest",
-          "step": "Run 3d-prerender pure-logic tests"
+          "step": "Run CPU test suite (with warnings as errors)"
         }
       ],
       "triggers": [
@@ -4135,16 +4354,30 @@
             "atlas/**",
             "exports/**/manifest.json",
             "foundry/**",
+            "fuzz/**",
             "pipeline/**",
+            "pyproject.toml",
             "site/astro.config.mjs",
             "site/package-lock.json",
             "site/package.json",
             "tests/**",
+            "uv.lock",
             "verify.sh"
           ]
         },
         {
           "event": "workflow_dispatch"
+        }
+      ],
+      "unresolvedChecks": [
+        {
+          "job": "verify",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Install locked dependencies",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
         }
       ],
       "untrackedLandings": [
@@ -4154,7 +4387,7 @@
       "uses": [
         "actions/checkout",
         "actions/setup-node",
-        "actions/setup-python"
+        "astral-sh/setup-uv"
       ],
       "usesWorkflowToken": false
     },
@@ -4301,6 +4534,75 @@
       "usesWorkflowToken": false
     },
     {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "19 1 * * 6",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
       "app": "game",
       "checksCount": 0,
       "commands": [],
@@ -4351,6 +4653,21 @@
       "to": "pipeline"
     },
     {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "3d-prerender"
+    },
+    {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "foundry"
+    },
+    {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "pipeline"
+    },
+    {
       "from": "pipeline",
       "kind": "file",
       "to": "foundry"
@@ -4364,7 +4681,19 @@
       "from": "tests",
       "fromTests": true,
       "kind": "file",
+      "to": "3d-prerender"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
       "to": "foundry"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
+      "to": "fuzz"
     },
     {
       "from": "tests",
@@ -4375,8 +4704,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "3d94fda271cf6a289f2ae4335f14f9b31787272a",
-    "tracked": 203
+    "commit": "1d7349c5b7970ae2bbba871b6f28a29db758c160",
+    "tracked": 210
   },
   "landings": [
     {
@@ -4459,6 +4788,11 @@
     {
       "readers": [
         {
+          "by": "pyproject.toml",
+          "call": "configuration",
+          "confidence": "config"
+        },
+        {
           "by": "verify.sh",
           "call": "literal",
           "confidence": "text"
@@ -4469,6 +4803,11 @@
     },
     {
       "readers": [
+        {
+          "by": "pyproject.toml",
+          "call": "configuration",
+          "confidence": "config"
+        },
         {
           "by": "verify.sh",
           "call": "literal",
@@ -4500,7 +4839,10 @@
         },
         {
           "by": "pipeline/foundry_gen.py",
-          "confidence": "ast"
+          "confidence": "ast",
+          "unless": [
+            "main"
+          ]
         },
         {
           "by": "pipeline/foundry_gen_iterative.py",
@@ -4508,7 +4850,10 @@
         },
         {
           "by": "pipeline/foundry_gen_morph.py",
-          "confidence": "ast"
+          "confidence": "ast",
+          "unless": [
+            "main"
+          ]
         },
         {
           "by": "pipeline/foundry_gen_turnaround.py",
@@ -4609,9 +4954,27 @@
           "by": "pipeline/batch_03_mixed.md",
           "call": "--config",
           "confidence": "text"
+        },
+        {
+          "by": "tests/test_fuzz_corpus.py",
+          "call": "glob",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "pipeline/chars",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_fuzz_corpus.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "pipeline/chars/*.json",
       "writers": []
     },
     {
@@ -4834,6 +5197,30 @@
         }
       ],
       "target": "pipeline/chars/zombie_worker.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_fuzz_corpus.py",
+          "call": "glob",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "pipeline/manifests",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_fuzz_corpus.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "pipeline/manifests/*.json",
       "writers": []
     },
     {
@@ -5074,17 +5461,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 12,
-  "testsNotRun": [
-    "tests/test_cli_parser.py",
-    "tests/test_db_helpers.py",
-    "tests/test_db_lineage.py",
-    "tests/test_db_migration.py",
-    "tests/test_db_transitions.py",
-    "tests/test_decisions.py",
-    "tests/test_export.py",
-    "tests/test_ingest.py",
-    "tests/test_mechanical.py"
-  ],
+  "testFiles": 13,
   "unassigned": []
 }
