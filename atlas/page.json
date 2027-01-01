@@ -68,51 +68,39 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 3,
+      "added": 2,
       "assigned": 0,
-      "changed": 9,
+      "changed": 8,
       "moved": 0,
-      "parts": 4,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs 3d-prerender/test_render_paths.py, site/astro.config.mjs, site/check-site.mjs and 1 more.",
+        "kind": "landing",
+        "sentence": "game/godot/render-lab/ is now read by pipeline/foundry_finish.py.",
         "subjects": [
-          ".github/workflows/ci.yml",
-          "3d-prerender/test_render_paths.py",
-          "site/astro.config.mjs",
-          "site/check-site.mjs",
-          "site/src/"
+          "game/godot/render-lab/",
+          "pipeline/foundry_finish.py"
         ]
       },
       {
-        "kind": "landing",
-        "sentence": "3d-prerender/cli.py is now read by 3d-prerender/test_render_paths.py.",
+        "kind": "origin",
+        "sentence": "render-lab was mixed and is now authored.",
         "subjects": [
-          "3d-prerender/cli.py",
-          "3d-prerender/test_render_paths.py"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "3d-prerender/pack_jury.py is now also read by 3d-prerender/test_render_paths.py.",
-        "subjects": [
-          "3d-prerender/pack_jury.py",
-          "3d-prerender/test_render_paths.py"
+          "render-lab"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "3 files added and 9 changed content, across 4 parts.",
+        "sentence": "2 files added and 8 changed content, across 3 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "1d7349c5b7970ae2bbba871b6f28a29db758c160",
-      "generatedAt": "2026-12-08T12:53:51.655Z"
+      "commit": "8efec6d292bfab065e664270fb80b85ddaf7c034",
+      "generatedAt": "2027-01-01T05:28:06.305Z"
     },
     "unchanged": false
   },
@@ -121,9 +109,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "8efec6d292bfab065e664270fb80b85ddaf7c034",
+  "commit": "9d301e8d1d6405d29d49a4577fb25ee5ed46dfd9",
   "defaultBranch": "main",
-  "derived": "11 parts, mostly Python (69 files), GDScript (4), CSS (2), JavaScript (2), TypeScript (2), Astro (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 7 parts. It deploys a site to GitHub Pages. People run the Godot project.",
+  "derived": "11 parts, mostly Python (71 files), GDScript (4), CSS (2), JavaScript (2), TypeScript (2), Astro (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 7 parts. It deploys a site to GitHub Pages. People run the Godot project.",
   "doors": [
     {
       "checks": [
@@ -141,12 +129,10 @@
         "pipeline/pixelate.py"
       ],
       "checksCount": 12,
-      "checksMore": 14,
+      "checksMore": 15,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
-      "landings": [
-        "game/godot/render-lab/scripts/auto_lab.gd"
-      ],
+      "landings": [],
       "name": "CI",
       "pushes": false,
       "reach": [
@@ -158,7 +144,7 @@
         {
           "boundary": "foundry",
           "depth": 0,
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "fuzz",
@@ -183,7 +169,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 10
+          "files": 11
         }
       ],
       "runs": [
@@ -201,15 +187,14 @@
         "site/src/"
       ],
       "runsCount": 12,
-      "runsMore": 19,
+      "runsMore": 20,
       "sends": [],
       "stages": [],
       "triggers": [
         "on a pull request",
         "on a push touching 14 paths",
         "or by hand"
-      ],
-      "untracked": "bakeoff/ and game/godot/render-lab/assets/, which are not tracked"
+      ]
     },
     {
       "checks": [],
@@ -352,23 +337,17 @@
   "engine": "1.28.0",
   "generated": [
     {
-      "place": "game/godot/render-lab/scripts/auto_lab.gd",
-      "writers": [
-        "pipeline/foundry_finish.py"
-      ]
-    },
-    {
       "place": "preflight/contact-sheet-placeholder.png",
       "writers": [
         "preflight/gen_contact_sheet.py"
       ]
     }
   ],
-  "generatedAt": "2027-01-01T05:28:06.305Z",
+  "generatedAt": "2027-01-01T05:35:50.019Z",
   "limits": [
-    "14 writes and 19 reads use paths built at run time and are not named here.",
-    "26 writes go to places this repository does not track, so they are not listed as generated.",
-    "18 writes and 8 reads go to a path their caller passes, not to this repository.",
+    "24 writes and 17 reads use paths built at run time and are not named here.",
+    "20 writes go to places this repository does not track, so they are not listed as generated.",
+    "25 writes and 11 reads go to a path their caller passes, not to this repository.",
     "7 writes go to the directory the command is run in (bakeoff/) or a path their caller passes, not to this repository.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
@@ -387,14 +366,7 @@
     "tests": "tests"
   },
   "parts": 11,
-  "readers": [
-    {
-      "readers": [
-        "game/godot/render-lab/scenes/render_lab.tscn"
-      ],
-      "target": "game/godot/render-lab/scripts/auto_lab.gd"
-    }
-  ],
+  "readers": [],
   "repo": "mcp-tool-shop-org/sprite-foundry",
   "sequences": [],
   "startDoor": ".github/workflows/ci.yml",
@@ -406,15 +378,15 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 14,
+  "testFiles": 15,
   "testedBy": {
     "3d-prerender": 3,
-    "foundry": 10,
-    "pipeline": 2,
+    "foundry": 11,
+    "pipeline": 3,
     "render-lab": 0
   },
   "testedCodeParts": 4,
-  "unnamedWrites": 14,
+  "unnamedWrites": 24,
   "unread": [
     {
       "place": "preflight/contact-sheet-placeholder.png",
@@ -433,5 +405,5 @@
     }
   ],
   "untestedNote": [],
-  "written": 2
+  "written": 1
 }

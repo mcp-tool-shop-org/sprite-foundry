@@ -377,7 +377,10 @@ def foundry_cmd(*args):
 
 def generate_and_register(config: dict):
     """Generate 8-direction sprites and register everything in the foundry."""
-    subject_id = config["subject_id"]
+    if __package__ in (None, ""):
+        sys.path.insert(0, str(FOUNDRY_ROOT))
+    from foundry.paths import asset_path, identifier
+    subject_id = identifier(config["subject_id"])
     char_name = config["display_name"]
     seed = config["seed"]
     subject_prompt = config["subject_prompt"]
@@ -385,7 +388,7 @@ def generate_and_register(config: dict):
 
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     run_id = f"{subject_id}_p3_{ts}"
-    out_dir = FOUNDRY_ROOT / "bakeoff" / run_id
+    out_dir = asset_path(FOUNDRY_ROOT, "bakeoff", run_id)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     print(f"\n{'=' * 60}")

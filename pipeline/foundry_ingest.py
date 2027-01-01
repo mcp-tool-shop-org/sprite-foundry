@@ -37,6 +37,7 @@ from pathlib import Path
 from PIL import Image
 
 from foundry import cli, db
+from foundry.paths import asset_path, identifier
 
 # Reuse the exact processing helpers from the generation path (do not
 # re-implement). remove_bg is a safety no-op on already-transparent trellis
@@ -93,13 +94,14 @@ def process_direction(
 
     Returns a dict of {artifact_kind: Path} for everything written.
     """
+    identifier(direction)
     src = render_dir / f"{direction}.png"
     artifacts: dict[str, Path] = {}
 
     # --- raw: keep the original render bytes as the run's raw source ---
     with Image.open(src) as _raw_src:
         raw_img = _raw_src.convert("RGBA")
-    raw_path = out_dir / f"{direction}_raw.png"
+    raw_path = asset_path(out_dir, f"{direction}_raw.png")
     raw_img.save(str(raw_path))
     artifacts["raw"] = raw_path
 
@@ -111,7 +113,7 @@ def process_direction(
     pixel_img = crop_to_square(cleaned).resize(
         (SPRITE_TARGET, SPRITE_TARGET), Image.NEAREST
     )
-    pixel_path = out_dir / f"{direction}.png"
+    pixel_path = asset_path(out_dir, f"{direction}.png")
     pixel_img.save(str(pixel_path))
     artifacts["pixel"] = pixel_path
 
@@ -148,7 +150,7 @@ def process_direction(
             aligned = map_img.convert("RGBA")
         map_out = aligned.resize((SPRITE_TARGET, SPRITE_TARGET), Image.NEAREST)
         maps_dir.mkdir(parents=True, exist_ok=True)
-        map_path = maps_dir / f"{direction}_{kind}.png"
+        map_path = asset_path(maps_dir, f"{direction}_{kind}.png")
         map_out.save(str(map_path))
         artifacts[kind] = map_path
 
@@ -173,6 +175,9 @@ def ingest(
 
     Returns the run_id.
     """
+    identifier(subject_id)
+    if run_id is not None:
+        identifier(run_id)
     render_dir = Path(render_dir)
 
     if not render_dir.is_dir():
@@ -213,12 +218,12 @@ def ingest(
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     if not run_id:
         run_id = f"{subject_id}_ingest_{ts}"
-    out_dir = db.FOUNDRY_ROOT / "bakeoff" / run_id
+    out_dir = asset_path(db.FOUNDRY_ROOT, "bakeoff", run_id)
     out_dir.mkdir(parents=True, exist_ok=True)
     # Maps land in the `<run_id>_maps` sibling dir — the same convention
     # foundry_maps.derive_maps uses and the only place `foundry export` looks for
     # normal/depth. Created lazily by process_direction when a map is present.
-    maps_dir = db.FOUNDRY_ROOT / "bakeoff" / f"{run_id}_maps"
+    maps_dir = asset_path(db.FOUNDRY_ROOT, "bakeoff", f"{run_id}_maps")
 
     print(f"\n{'=' * 60}")
     print(f"FOUNDRY INGEST ({source}): {subject_id}")
@@ -240,7 +245,7 @@ def ingest(
         print(f"  [{direction}] processed{suffix}")
 
     # --- Write a recipe describing the ingest provenance ---
-    recipe_path = out_dir / "recipe.json"
+    recipe_path = asset_path(out_dir, "recipe.json")
     with open(recipe_path, "w") as f:
         json.dump(
             {

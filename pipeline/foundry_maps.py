@@ -201,6 +201,8 @@ def derive_maps(run_id: str):
     # Import foundry modules
     sys.path.insert(0, str(FOUNDRY_ROOT))
     from foundry import db
+    from foundry.paths import asset_path, identifier
+    identifier(run_id)
     from foundry.cli import hash_file, now_iso
 
     conn = db.init_db()
@@ -238,10 +240,10 @@ def derive_maps(run_id: str):
         return
 
     # Output directory for maps
-    maps_dir = FOUNDRY_ROOT / "bakeoff" / f"{run_id}_maps"
+    maps_dir = asset_path(FOUNDRY_ROOT, "bakeoff", f"{run_id}_maps")
     maps_dir.mkdir(parents=True, exist_ok=True)
 
-    prefix = run["subject_id"]
+    prefix = identifier(run["subject_id"])
 
     print(f"\n{'=' * 60}")
     print(f"MAP DERIVATION: {char_name}")
@@ -254,7 +256,7 @@ def derive_maps(run_id: str):
 
     for attempt in attempts:
         aid = attempt["id"]
-        direction = attempt["direction"]
+        direction = identifier(attempt["direction"])
 
         # Get raw artifact path
         raw_art = conn.execute(
@@ -289,13 +291,13 @@ def derive_maps(run_id: str):
             img_info = history["outputs"]["3"]["images"][0]
             img_data = get_image(img_info["filename"], img_info.get("subfolder", ""))
 
-            normal_raw_path = maps_dir / f"{direction}_normal_raw.png"
+            normal_raw_path = asset_path(maps_dir, f"{direction}_normal_raw.png")
             with open(normal_raw_path, "wb") as f:
                 f.write(img_data)
 
             normal_raw = Image.open(normal_raw_path)
             normal_px = pixelate_map(normal_raw, SPRITE_TARGET)
-            normal_px_path = maps_dir / f"{direction}_normal.png"
+            normal_px_path = asset_path(maps_dir, f"{direction}_normal.png")
             normal_px.save(str(normal_px_path))
 
             # Register artifacts
@@ -322,13 +324,13 @@ def derive_maps(run_id: str):
             img_info = history["outputs"]["3"]["images"][0]
             img_data = get_image(img_info["filename"], img_info.get("subfolder", ""))
 
-            depth_raw_path = maps_dir / f"{direction}_depth_raw.png"
+            depth_raw_path = asset_path(maps_dir, f"{direction}_depth_raw.png")
             with open(depth_raw_path, "wb") as f:
                 f.write(img_data)
 
             depth_raw = Image.open(depth_raw_path)
             depth_px = pixelate_map(depth_raw, SPRITE_TARGET)
-            depth_px_path = maps_dir / f"{direction}_depth.png"
+            depth_px_path = asset_path(maps_dir, f"{direction}_depth.png")
             depth_px.save(str(depth_px_path))
 
             for kind, p in [("depth_raw", depth_raw_path), ("depth", depth_px_path)]:
