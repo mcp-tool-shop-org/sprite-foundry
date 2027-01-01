@@ -68,25 +68,15 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 3,
+      "added": 2,
       "assigned": 0,
-      "changed": 13,
+      "changed": 8,
       "moved": 0,
-      "parts": 6,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
-      {
-        "kind": "door",
-        "sentence": "CI now also runs site/astro.config.mjs, site/check-site.mjs and site/src/.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "site/astro.config.mjs",
-          "site/check-site.mjs",
-          "site/src/"
-        ]
-      },
       {
         "kind": "landing",
         "sentence": "game/godot/render-lab/ is now read by pipeline/foundry_finish.py.",
@@ -104,13 +94,13 @@
       },
       {
         "kind": "counts",
-        "sentence": "3 files added and 13 changed content, across 6 parts.",
+        "sentence": "2 files added and 8 changed content, across 3 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "1d7349c5b7970ae2bbba871b6f28a29db758c160",
-      "generatedAt": "2026-12-08T12:53:51.655Z"
+      "commit": "8efec6d292bfab065e664270fb80b85ddaf7c034",
+      "generatedAt": "2027-01-01T05:28:06.305Z"
     },
     "unchanged": false
   },
@@ -119,9 +109,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "8efec6d292bfab065e664270fb80b85ddaf7c034",
+  "commit": "9d301e8d1d6405d29d49a4577fb25ee5ed46dfd9",
   "defaultBranch": "main",
-  "derived": "11 parts, mostly Python (69 files), GDScript (4), CSS (2), JavaScript (2), TypeScript (2), Astro (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 7 parts. It deploys a site to GitHub Pages. People run the Godot project.",
+  "derived": "11 parts, mostly Python (71 files), GDScript (4), CSS (2), JavaScript (2), TypeScript (2), Astro (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 7 parts. It deploys a site to GitHub Pages. People run the Godot project.",
   "doors": [
     {
       "checks": [
@@ -149,7 +139,7 @@
         {
           "boundary": "3d-prerender",
           "depth": 0,
-          "files": 2
+          "files": 4
         },
         {
           "boundary": "foundry",
@@ -190,13 +180,14 @@
         "site/check-site.mjs",
         "tests/",
         "verify.sh",
+        "3d-prerender/test_render_paths.py",
         "pipeline/test_hunyuan3d_shape.py",
         "pipeline/test_hunyuan3d_texture.py",
         "site/astro.config.mjs",
         "site/src/"
       ],
-      "runsCount": 11,
-      "runsMore": 19,
+      "runsCount": 12,
+      "runsMore": 20,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -352,11 +343,11 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T05:26:22.939Z",
+  "generatedAt": "2027-01-01T05:35:50.019Z",
   "limits": [
-    "25 writes and 17 reads use paths built at run time and are not named here.",
+    "24 writes and 17 reads use paths built at run time and are not named here.",
     "20 writes go to places this repository does not track, so they are not listed as generated.",
-    "23 writes and 12 reads go to a path their caller passes, not to this repository.",
+    "25 writes and 11 reads go to a path their caller passes, not to this repository.",
     "7 writes go to the directory the command is run in (bakeoff/) or a path their caller passes, not to this repository.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
@@ -387,15 +378,15 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 14,
+  "testFiles": 15,
   "testedBy": {
-    "3d-prerender": 2,
+    "3d-prerender": 3,
     "foundry": 11,
     "pipeline": 3,
     "render-lab": 0
   },
   "testedCodeParts": 4,
-  "unnamedWrites": 25,
+  "unnamedWrites": 24,
   "unread": [
     {
       "place": "preflight/contact-sheet-placeholder.png",

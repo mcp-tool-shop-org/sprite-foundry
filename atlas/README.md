@@ -1,28 +1,27 @@
 # sprite-foundry: how it works
 
-Mapped at 2027-01-01 from commit 8efec6d by Atlas 1.28.0.
+Mapped at 2027-01-01 from commit 9d301e8 by Atlas 1.28.0.
 
 ## What this is
 
-11 parts, mostly Python (69 files), GDScript (4), CSS (2), JavaScript (2), TypeScript (2), Astro (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 7 parts. It deploys a site to GitHub Pages. People run the Godot project.
+11 parts, mostly Python (71 files), GDScript (4), CSS (2), JavaScript (2), TypeScript (2), Astro (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 7 parts. It deploys a site to GitHub Pages. People run the Godot project.
 
-## What changed since 2026-12-08 (1d7349c)
+## What changed since 2027-01-01 (8efec6d)
 
-- CI now also runs site/astro.config.mjs, site/check-site.mjs and site/src/.
 - game/godot/render-lab/ is now read by pipeline/foundry_finish.py.
 - render-lab was mixed and is now authored.
-- 3 files added and 13 changed content, across 6 parts.
+- 2 files added and 8 changed content, across 3 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push touching 14 paths; or by hand. Runs 3d-prerender/test_texture_patch_region.py, foundry/__init__.py, foundry/cli.py and 19 more; checks 3d-prerender/texture_patch_region.py, CHANGELOG.md, LICENSE and 15 more.
+1. **CI.** On a pull request; on a push touching 14 paths; or by hand. Runs 3d-prerender/test_texture_patch_region.py, foundry/__init__.py, foundry/cli.py and 20 more; checks 3d-prerender/texture_patch_region.py, CHANGELOG.md, LICENSE and 15 more.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`19 1 * * 6`), Saturday at 01:19 UTC; or by hand. Runs no file this map can see.
 4. **the Godot project** (what Godot runs). Starts game/godot/render-lab/scenes/render_lab.tscn.
 
 ## What happens through CI
 
-1. The workflow runs 3d-prerender/test_texture_patch_region.py in 3d-prerender, foundry/__init__.py, foundry/cli.py and foundry/db.py in foundry, pipeline/test_hunyuan3d_shape.py and pipeline/test_hunyuan3d_texture.py in pipeline, verify.sh in the repository root, site/check-site.mjs, site/astro.config.mjs and site/src/ in the site, and tests/ in tests; it checks 3d-prerender/texture_patch_region.py in 3d-prerender, foundry/ in foundry, fuzz/ in fuzz, 4 files in pipeline, and 5 files in the repository root.
+1. The workflow runs 3d-prerender/test_texture_patch_region.py and 3d-prerender/test_render_paths.py in 3d-prerender, foundry/__init__.py, foundry/cli.py and foundry/db.py in foundry, pipeline/test_hunyuan3d_shape.py and pipeline/test_hunyuan3d_texture.py in pipeline, verify.sh in the repository root, site/check-site.mjs, site/astro.config.mjs and site/src/ in the site, and tests/ in tests; it checks 3d-prerender/texture_patch_region.py in 3d-prerender, foundry/ in foundry, fuzz/ in fuzz, 4 files in pipeline, and 5 files in the repository root.
 
 ## Who reads the results
 
@@ -71,7 +70,7 @@ These are candidates from names and call order, not a judgement.
 
 ## Hand-authored
 
-People write .github/, the repository root and site/. The data in pipeline/chars/ is written by no code this map names; 25 writes with paths built at run time may land here.
+People write .github/, the repository root and site/. The data in pipeline/chars/ is written by no code this map names; 24 writes with paths built at run time may land here.
 
 ## Where to start
 
@@ -81,9 +80,9 @@ Read those in order to follow one pull request end to end.
 
 ## What this map cannot see
 
-- 25 writes and 17 reads use paths built at run time and are not named here.
+- 24 writes and 17 reads use paths built at run time and are not named here.
 - 20 writes go to places this repository does not track, so they are not listed as generated.
-- 23 writes and 12 reads go to a path their caller passes, not to this repository.
+- 25 writes and 11 reads go to a path their caller passes, not to this repository.
 - 7 writes go to the directory the command is run in (bakeoff/) or a path their caller passes, not to this repository.
 - Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 

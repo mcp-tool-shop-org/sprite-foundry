@@ -24,6 +24,7 @@ import urllib.error
 from pathlib import Path
 
 import config
+from render_paths import child, slug
 
 HERE = Path(__file__).resolve().parent
 
@@ -127,10 +128,11 @@ def cmd_pipeline(known, extra):
     not a rewrite of the individual stages, and not a replacement for running them by hand
     when you need per-stage flags beyond --image/--mesh/--out/--glb.
     """
+    slug(known.name)
     image = known.image
     workdir = Path(known.workdir) if known.workdir else HERE
-    mesh_out = workdir / f"{known.name}_mesh.glb"
-    retexture_out = workdir / f"{known.name}_retextured.glb"
+    mesh_out = child(workdir, f"{known.name}_mesh.glb")
+    retexture_out = child(workdir, f"{known.name}_retextured.glb")
 
     mesh_argv = [sys.executable, str(MESH_SCRIPT), "--image", str(image), "--out", str(mesh_out), *extra]
     retexture_argv = [
@@ -202,7 +204,7 @@ def build_parser():
 
     p_pipeline = sub.add_parser("pipeline", help="chain mesh -> retexture -> render for one character")
     p_pipeline.add_argument("--image", required=True, help="source concept image")
-    p_pipeline.add_argument("--name", required=True, help="character slug, used to name intermediate files")
+    p_pipeline.add_argument("--name", type=slug, required=True, help="character slug, used to name intermediate files")
     p_pipeline.add_argument("--workdir", default=None, help="directory for intermediate/output files (default: 3d-prerender/)")
     _add_probe(p_pipeline)
     p_pipeline.set_defaults(func=cmd_pipeline)

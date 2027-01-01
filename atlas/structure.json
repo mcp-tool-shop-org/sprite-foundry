@@ -39,7 +39,7 @@
       "dynamicReads": 3,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
-      "dynamicWrites": 3,
+      "dynamicWrites": 2,
       "entryPoints": [
         "3d-prerender/cli.py"
       ],
@@ -87,17 +87,18 @@
             {
               "in": "cmd_doctor",
               "kind": "except",
-              "line": 111
+              "line": 112
             },
             {
               "in": "cmd_doctor",
               "kind": "except",
-              "line": 114
+              "line": 115
             }
           ],
-          "hash": "a2d9f619b8d3a70f977e27c58bb509a407b72190bb8d8581d751b96c23c45f2f",
+          "hash": "1429917a6ccddd7140b83f36bd94b9211636b7cb7bf03b22be33acdf0e026dd2",
           "importsFiles": [
-            "3d-prerender/config.py"
+            "3d-prerender/config.py",
+            "3d-prerender/render_paths.py"
           ],
           "path": "3d-prerender/cli.py"
         },
@@ -114,16 +115,17 @@
             {
               "in": "submit",
               "kind": "raise",
-              "line": 54
+              "line": 58
             },
             {
               "kind": "except",
-              "line": 62
+              "line": 66
             }
           ],
-          "hash": "2a0e9f5ffe82983a546f9640e6ad989453e37890dcc45526a8c0dfda9dff4c23",
+          "hash": "c5c2303816ee382c7bc5841084cf12973a904d357c1e712b3e3bd81b05a0a4f0",
           "importsFiles": [
-            "3d-prerender/config.py"
+            "3d-prerender/config.py",
+            "3d-prerender/render_paths.py"
           ],
           "path": "3d-prerender/harpooner_concept.py"
         },
@@ -186,29 +188,38 @@
           "failurePaths": [
             {
               "kind": "except",
-              "line": 18
-            },
-            {
-              "kind": "raise",
               "line": 19
             },
             {
-              "kind": "except",
+              "kind": "raise",
               "line": 20
             },
             {
-              "kind": "raise",
+              "kind": "except",
               "line": 21
+            },
+            {
+              "kind": "raise",
+              "line": 22
+            },
+            {
+              "kind": "except",
+              "line": 36
+            },
+            {
+              "kind": "raise",
+              "line": 37
             },
             {
               "in": "call",
               "kind": "except",
-              "line": 44
+              "line": 52
             }
           ],
-          "hash": "a26914ab7ee9e8458658aac48dd1dfdf7ab0ef61ea1bc9ef9e8aac0ee510cc04",
+          "hash": "d3d0de4977a4bd997ce6caf97e926f8a32de199f523379780b1f03e863061e38",
           "importsFiles": [
-            "3d-prerender/config.py"
+            "3d-prerender/config.py",
+            "3d-prerender/render_paths.py"
           ],
           "path": "3d-prerender/pack_jury.py"
         },
@@ -224,47 +235,48 @@
             {
               "in": "free",
               "kind": "except",
-              "line": 72
+              "line": 73
             },
             {
               "in": "submit",
               "kind": "raise",
-              "line": 81
+              "line": 82
             },
             {
               "in": "submit",
               "kind": "raise",
-              "line": 88
+              "line": 92
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 97
+              "line": 101
             },
             {
               "in": "main",
               "kind": "raise",
-              "line": 98
+              "line": 102
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 99
+              "line": 103
             },
             {
               "in": "main",
               "kind": "raise",
-              "line": 100
+              "line": 104
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 117
+              "line": 121
             }
           ],
-          "hash": "0fd0f062ca98fc777d6c773b2789c9a72c0f30f6565128ad4577dd4400aa79f4",
+          "hash": "e008bdcf911ef0181aae8a26df6b05339c11fde08c4e22da80435d16a57a6aba",
           "importsFiles": [
-            "3d-prerender/config.py"
+            "3d-prerender/config.py",
+            "3d-prerender/render_paths.py"
           ],
           "path": "3d-prerender/pack_restylize.py"
         },
@@ -294,6 +306,38 @@
             "3d-prerender/uv_rasterize.py"
           ],
           "path": "3d-prerender/project_texture.py"
+        },
+        {
+          "exports": [
+            "child",
+            "comfy_output",
+            "front_png",
+            "slug"
+          ],
+          "failurePaths": [
+            {
+              "in": "slug",
+              "kind": "raise",
+              "line": 11
+            },
+            {
+              "in": "child",
+              "kind": "raise",
+              "line": 20
+            },
+            {
+              "in": "child",
+              "kind": "raise",
+              "line": 23
+            },
+            {
+              "in": "comfy_output",
+              "kind": "raise",
+              "line": 31
+            }
+          ],
+          "hash": "897ad5d73f44330152b90ea104b4ee7cfb928b04be9bbcdd7179f72c7c9596f3",
+          "path": "3d-prerender/render_paths.py"
         },
         {
           "failurePaths": [
@@ -354,6 +398,24 @@
           ],
           "hash": "c6bd0c5f3960660b39e445827656aee0f83f2c70d37e69798705fad06d038a29",
           "path": "3d-prerender/sprite_render.py"
+        },
+        {
+          "exports": [
+            "test_comfy_paths_validate_components_and_format",
+            "test_front_png_keeps_pixels_and_drops_source_metadata",
+            "test_pack_jury_cli_checks_roster_before_work",
+            "test_pipeline_probe_generates_local_paths"
+          ],
+          "hash": "ae332646a3e6ba458d90518431003b89b75c367d19dadfe2f5604725b1fa3596",
+          "importsFiles": [
+            "3d-prerender/render_paths.py"
+          ],
+          "names": [
+            "3d-prerender/pack_jury.py"
+          ],
+          "path": "3d-prerender/test_render_paths.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
         },
         {
           "entry": "test_classify_skin_mask_just_above_thresholds_is_skin",
@@ -629,20 +691,19 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 1,
+          "reads": 0,
           "where": [
             "caller"
           ],
-          "writes": 9
+          "writes": 11
         }
       ],
-      "outsideReads": 1,
-      "outsideWrites": 9,
+      "outsideWrites": 11,
       "role": "code",
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 2,
+      "testedBy": 3,
       "unresolvedSites": 0
     },
     {
@@ -4527,7 +4588,7 @@
         {
           "boundary": "3d-prerender",
           "depth": 0,
-          "files": 2
+          "files": 4
         },
         {
           "boundary": "foundry",
@@ -4562,6 +4623,13 @@
       ],
       "readers": [],
       "runs": [
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "3d-prerender/test_render_paths.py",
+          "runKind": "executes",
+          "via": "pytest"
+        },
         {
           "job": "verify",
           "path": "3d-prerender/test_texture_patch_region.py",
@@ -4695,7 +4763,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 23,
+      "runsCount": 24,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -4710,7 +4778,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 14,
+          "files": 15,
           "job": "verify",
           "runner": "pytest",
           "step": "Run CPU test suite (with warnings as errors)"
@@ -5074,10 +5142,22 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "8efec6d292bfab065e664270fb80b85ddaf7c034",
-    "tracked": 213
+    "commit": "9d301e8d1d6405d29d49a4577fb25ee5ed46dfd9",
+    "tracked": 215
   },
   "landings": [
+    {
+      "readers": [
+        {
+          "by": "3d-prerender/test_render_paths.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "3d-prerender/cli.py",
+      "writers": []
+    },
     {
       "readers": [
         {
@@ -5095,6 +5175,12 @@
           "by": "3d-prerender/cli.py",
           "call": "literal",
           "confidence": "ast"
+        },
+        {
+          "by": "3d-prerender/test_render_paths.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "3d-prerender/pack_jury.py",
@@ -5793,6 +5879,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 14,
+  "testFiles": 15,
   "unassigned": []
 }
