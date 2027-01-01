@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "c7b60db3d694b06679311489ee5368ecd26d1e8c055dd5c3549574696c1d0800",
+          "hash": "e6b49deb09ebb202258585a150765fbacfb5277121220a137c91f4dd7d594f94",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -933,10 +933,10 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 5,
+      "dynamicReads": 2,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
-      "dynamicWrites": 6,
+      "dynamicWrites": 2,
       "entryPoints": [
         "foundry/cli.py"
       ],
@@ -1018,128 +1018,134 @@
             {
               "in": "cmd_register_attempt",
               "kind": "except",
-              "line": 144
+              "line": 150
             },
             {
               "in": "cmd_register_attempt",
               "kind": "except",
-              "line": 151
+              "line": 157
             },
             {
               "in": "_resolve_body_class",
               "kind": "except",
-              "line": 176
+              "line": 182
             },
             {
               "in": "cmd_check",
               "kind": "except",
-              "line": 279
+              "line": 285
             },
             {
               "in": "cmd_check",
               "kind": "raise",
-              "line": 282
+              "line": 288
             },
             {
               "in": "cmd_review_show",
               "kind": "except",
-              "line": 387
+              "line": 393
             },
             {
               "in": "cmd_attempt_detail",
               "kind": "except",
-              "line": 728
+              "line": 734
             },
             {
               "in": "cmd_finish_board",
               "kind": "except",
-              "line": 748
+              "line": 754
             },
             {
               "in": "cmd_story",
               "kind": "except",
-              "line": 764
+              "line": 770
             },
             {
               "in": "cmd_lineage",
               "kind": "except",
-              "line": 846
+              "line": 852
             },
             {
               "in": "cmd_batch_accept",
               "kind": "except",
-              "line": 1233
+              "line": 1239
             },
             {
               "in": "cmd_batch_accept",
               "kind": "raise",
-              "line": 1236
+              "line": 1242
             },
             {
               "in": "cmd_batch_reject",
               "kind": "except",
-              "line": 1311
+              "line": 1317
             },
             {
               "in": "cmd_batch_reject",
               "kind": "raise",
-              "line": 1314
+              "line": 1320
             },
             {
               "in": "cmd_export",
               "kind": "except",
-              "line": 1615
+              "line": 1622
             },
             {
               "in": "cmd_export",
               "kind": "except",
-              "line": 1617
+              "line": 1624
             },
             {
               "in": "cmd_export",
               "kind": "except",
-              "line": 1631
+              "line": 1638
             },
             {
               "in": "cmd_ship_check",
               "kind": "except",
-              "line": 1802
+              "line": 1809
             },
             {
               "in": "cmd_ship_check",
               "kind": "raise",
-              "line": 1805
+              "line": 1812
             },
             {
               "in": "cmd_ship_check",
               "kind": "except",
-              "line": 1834
+              "line": 1841
             },
             {
               "in": "cmd_ship_check",
               "kind": "raise",
-              "line": 1837
+              "line": 1844
             },
             {
               "in": "cmd_ship_export",
               "kind": "except",
-              "line": 2031
+              "line": 2041
             },
             {
               "in": "cmd_ship_export",
               "kind": "except",
-              "line": 2033
+              "line": 2043
             },
             {
               "in": "cmd_ship_export",
               "kind": "except",
-              "line": 2048
+              "line": 2058
+            },
+            {
+              "in": "main",
+              "kind": "except",
+              "line": 2324
             }
           ],
-          "hash": "57865a1ca4650fc642ce7ba7d428a9ecaf481d372259187b1e80cdd2136ec698",
+          "hash": "0a1618205925a0a4875e57ba96bdf0b2fddd9406e42d7e06ce83645ebe57293e",
           "importOrder": [
             "foundry/__init__.py",
             "foundry/db.py",
+            "foundry/paths.py",
             "foundry/mechanical.py",
             "foundry/boards.py",
             "foundry/decisions.py"
@@ -1149,14 +1155,15 @@
             "foundry/boards.py",
             "foundry/db.py",
             "foundry/decisions.py",
-            "foundry/mechanical.py"
+            "foundry/mechanical.py",
+            "foundry/paths.py"
           ],
           "path": "foundry/cli.py",
           "sequences": [
             {
               "calls": [
                 {
-                  "line": 30,
+                  "line": 31,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1171,7 +1178,14 @@
             {
               "calls": [
                 {
-                  "line": 39,
+                  "line": 40,
+                  "name": "identifier",
+                  "target": {
+                    "file": "foundry/paths.py"
+                  }
+                },
+                {
+                  "line": 41,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1186,7 +1200,14 @@
             {
               "calls": [
                 {
-                  "line": 62,
+                  "line": 64,
+                  "name": "identifier",
+                  "target": {
+                    "file": "foundry/paths.py"
+                  }
+                },
+                {
+                  "line": 66,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1201,7 +1222,14 @@
             {
               "calls": [
                 {
-                  "line": 112,
+                  "line": 116,
+                  "name": "identifier",
+                  "target": {
+                    "file": "foundry/paths.py"
+                  }
+                },
+                {
+                  "line": 118,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1216,49 +1244,87 @@
             {
               "calls": [
                 {
-                  "line": 185,
+                  "line": 176,
+                  "name": "identifier",
+                  "target": {
+                    "file": "foundry/paths.py"
+                  }
+                },
+                {
+                  "line": 176,
+                  "name": "asset_path",
+                  "target": {
+                    "file": "foundry/paths.py"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_resolve_body_class"
+            },
+            {
+              "calls": [
+                {
+                  "line": 191,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 232,
+                  "line": 176,
+                  "name": "identifier",
+                  "target": {
+                    "file": "foundry/paths.py"
+                  },
+                  "via": "_resolve_body_class"
+                },
+                {
+                  "line": 176,
+                  "name": "asset_path",
+                  "target": {
+                    "file": "foundry/paths.py"
+                  },
+                  "via": "_resolve_body_class"
+                },
+                {
+                  "line": 238,
                   "name": "run_all_gates",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 236,
+                  "line": 242,
                   "name": "add_gate_result",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 257,
+                  "line": 263,
                   "name": "add_review",
-                  "target": {
-                    "file": "foundry/__init__.py"
-                  }
-                },
-                {
-                  "line": 258,
-                  "name": "transition_attempt",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
                   "line": 264,
+                  "name": "transition_attempt",
+                  "target": {
+                    "file": "foundry/__init__.py"
+                  }
+                },
+                {
+                  "line": 270,
                   "name": "add_review",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 265,
+                  "line": 271,
                   "name": "transition_attempt",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1273,42 +1339,63 @@
             {
               "calls": [
                 {
-                  "line": 295,
+                  "line": 301,
+                  "name": "identifier",
+                  "target": {
+                    "file": "foundry/paths.py"
+                  }
+                },
+                {
+                  "line": 302,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 316,
+                  "line": 323,
                   "name": "get_run_status",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 334,
+                  "line": 341,
                   "name": "get_attempt_artifacts",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 340,
+                  "line": 347,
                   "name": "get_attempt_gates",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 350,
+                  "line": 357,
                   "name": "get_attempt_reviews",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 385,
+                  "line": 389,
+                  "name": "identifier",
+                  "target": {
+                    "file": "foundry/paths.py"
+                  }
+                },
+                {
+                  "line": 389,
+                  "name": "asset_path",
+                  "target": {
+                    "file": "foundry/paths.py"
+                  }
+                },
+                {
+                  "line": 391,
                   "name": "generate_run_board",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1323,21 +1410,21 @@
             {
               "calls": [
                 {
-                  "line": 397,
+                  "line": 403,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 425,
+                  "line": 431,
                   "name": "add_review",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 428,
+                  "line": 434,
                   "name": "transition_attempt",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1352,21 +1439,21 @@
             {
               "calls": [
                 {
-                  "line": 449,
+                  "line": 455,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 481,
+                  "line": 487,
                   "name": "add_review",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 483,
+                  "line": 489,
                   "name": "transition_attempt",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1381,7 +1468,7 @@
             {
               "calls": [
                 {
-                  "line": 494,
+                  "line": 500,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1396,7 +1483,7 @@
             {
               "calls": [
                 {
-                  "line": 540,
+                  "line": 546,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1411,14 +1498,14 @@
             {
               "calls": [
                 {
-                  "line": 720,
+                  "line": 726,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 726,
+                  "line": 732,
                   "name": "generate_attempt_detail",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1433,14 +1520,35 @@
             {
               "calls": [
                 {
-                  "line": 740,
+                  "line": 746,
+                  "name": "identifier",
+                  "target": {
+                    "file": "foundry/paths.py"
+                  }
+                },
+                {
+                  "line": 747,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 746,
+                  "line": 749,
+                  "name": "identifier",
+                  "target": {
+                    "file": "foundry/paths.py"
+                  }
+                },
+                {
+                  "line": 749,
+                  "name": "asset_path",
+                  "target": {
+                    "file": "foundry/paths.py"
+                  }
+                },
+                {
+                  "line": 752,
                   "name": "generate_finish_board",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1455,14 +1563,14 @@
             {
               "calls": [
                 {
-                  "line": 760,
+                  "line": 766,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 763,
+                  "line": 769,
                   "name": "attempt_story",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1477,21 +1585,21 @@
             {
               "calls": [
                 {
-                  "line": 812,
+                  "line": 818,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 816,
+                  "line": 822,
                   "name": "direction_lineage",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 845,
+                  "line": 851,
                   "name": "run_lineage_summary",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1506,14 +1614,14 @@
             {
               "calls": [
                 {
-                  "line": 889,
+                  "line": 895,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 891,
+                  "line": 897,
                   "name": "canonical_winners",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1528,14 +1636,14 @@
             {
               "calls": [
                 {
-                  "line": 929,
+                  "line": 935,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 931,
+                  "line": 937,
                   "name": "failure_summary",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1550,7 +1658,7 @@
             {
               "calls": [
                 {
-                  "line": 984,
+                  "line": 990,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1565,21 +1673,21 @@
             {
               "calls": [
                 {
-                  "line": 1138,
+                  "line": 1144,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 1200,
+                  "line": 1206,
                   "name": "add_review",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 1201,
+                  "line": 1207,
                   "name": "transition_attempt",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1594,21 +1702,21 @@
             {
               "calls": [
                 {
-                  "line": 1249,
+                  "line": 1255,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 1304,
+                  "line": 1310,
                   "name": "add_review",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 1306,
+                  "line": 1312,
                   "name": "transition_attempt",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1623,7 +1731,7 @@
             {
               "calls": [
                 {
-                  "line": 1324,
+                  "line": 1330,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1638,10 +1746,31 @@
             {
               "calls": [
                 {
-                  "line": 1448,
+                  "line": 1454,
+                  "name": "identifier",
+                  "target": {
+                    "file": "foundry/paths.py"
+                  }
+                },
+                {
+                  "line": 1455,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
+                  }
+                },
+                {
+                  "line": 1465,
+                  "name": "identifier",
+                  "target": {
+                    "file": "foundry/paths.py"
+                  }
+                },
+                {
+                  "line": 1489,
+                  "name": "asset_path",
+                  "target": {
+                    "file": "foundry/paths.py"
                   }
                 }
               ],
@@ -1653,36 +1782,22 @@
             {
               "calls": [
                 {
-                  "line": 1715,
+                  "line": 1722,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 1758,
+                  "line": 1765,
                   "name": "run_per_attempt_gates",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 1761,
+                  "line": 1768,
                   "name": "add_gate_result",
-                  "target": {
-                    "file": "foundry/__init__.py"
-                  }
-                },
-                {
-                  "line": 1780,
-                  "name": "add_review",
-                  "target": {
-                    "file": "foundry/__init__.py"
-                  }
-                },
-                {
-                  "line": 1781,
-                  "name": "transition_attempt",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
@@ -1702,14 +1817,28 @@
                   }
                 },
                 {
-                  "line": 1815,
+                  "line": 1794,
+                  "name": "add_review",
+                  "target": {
+                    "file": "foundry/__init__.py"
+                  }
+                },
+                {
+                  "line": 1795,
+                  "name": "transition_attempt",
+                  "target": {
+                    "file": "foundry/__init__.py"
+                  }
+                },
+                {
+                  "line": 1822,
                   "name": "gate_ship_footprint_consistency",
                   "target": {
                     "file": "foundry/__init__.py"
                   }
                 },
                 {
-                  "line": 1823,
+                  "line": 1830,
                   "name": "add_gate_result",
                   "target": {
                     "file": "foundry/__init__.py"
@@ -1724,10 +1853,31 @@
             {
               "calls": [
                 {
-                  "line": 1869,
+                  "line": 1876,
+                  "name": "identifier",
+                  "target": {
+                    "file": "foundry/paths.py"
+                  }
+                },
+                {
+                  "line": 1877,
                   "name": "init_db",
                   "target": {
                     "file": "foundry/__init__.py"
+                  }
+                },
+                {
+                  "line": 1892,
+                  "name": "identifier",
+                  "target": {
+                    "file": "foundry/paths.py"
+                  }
+                },
+                {
+                  "line": 1926,
+                  "name": "asset_path",
+                  "target": {
+                    "file": "foundry/paths.py"
                   }
                 }
               ],
@@ -1735,6 +1885,39 @@
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "cmd_ship_export"
+            },
+            {
+              "calls": [
+                {
+                  "line": 2162,
+                  "name": "identifier",
+                  "passed": true,
+                  "target": {
+                    "file": "foundry/paths.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "build_parser"
+            },
+            {
+              "calls": [
+                {
+                  "line": 2162,
+                  "name": "identifier",
+                  "passed": true,
+                  "target": {
+                    "file": "foundry/paths.py"
+                  },
+                  "via": "build_parser"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "main"
             }
           ]
         },
@@ -1969,6 +2152,48 @@
             "foundry/db.py"
           ],
           "path": "foundry/mechanical.py"
+        },
+        {
+          "entry": "asset_path",
+          "entryRule": 4,
+          "exports": [
+            "asset_path",
+            "identifier"
+          ],
+          "failurePaths": [
+            {
+              "in": "identifier",
+              "kind": "raise",
+              "line": 17
+            },
+            {
+              "in": "asset_path",
+              "kind": "raise",
+              "line": 27
+            },
+            {
+              "in": "asset_path",
+              "kind": "raise",
+              "line": 29
+            }
+          ],
+          "hash": "f1f132fd72c34bbf22b020565c9b4fa356c3f5d7f6013c5cfbab64d71bc4f117",
+          "path": "foundry/paths.py",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 26,
+                  "name": "resolve",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "asset_path"
+            }
+          ]
         }
       ],
       "globs": [
@@ -1979,20 +2204,20 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 1,
+          "reads": 4,
           "where": [
             "caller"
           ],
-          "writes": 4
+          "writes": 7
         }
       ],
-      "outsideReads": 1,
-      "outsideWrites": 4,
+      "outsideReads": 4,
+      "outsideWrites": 7,
       "role": "code",
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 10,
+      "testedBy": 11,
       "unresolvedSites": 0
     },
     {
@@ -2091,10 +2316,10 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 2,
+      "dynamicReads": 3,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
-      "dynamicWrites": 5,
+      "dynamicWrites": 19,
       "entryPoints": [],
       "externals": 0,
       "files": [
@@ -2190,66 +2415,67 @@
             {
               "in": "validate_godot_exe",
               "kind": "raise",
-              "line": 66
+              "line": 70
             },
             {
               "in": "run_godot_import",
               "kind": "except",
-              "line": 401
-            },
-            {
-              "in": "run_godot_import",
-              "kind": "raise",
-              "line": 403
-            },
-            {
-              "in": "run_godot_import",
-              "kind": "except",
-              "line": 407
-            },
-            {
-              "in": "run_godot_import",
-              "kind": "raise",
-              "line": 409
-            },
-            {
-              "in": "run_godot_import",
-              "kind": "raise",
               "line": 415
             },
             {
+              "in": "run_godot_import",
+              "kind": "raise",
+              "line": 417
+            },
+            {
+              "in": "run_godot_import",
+              "kind": "except",
+              "line": 421
+            },
+            {
+              "in": "run_godot_import",
+              "kind": "raise",
+              "line": 423
+            },
+            {
+              "in": "run_godot_import",
+              "kind": "raise",
+              "line": 429
+            },
+            {
               "in": "run_godot_capture",
               "kind": "except",
-              "line": 437
+              "line": 451
             },
             {
               "in": "run_godot_capture",
               "kind": "raise",
-              "line": 439
+              "line": 453
             },
             {
               "in": "run_godot_capture",
               "kind": "except",
-              "line": 443
+              "line": 457
             },
             {
               "in": "run_godot_capture",
               "kind": "raise",
-              "line": 445
+              "line": 459
             },
             {
               "in": "run_godot_capture",
               "kind": "raise",
-              "line": 452
+              "line": 466
             },
             {
               "in": "run_finish_pipeline",
               "kind": "except",
-              "line": 537
+              "line": 552
             }
           ],
-          "hash": "23e6ffee92db00932f32ff8a652f326fb6c89131962492edca80f7288c9011b6",
+          "hash": "58b2611db456adac93467a1eaad2f8e6e38dff68f7744f8ac74dde8c754612ea",
           "importOrder": [
+            "foundry/paths.py",
             "foundry/cli.py",
             "foundry/__init__.py",
             "foundry/db.py"
@@ -2257,7 +2483,8 @@
           "importsFiles": [
             "foundry/__init__.py",
             "foundry/cli.py",
-            "foundry/db.py"
+            "foundry/db.py",
+            "foundry/paths.py"
           ],
           "path": "pipeline/foundry_finish.py"
         },
@@ -2331,20 +2558,23 @@
             {
               "in": "generate_and_register",
               "kind": "except",
-              "line": 411
+              "line": 414
             },
             {
               "in": "generate_and_register",
               "kind": "except",
-              "line": 419
+              "line": 422
             },
             {
               "in": "generate_and_register",
               "kind": "except",
-              "line": 444
+              "line": 447
             }
           ],
-          "hash": "5e1d3c562e76ef0b48a87ddaf85f503010954da4d7cbd52f432289aabbc8009b",
+          "hash": "32a530d2bc80dcd69c3450245af6a59ba58749f5ddbb2dc490a6aa6c85bbdb44",
+          "importsFiles": [
+            "foundry/paths.py"
+          ],
           "path": "pipeline/foundry_gen.py"
         },
         {
@@ -2420,20 +2650,23 @@
             {
               "in": "generate_iterative",
               "kind": "except",
-              "line": 591
+              "line": 594
             },
             {
               "in": "generate_iterative",
               "kind": "except",
-              "line": 637
+              "line": 640
             },
             {
               "in": "generate_iterative",
               "kind": "except",
-              "line": 675
+              "line": 678
             }
           ],
-          "hash": "2e07fc1362d6a94f3226251a2f3c6790e1d5a0bdbfeef0304af3c57fa884ca4b",
+          "hash": "b6df735f5bba067a9257794196bc3af3652b5ee27b760478a4197403ad5c10a5",
+          "importsFiles": [
+            "foundry/paths.py"
+          ],
           "path": "pipeline/foundry_gen_iterative.py"
         },
         {
@@ -2501,20 +2734,23 @@
             {
               "in": "generate_morph",
               "kind": "except",
-              "line": 484
+              "line": 487
             },
             {
               "in": "generate_morph",
               "kind": "except",
-              "line": 492
+              "line": 495
             },
             {
               "in": "generate_morph",
               "kind": "except",
-              "line": 526
+              "line": 529
             }
           ],
-          "hash": "9466b7dfcd1d36d59bc44a61b8d7c2d729d242171a48ef07a788782fdc622cb4",
+          "hash": "0a1b1166ff374d6d3fd26661e012d2c44111344310d4a3a9f330306110a2cabd",
+          "importsFiles": [
+            "foundry/paths.py"
+          ],
           "path": "pipeline/foundry_gen_morph.py"
         },
         {
@@ -2547,7 +2783,10 @@
               "line": 266
             }
           ],
-          "hash": "f39ca2895a41922ee07c96800e98c032c685b8f08059b1e7f176e7dc77bab1b8",
+          "hash": "89215d3efc7b6d55666e44e4ad9847f5622d0bc62f6449dbe7b639fb316c71dd",
+          "importsFiles": [
+            "foundry/paths.py"
+          ],
           "path": "pipeline/foundry_gen_turnaround.py"
         },
         {
@@ -2601,29 +2840,30 @@
             {
               "in": "ingest",
               "kind": "raise",
-              "line": 179
+              "line": 184
             },
             {
               "in": "ingest",
               "kind": "raise",
-              "line": 188
+              "line": 193
             },
             {
               "in": "ingest",
               "kind": "raise",
-              "line": 287
+              "line": 292
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 358
+              "line": 363
             }
           ],
-          "hash": "0934fe962b6ba0442f6e4ffb56e548e721e8470f5317bf6a4227deadf901fa37",
+          "hash": "3c4ff3946898dc88ff2f14c76d3b62e8ab034605772c045b2335bb518e8a9ebd",
           "importsFiles": [
             "foundry/__init__.py",
             "foundry/cli.py",
             "foundry/db.py",
+            "foundry/paths.py",
             "pipeline/foundry_gen.py"
           ],
           "path": "pipeline/foundry_ingest.py"
@@ -2690,34 +2930,36 @@
             {
               "in": "derive_maps",
               "kind": "except",
-              "line": 235
+              "line": 237
             },
             {
               "in": "derive_maps",
               "kind": "except",
-              "line": 278
+              "line": 280
             },
             {
               "in": "derive_maps",
               "kind": "except",
-              "line": 313
+              "line": 315
             },
             {
               "in": "derive_maps",
               "kind": "except",
-              "line": 345
+              "line": 347
             }
           ],
-          "hash": "84dffc27c07b8a2c8f2703486d8dc0bd44e7c1341deab46f80fa36328d28282d",
+          "hash": "8729290a1b56a55020529947119412ddbc59ac72f4237ff2ce2e11029331903f",
           "importOrder": [
             "foundry/__init__.py",
             "foundry/db.py",
+            "foundry/paths.py",
             "foundry/cli.py"
           ],
           "importsFiles": [
             "foundry/__init__.py",
             "foundry/cli.py",
-            "foundry/db.py"
+            "foundry/db.py",
+            "foundry/paths.py"
           ],
           "path": "pipeline/foundry_maps.py"
         },
@@ -3188,7 +3430,7 @@
           "where": [
             "caller"
           ],
-          "writes": 1
+          "writes": 5
         },
         {
           "reads": 0,
@@ -3200,12 +3442,12 @@
         }
       ],
       "outsideReads": 7,
-      "outsideWrites": 8,
+      "outsideWrites": 12,
       "role": "code",
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 2,
+      "testedBy": 3,
       "unresolvedSites": 0
     },
     {
@@ -3391,7 +3633,7 @@
       ],
       "importConfidence": "full",
       "name": "render-lab",
-      "origin": "mixed",
+      "origin": "authored",
       "role": "code",
       "testedBy": 0,
       "unresolvedSites": 0
@@ -3457,7 +3699,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "c479e13ee23d0919fe806935a6e4f59ff0c465cbde3240a8466566e32278d590",
+          "hash": "ca91e0abf409e765b4300faa78107dc636f2f7fdc03810e112519570f13eb108",
           "path": "README.md"
         },
         {
@@ -3599,11 +3841,35 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "b16cad2daa32fb933406257a4fef9c59387efe0b449583c63711b92999a2ea8c",
+          "hash": "63d635241c096c968ff777c4b49a99364a517bd13b48c2723535c99603464d2d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "chromium"
+                }
+              ],
+              "purl": "pkg:npm/playwright-core",
+              "specifier": "playwright-core",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/playwright-core"
+            }
+          ],
+          "path": "site/check-site.mjs"
+        },
+        {
+          "hash": "27263310439fc959a67772184fe8958df03488bfb57d66848c79744bba9c9c03",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "2c5ddff9612c578ae239328ca43e1bc586ef650203b65ef9630c28d7735ad44a",
+          "hash": "aa84aa067e107432aaf152903b7146dbd0a92e3f7b59ca0b8eb76cd84aac6504",
           "path": "site/package.json"
         },
         {
@@ -3802,7 +4068,7 @@
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "2c6bb780671abe93b5c8517079beb38046532601e6f2246c024c3831d85a67ae",
+          "hash": "85dee3f417045ab26463ecc3eab469865b723fac28b23234bf4d76b3776b65cf",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -3828,6 +4094,34 @@
       "entryPoints": [],
       "externals": 0,
       "files": [
+        {
+          "exports": [
+            "test_accepted_direction_checked_before_asset_copy",
+            "test_capture_template_uses_validated_names",
+            "test_existing_registry_subject_rechecked_before_export",
+            "test_invalid_identifiers",
+            "test_output_ancestors_must_be_ordinary_directories",
+            "test_portable_names",
+            "test_real_cli_checks_names_before_registration"
+          ],
+          "hash": "c93a0786fdd1bc9c77ac3510b88e09ebf4bb9b75e14f80327d9b604a73b35339",
+          "importsFiles": [
+            "foundry/__init__.py",
+            "foundry/cli.py",
+            "foundry/db.py",
+            "foundry/paths.py",
+            "pipeline/foundry_finish.py"
+          ],
+          "names": [
+            "game/godot/render-lab/scripts/auto_lab.gd"
+          ],
+          "path": "tests/test_asset_paths.py",
+          "pytestStyle": true,
+          "spawns": [
+            "foundry/cli.py"
+          ],
+          "testFramework": "pytest"
+        },
         {
           "exports": [
             "test_build_parser_constructs",
@@ -4061,6 +4355,41 @@
       "checksCount": 12,
       "commands": [
         {
+          "dir": "site",
+          "job": "site-accessibility",
+          "programs": [
+            "npm"
+          ],
+          "step": "2"
+        },
+        {
+          "dir": "site",
+          "job": "site-accessibility",
+          "programs": [
+            "npm"
+          ],
+          "step": "3"
+        },
+        {
+          "dir": "site",
+          "job": "site-accessibility",
+          "programs": [
+            "npm"
+          ],
+          "step": "4"
+        },
+        {
+          "dir": "site",
+          "job": "site-accessibility",
+          "programs": [
+            "./node_modules/.bin/astro",
+            "curl",
+            "node",
+            "trap"
+          ],
+          "step": "Verify light and dark contrast"
+        },
+        {
           "dir": "",
           "job": "verify",
           "programs": [
@@ -4130,6 +4459,35 @@
       "jobs": [
         {
           "basis": "declared",
+          "name": "site-accessibility",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
           "name": "verify",
           "runsOn": [
             {
@@ -4158,9 +4516,7 @@
           ]
         }
       ],
-      "landings": [
-        "game/godot/render-lab/scripts/auto_lab.gd"
-      ],
+      "landings": [],
       "mentions": [],
       "name": "CI",
       "permissions": [
@@ -4176,7 +4532,7 @@
         {
           "boundary": "foundry",
           "depth": 0,
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "fuzz",
@@ -4194,19 +4550,17 @@
           "files": 6
         },
         {
+          "boundary": "site",
+          "depth": 0,
+          "files": 6
+        },
+        {
           "boundary": "tests",
           "depth": 0,
-          "files": 10
+          "files": 11
         }
       ],
-      "readers": [
-        {
-          "by": "game/godot/render-lab/scenes/render_lab.tscn",
-          "call": "import",
-          "confidence": "ast",
-          "target": "game/godot/render-lab/scripts/auto_lab.gd"
-        }
-      ],
+      "readers": [],
       "runs": [
         {
           "job": "verify",
@@ -4310,6 +4664,26 @@
           "via": "pytest"
         },
         {
+          "job": "site-accessibility",
+          "matched": true,
+          "path": "site/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "job": "site-accessibility",
+          "path": "site/check-site.mjs",
+          "runKind": "executes"
+        },
+        {
+          "directory": true,
+          "job": "site-accessibility",
+          "matched": true,
+          "path": "site/src/",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
           "directory": true,
           "job": "verify",
           "path": "tests/",
@@ -4321,7 +4695,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 20,
+      "runsCount": 23,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -4336,7 +4710,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 13,
+          "files": 14,
           "job": "verify",
           "runner": "pytest",
           "step": "Run CPU test suite (with warnings as errors)"
@@ -4379,10 +4753,6 @@
           "tool": "uv sync",
           "why": "no setup-python step before it"
         }
-      ],
-      "untrackedLandings": [
-        "bakeoff/",
-        "game/godot/render-lab/assets/"
       ],
       "uses": [
         "actions/checkout",
@@ -4704,8 +5074,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "1d7349c5b7970ae2bbba871b6f28a29db758c160",
-    "tracked": 210
+    "commit": "8efec6d292bfab065e664270fb80b85ddaf7c034",
+    "tracked": 213
   },
   "landings": [
     {
@@ -4838,33 +5208,7 @@
           "confidence": "ast"
         },
         {
-          "by": "pipeline/foundry_gen.py",
-          "confidence": "ast",
-          "unless": [
-            "main"
-          ]
-        },
-        {
-          "by": "pipeline/foundry_gen_iterative.py",
-          "confidence": "ast"
-        },
-        {
-          "by": "pipeline/foundry_gen_morph.py",
-          "confidence": "ast",
-          "unless": [
-            "main"
-          ]
-        },
-        {
-          "by": "pipeline/foundry_gen_turnaround.py",
-          "confidence": "ast"
-        },
-        {
           "by": "pipeline/foundry_gen_zero123.py",
-          "confidence": "ast"
-        },
-        {
-          "by": "pipeline/foundry_maps.py",
           "confidence": "ast"
         },
         {
@@ -4901,50 +5245,18 @@
       ]
     },
     {
-      "readers": [],
-      "target": "game/godot/render-lab/assets",
-      "tracked": false,
-      "writers": [
-        {
-          "by": "pipeline/foundry_finish.py",
-          "confidence": "ast"
-        }
-      ]
-    },
-    {
       "readers": [
         {
           "by": "pipeline/foundry_finish.py",
-          "call": "glob",
+          "call": "literal",
           "confidence": "ast"
         }
       ],
-      "target": "game/godot/render-lab/screenshots",
+      "target": "game/godot/render-lab",
       "writers": []
     },
     {
       "readers": [
-        {
-          "by": "game/godot/render-lab/scenes/render_lab.tscn",
-          "call": "import",
-          "confidence": "ast"
-        }
-      ],
-      "target": "game/godot/render-lab/scripts/auto_lab.gd",
-      "writers": [
-        {
-          "by": "pipeline/foundry_finish.py",
-          "confidence": "ast"
-        }
-      ]
-    },
-    {
-      "readers": [
-        {
-          "by": "foundry/cli.py",
-          "call": "open",
-          "confidence": "ast"
-        },
         {
           "by": "pipeline/batch_02_canon.md",
           "call": "--config",
@@ -5390,7 +5702,7 @@
       "path": "site/package.json",
       "private": true,
       "role": "installed",
-      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "roleFrom": "door CI, job site-accessibility, step 2: npm ci in site",
       "version": "0.0.1"
     }
   ],
@@ -5453,7 +5765,27 @@
       "name": "vite",
       "purl": "pkg:npm/vite",
       "range": "^8.0.3",
-      "version": "8.4.0",
+      "version": "8.4.6",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "axe-core",
+      "purl": "pkg:npm/axe-core",
+      "range": "4.14.1",
+      "version": "4.14.1",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "playwright-core",
+      "purl": "pkg:npm/playwright-core",
+      "range": "1.66.1",
+      "version": "1.66.1",
       "versionFrom": "site/package-lock.json"
     }
   ],
@@ -5461,6 +5793,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 13,
+  "testFiles": 14,
   "unassigned": []
 }
