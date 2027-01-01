@@ -9,6 +9,7 @@ from pathlib import Path
 import cv2, numpy as np
 from PIL import Image
 import config
+from render_paths import child, comfy_output, slug
 
 COMFY_URL = config.COMFY_URL
 COMFY_ROOT = config.COMFY_ROOT
@@ -36,10 +37,10 @@ NEG = ("anime, manga, cel shaded, 3d render, cgi, smooth plastic, glossy, video 
 def prep(render_png, tag):
     m = Image.open(render_png).convert("RGBA").resize((DIM, DIM), Image.LANCZOS)
     cv = Image.new("RGBA", (DIM, DIM), BG + (255,)); cv.alpha_composite(m)
-    init = cv.convert("RGB"); init.save(COMFY_IN / f"pr_{tag}_init.png")
+    init = cv.convert("RGB"); init.save(child(COMFY_IN, f"pr_{tag}_init.png"))
     g = cv2.cvtColor(np.asarray(init), cv2.COLOR_RGB2GRAY)
     e = cv2.dilate(cv2.Canny(g, 60, 150), np.ones((2, 2), np.uint8), 1)
-    cv2.imwrite(str(COMFY_IN / f"pr_{tag}_canny.png"), e)
+    cv2.imwrite(str(child(COMFY_IN, f"pr_{tag}_canny.png")), e)
     return f"pr_{tag}_init.png", f"pr_{tag}_canny.png"
 
 def graph(init_name, ctrl_name, pos, seed, denoise, ctrl_strength, prefix):
@@ -80,51 +81,54 @@ def submit(g, dst):
             st = hist[pid].get("status", {})
             if st.get("status_str") == "error": raise RuntimeError(f"ComfyUI error: {st.get('messages')}")
             if hist[pid].get("outputs"):
-                img = hist[pid]["outputs"]["9"]["images"][0]; src = COMFY_OUT / img["subfolder"] / img["filename"]
+                img = hist[pid]["outputs"]["9"]["images"][0]; src = comfy_output(COMFY_OUT, img)
                 for _w in range(120):
-                    if src.exists(): Image.open(src).convert("RGB").save(dst); return dst
+                    if src.exists():
+                        with Image.open(comfy_output(COMFY_OUT, img), formats=["PNG"]) as rendered:
+                            rendered.convert("RGB").save(dst)
+                        return dst
                     time.sleep(0.5)
         time.sleep(0.5)
     raise RuntimeError("timed out")
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", default=None); ap.add_argument("--denoise", type=float, default=0.7)
+    ap.add_argument("--only", type=slug, default=None); ap.add_argument("--denoise", type=float, default=0.7)
     ap.add_argument("--ctrl", type=float, default=0.9); ap.add_argument("--seed", type=int, default=770700)
     a = ap.parse_args()
     try:
-        roster = {c["slug"]: c["subject"] for c in json.loads(ROSTER.read_text())}
+        roster = {slug(c["slug"]): c["subject"] for c in json.loads(ROSTER.read_text())}
     except FileNotFoundError:
         raise SystemExit(f"ERROR: roster file not found: {ROSTER} (set SF_ROSTER to override)")
-    except (json.JSONDecodeError, OSError) as e:
+    except (ValueError, KeyError, TypeError, OSError) as e:
         raise SystemExit(f"ERROR: roster file malformed or unreadable ({ROSTER}): {e}")
     slugs = [a.only] if a.only else list(roster.keys())
     free()
     failed = []
     for s in slugs:
-        subj = roster.get(s, "a fantasy pirate"); sdir = PACK / f"{s}_sprite"
+        subj = roster.get(s, "a fantasy pirate"); sdir = child(PACK, f"{s}_sprite")
         if not sdir.exists(): print(f"  SKIP {s} (no sprite dir)"); continue
-        out = sdir / "_styled"; out.mkdir(exist_ok=True)
+        out = child(sdir, "_styled"); out.mkdir(exist_ok=True)
         try:
             for i in range(8):
-                ren = sdir / f"dir_{i}.png"
+                ren = child(sdir, f"dir_{i}.png")
                 if not ren.exists(): continue
                 pos = (f"sfhd style, {subj}, {DIRHINT[i]}, full body, standing, both feet on the ground, single figure, "
                        f"hand-painted painterly concept art, matte illustration, soft warm light, plain pale background")
                 init_name, ctrl_name = prep(ren, f"{s}_{i}")
-                submit(graph(init_name, ctrl_name, pos, a.seed, a.denoise, a.ctrl, f"pk_{s}_{i}"), out / f"styled_{i}.png")
+                submit(graph(init_name, ctrl_name, pos, a.seed, a.denoise, a.ctrl, f"pk_{s}_{i}"), child(out, f"styled_{i}.png"))
                 print(f"  {s} dir_{i} -> styled", flush=True)
         except Exception as e:
             print(f"  FAILED {s}: {e}", flush=True)
             failed.append(s)
             continue
         # styled sheet
-        ims = [Image.open(out / f"styled_{i}.png").convert("RGB") for i in range(8) if (out / f"styled_{i}.png").exists()]
+        ims = [Image.open(child(out, f"styled_{i}.png")).convert("RGB") for i in range(8) if (child(out, f"styled_{i}.png")).exists()]
         if ims:
             g = 8; w = sum(im.width for im in ims) + g*(len(ims)+1); h = max(im.height for im in ims) + 2*g
             M = Image.new("RGB", (w, h), (40, 40, 46)); x = g
             for im in ims: M.paste(im, (x, g)); x += im.width + g
-            M.save(out / "_styled_sheet.png")
+            M.save(child(out, "_styled_sheet.png"))
         print(f"DONE {s}", flush=True)
     if failed:
         print(f"FAILED SLUGS ({len(failed)}): {', '.join(failed)}", flush=True)

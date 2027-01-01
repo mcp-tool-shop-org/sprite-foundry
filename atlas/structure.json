@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "c7b60db3d694b06679311489ee5368ecd26d1e8c055dd5c3549574696c1d0800",
+          "hash": "e6b49deb09ebb202258585a150765fbacfb5277121220a137c91f4dd7d594f94",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -39,7 +39,7 @@
       "dynamicReads": 3,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
-      "dynamicWrites": 3,
+      "dynamicWrites": 2,
       "entryPoints": [
         "3d-prerender/cli.py"
       ],
@@ -87,17 +87,18 @@
             {
               "in": "cmd_doctor",
               "kind": "except",
-              "line": 111
+              "line": 112
             },
             {
               "in": "cmd_doctor",
               "kind": "except",
-              "line": 114
+              "line": 115
             }
           ],
-          "hash": "a2d9f619b8d3a70f977e27c58bb509a407b72190bb8d8581d751b96c23c45f2f",
+          "hash": "1429917a6ccddd7140b83f36bd94b9211636b7cb7bf03b22be33acdf0e026dd2",
           "importsFiles": [
-            "3d-prerender/config.py"
+            "3d-prerender/config.py",
+            "3d-prerender/render_paths.py"
           ],
           "path": "3d-prerender/cli.py"
         },
@@ -114,16 +115,17 @@
             {
               "in": "submit",
               "kind": "raise",
-              "line": 54
+              "line": 58
             },
             {
               "kind": "except",
-              "line": 62
+              "line": 66
             }
           ],
-          "hash": "2a0e9f5ffe82983a546f9640e6ad989453e37890dcc45526a8c0dfda9dff4c23",
+          "hash": "c5c2303816ee382c7bc5841084cf12973a904d357c1e712b3e3bd81b05a0a4f0",
           "importsFiles": [
-            "3d-prerender/config.py"
+            "3d-prerender/config.py",
+            "3d-prerender/render_paths.py"
           ],
           "path": "3d-prerender/harpooner_concept.py"
         },
@@ -186,29 +188,38 @@
           "failurePaths": [
             {
               "kind": "except",
-              "line": 18
-            },
-            {
-              "kind": "raise",
               "line": 19
             },
             {
-              "kind": "except",
+              "kind": "raise",
               "line": 20
             },
             {
-              "kind": "raise",
+              "kind": "except",
               "line": 21
+            },
+            {
+              "kind": "raise",
+              "line": 22
+            },
+            {
+              "kind": "except",
+              "line": 36
+            },
+            {
+              "kind": "raise",
+              "line": 37
             },
             {
               "in": "call",
               "kind": "except",
-              "line": 44
+              "line": 52
             }
           ],
-          "hash": "a26914ab7ee9e8458658aac48dd1dfdf7ab0ef61ea1bc9ef9e8aac0ee510cc04",
+          "hash": "d3d0de4977a4bd997ce6caf97e926f8a32de199f523379780b1f03e863061e38",
           "importsFiles": [
-            "3d-prerender/config.py"
+            "3d-prerender/config.py",
+            "3d-prerender/render_paths.py"
           ],
           "path": "3d-prerender/pack_jury.py"
         },
@@ -224,47 +235,48 @@
             {
               "in": "free",
               "kind": "except",
-              "line": 72
+              "line": 73
             },
             {
               "in": "submit",
               "kind": "raise",
-              "line": 81
+              "line": 82
             },
             {
               "in": "submit",
               "kind": "raise",
-              "line": 88
+              "line": 92
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 97
+              "line": 101
             },
             {
               "in": "main",
               "kind": "raise",
-              "line": 98
+              "line": 102
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 99
+              "line": 103
             },
             {
               "in": "main",
               "kind": "raise",
-              "line": 100
+              "line": 104
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 117
+              "line": 121
             }
           ],
-          "hash": "0fd0f062ca98fc777d6c773b2789c9a72c0f30f6565128ad4577dd4400aa79f4",
+          "hash": "e008bdcf911ef0181aae8a26df6b05339c11fde08c4e22da80435d16a57a6aba",
           "importsFiles": [
-            "3d-prerender/config.py"
+            "3d-prerender/config.py",
+            "3d-prerender/render_paths.py"
           ],
           "path": "3d-prerender/pack_restylize.py"
         },
@@ -294,6 +306,38 @@
             "3d-prerender/uv_rasterize.py"
           ],
           "path": "3d-prerender/project_texture.py"
+        },
+        {
+          "exports": [
+            "child",
+            "comfy_output",
+            "front_png",
+            "slug"
+          ],
+          "failurePaths": [
+            {
+              "in": "slug",
+              "kind": "raise",
+              "line": 11
+            },
+            {
+              "in": "child",
+              "kind": "raise",
+              "line": 20
+            },
+            {
+              "in": "child",
+              "kind": "raise",
+              "line": 23
+            },
+            {
+              "in": "comfy_output",
+              "kind": "raise",
+              "line": 31
+            }
+          ],
+          "hash": "897ad5d73f44330152b90ea104b4ee7cfb928b04be9bbcdd7179f72c7c9596f3",
+          "path": "3d-prerender/render_paths.py"
         },
         {
           "failurePaths": [
@@ -354,6 +398,24 @@
           ],
           "hash": "c6bd0c5f3960660b39e445827656aee0f83f2c70d37e69798705fad06d038a29",
           "path": "3d-prerender/sprite_render.py"
+        },
+        {
+          "exports": [
+            "test_comfy_paths_validate_components_and_format",
+            "test_front_png_keeps_pixels_and_drops_source_metadata",
+            "test_pack_jury_cli_checks_roster_before_work",
+            "test_pipeline_probe_generates_local_paths"
+          ],
+          "hash": "ae332646a3e6ba458d90518431003b89b75c367d19dadfe2f5604725b1fa3596",
+          "importsFiles": [
+            "3d-prerender/render_paths.py"
+          ],
+          "names": [
+            "3d-prerender/pack_jury.py"
+          ],
+          "path": "3d-prerender/test_render_paths.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
         },
         {
           "entry": "test_classify_skin_mask_just_above_thresholds_is_skin",
@@ -629,20 +691,19 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 1,
+          "reads": 0,
           "where": [
             "caller"
           ],
-          "writes": 9
+          "writes": 11
         }
       ],
-      "outsideReads": 1,
-      "outsideWrites": 9,
+      "outsideWrites": 11,
       "role": "code",
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 2,
+      "testedBy": 3,
       "unresolvedSites": 0
     },
     {
@@ -3457,7 +3518,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "c479e13ee23d0919fe806935a6e4f59ff0c465cbde3240a8466566e32278d590",
+          "hash": "ca91e0abf409e765b4300faa78107dc636f2f7fdc03810e112519570f13eb108",
           "path": "README.md"
         },
         {
@@ -3599,11 +3660,35 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "b16cad2daa32fb933406257a4fef9c59387efe0b449583c63711b92999a2ea8c",
+          "hash": "63d635241c096c968ff777c4b49a99364a517bd13b48c2723535c99603464d2d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "chromium"
+                }
+              ],
+              "purl": "pkg:npm/playwright-core",
+              "specifier": "playwright-core",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/playwright-core"
+            }
+          ],
+          "path": "site/check-site.mjs"
+        },
+        {
+          "hash": "27263310439fc959a67772184fe8958df03488bfb57d66848c79744bba9c9c03",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "2c5ddff9612c578ae239328ca43e1bc586ef650203b65ef9630c28d7735ad44a",
+          "hash": "aa84aa067e107432aaf152903b7146dbd0a92e3f7b59ca0b8eb76cd84aac6504",
           "path": "site/package.json"
         },
         {
@@ -3802,7 +3887,7 @@
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "2c6bb780671abe93b5c8517079beb38046532601e6f2246c024c3831d85a67ae",
+          "hash": "85dee3f417045ab26463ecc3eab469865b723fac28b23234bf4d76b3776b65cf",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -4061,6 +4146,41 @@
       "checksCount": 12,
       "commands": [
         {
+          "dir": "site",
+          "job": "site-accessibility",
+          "programs": [
+            "npm"
+          ],
+          "step": "2"
+        },
+        {
+          "dir": "site",
+          "job": "site-accessibility",
+          "programs": [
+            "npm"
+          ],
+          "step": "3"
+        },
+        {
+          "dir": "site",
+          "job": "site-accessibility",
+          "programs": [
+            "npm"
+          ],
+          "step": "4"
+        },
+        {
+          "dir": "site",
+          "job": "site-accessibility",
+          "programs": [
+            "./node_modules/.bin/astro",
+            "curl",
+            "node",
+            "trap"
+          ],
+          "step": "Verify light and dark contrast"
+        },
+        {
           "dir": "",
           "job": "verify",
           "programs": [
@@ -4130,6 +4250,35 @@
       "jobs": [
         {
           "basis": "declared",
+          "name": "site-accessibility",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
           "name": "verify",
           "runsOn": [
             {
@@ -4171,7 +4320,7 @@
         {
           "boundary": "3d-prerender",
           "depth": 0,
-          "files": 2
+          "files": 4
         },
         {
           "boundary": "foundry",
@@ -4194,6 +4343,11 @@
           "files": 6
         },
         {
+          "boundary": "site",
+          "depth": 0,
+          "files": 6
+        },
+        {
           "boundary": "tests",
           "depth": 0,
           "files": 10
@@ -4208,6 +4362,13 @@
         }
       ],
       "runs": [
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "3d-prerender/test_render_paths.py",
+          "runKind": "executes",
+          "via": "pytest"
+        },
         {
           "job": "verify",
           "path": "3d-prerender/test_texture_patch_region.py",
@@ -4310,6 +4471,26 @@
           "via": "pytest"
         },
         {
+          "job": "site-accessibility",
+          "matched": true,
+          "path": "site/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "job": "site-accessibility",
+          "path": "site/check-site.mjs",
+          "runKind": "executes"
+        },
+        {
+          "directory": true,
+          "job": "site-accessibility",
+          "matched": true,
+          "path": "site/src/",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
           "directory": true,
           "job": "verify",
           "path": "tests/",
@@ -4321,7 +4502,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 20,
+      "runsCount": 24,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -4336,7 +4517,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 13,
+          "files": 14,
           "job": "verify",
           "runner": "pytest",
           "step": "Run CPU test suite (with warnings as errors)"
@@ -4704,10 +4885,22 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "1d7349c5b7970ae2bbba871b6f28a29db758c160",
-    "tracked": 210
+    "commit": "8efec6d292bfab065e664270fb80b85ddaf7c034",
+    "tracked": 213
   },
   "landings": [
+    {
+      "readers": [
+        {
+          "by": "3d-prerender/test_render_paths.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "3d-prerender/cli.py",
+      "writers": []
+    },
     {
       "readers": [
         {
@@ -4725,6 +4918,12 @@
           "by": "3d-prerender/cli.py",
           "call": "literal",
           "confidence": "ast"
+        },
+        {
+          "by": "3d-prerender/test_render_paths.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "3d-prerender/pack_jury.py",
@@ -5390,7 +5589,7 @@
       "path": "site/package.json",
       "private": true,
       "role": "installed",
-      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "roleFrom": "door CI, job site-accessibility, step 2: npm ci in site",
       "version": "0.0.1"
     }
   ],
@@ -5453,7 +5652,27 @@
       "name": "vite",
       "purl": "pkg:npm/vite",
       "range": "^8.0.3",
-      "version": "8.4.0",
+      "version": "8.4.6",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "axe-core",
+      "purl": "pkg:npm/axe-core",
+      "range": "4.14.1",
+      "version": "4.14.1",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "playwright-core",
+      "purl": "pkg:npm/playwright-core",
+      "range": "1.66.1",
+      "version": "1.66.1",
       "versionFrom": "site/package-lock.json"
     }
   ],
@@ -5461,6 +5680,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 13,
+  "testFiles": 14,
   "unassigned": []
 }

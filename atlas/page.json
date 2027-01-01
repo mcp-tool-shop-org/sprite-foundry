@@ -48,6 +48,14 @@
       "partLabel": "3d-prerender"
     },
     {
+      "doors": 2,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "site",
+      "partLabel": "the site"
+    },
+    {
       "doors": 1,
       "importedBy": [],
       "importedByTests": [
@@ -60,126 +68,51 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 7,
+      "added": 3,
       "assigned": 0,
-      "changed": 14,
+      "changed": 9,
       "moved": 0,
-      "parts": 7,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "import-added",
-        "sentence": "fuzz now imports 3d-prerender.",
-        "subjects": [
-          "fuzz",
-          "3d-prerender"
-        ]
-      },
-      {
-        "kind": "import-added",
-        "sentence": "fuzz now imports foundry.",
-        "subjects": [
-          "fuzz",
-          "foundry"
-        ]
-      },
-      {
-        "kind": "import-added",
-        "sentence": "fuzz now imports pipeline.",
-        "subjects": [
-          "fuzz",
-          "pipeline"
-        ]
-      },
-      {
-        "kind": "import-added",
-        "sentence": "And 2 more new imports between parts.",
-        "subjects": []
-      },
-      {
         "kind": "door",
-        "sentence": "CI's push trigger now also names `fuzz/**`, `pyproject.toml` and `uv.lock`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also runs pipeline/test_hunyuan3d_shape.py, pipeline/test_hunyuan3d_texture.py and tests/.",
+        "sentence": "CI now also runs 3d-prerender/test_render_paths.py, site/astro.config.mjs, site/check-site.mjs and 1 more.",
         "subjects": [
           ".github/workflows/ci.yml",
-          "pipeline/test_hunyuan3d_shape.py",
-          "pipeline/test_hunyuan3d_texture.py",
-          "tests/"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also checks 3d-prerender/texture_patch_region.py, conftest.py, foundry/ and 5 more.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "3d-prerender/texture_patch_region.py",
-          "conftest.py",
-          "foundry/",
-          "fuzz/",
-          "pipeline/foundry_gen.py",
-          "pipeline/foundry_gen_morph.py",
-          "pipeline/foundry_ingest.py",
-          "pipeline/pixelate.py"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 1 more change to a door.",
-        "subjects": []
-      },
-      {
-        "kind": "landing",
-        "sentence": "LICENSE is now also read by pyproject.toml.",
-        "subjects": [
-          "LICENSE",
-          "pyproject.toml"
+          "3d-prerender/test_render_paths.py",
+          "site/astro.config.mjs",
+          "site/check-site.mjs",
+          "site/src/"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "README.md is now also read by pyproject.toml.",
+        "sentence": "3d-prerender/cli.py is now read by 3d-prerender/test_render_paths.py.",
         "subjects": [
-          "README.md",
-          "pyproject.toml"
+          "3d-prerender/cli.py",
+          "3d-prerender/test_render_paths.py"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "pipeline/chars/ is now also read by tests/test_fuzz_corpus.py.",
+        "sentence": "3d-prerender/pack_jury.py is now also read by 3d-prerender/test_render_paths.py.",
         "subjects": [
-          "pipeline/chars/",
-          "tests/test_fuzz_corpus.py"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 3 more new writers and readers of places.",
-        "subjects": []
-      },
-      {
-        "kind": "part",
-        "sentence": "fuzz is a new part, drawn from `fuzz/**`.",
-        "subjects": [
-          "fuzz"
+          "3d-prerender/pack_jury.py",
+          "3d-prerender/test_render_paths.py"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "7 files added and 14 changed content, across 7 parts.",
+        "sentence": "3 files added and 9 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "3d94fda271cf6a289f2ae4335f14f9b31787272a",
-      "generatedAt": "2026-12-05T18:22:44.990Z"
+      "commit": "1d7349c5b7970ae2bbba871b6f28a29db758c160",
+      "generatedAt": "2026-12-08T12:53:51.655Z"
     },
     "unchanged": false
   },
@@ -188,9 +121,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "1d7349c5b7970ae2bbba871b6f28a29db758c160",
+  "commit": "8efec6d292bfab065e664270fb80b85ddaf7c034",
   "defaultBranch": "main",
-  "derived": "11 parts, mostly Python (67 files), GDScript (4), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 6 parts. It deploys a site to GitHub Pages. People run the Godot project.",
+  "derived": "11 parts, mostly Python (69 files), GDScript (4), CSS (2), JavaScript (2), TypeScript (2), Astro (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 7 parts. It deploys a site to GitHub Pages. People run the Godot project.",
   "doors": [
     {
       "checks": [
@@ -220,7 +153,7 @@
         {
           "boundary": "3d-prerender",
           "depth": 0,
-          "files": 2
+          "files": 4
         },
         {
           "boundary": "foundry",
@@ -243,6 +176,11 @@
           "files": 6
         },
         {
+          "boundary": "site",
+          "depth": 0,
+          "files": 6
+        },
+        {
           "boundary": "tests",
           "depth": 0,
           "files": 10
@@ -253,13 +191,17 @@
         "foundry/__init__.py",
         "foundry/cli.py",
         "foundry/db.py",
+        "site/check-site.mjs",
         "tests/",
         "verify.sh",
+        "3d-prerender/test_render_paths.py",
         "pipeline/test_hunyuan3d_shape.py",
-        "pipeline/test_hunyuan3d_texture.py"
+        "pipeline/test_hunyuan3d_texture.py",
+        "site/astro.config.mjs",
+        "site/src/"
       ],
-      "runsCount": 8,
-      "runsMore": 14,
+      "runsCount": 12,
+      "runsMore": 19,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -422,11 +364,11 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-08T12:53:51.655Z",
+  "generatedAt": "2027-01-01T05:28:06.305Z",
   "limits": [
-    "15 writes and 19 reads use paths built at run time and are not named here.",
+    "14 writes and 19 reads use paths built at run time and are not named here.",
     "26 writes go to places this repository does not track, so they are not listed as generated.",
-    "16 writes and 9 reads go to a path their caller passes, not to this repository.",
+    "18 writes and 8 reads go to a path their caller passes, not to this repository.",
     "7 writes go to the directory the command is run in (bakeoff/) or a path their caller passes, not to this repository.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
@@ -464,15 +406,15 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 13,
+  "testFiles": 14,
   "testedBy": {
-    "3d-prerender": 2,
+    "3d-prerender": 3,
     "foundry": 10,
     "pipeline": 2,
     "render-lab": 0
   },
   "testedCodeParts": 4,
-  "unnamedWrites": 15,
+  "unnamedWrites": 14,
   "unread": [
     {
       "place": "preflight/contact-sheet-placeholder.png",

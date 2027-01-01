@@ -4,6 +4,7 @@ Run: python pack_jury.py <pack-dir>   (expects <slug>_sprite/sprite_0.png)
 import argparse, base64, json, urllib.request, concurrent.futures as cf, sys, os
 from pathlib import Path
 import config
+from render_paths import front_png, slug
 
 OLLAMA = config.OLLAMA
 JURY = config.JURY
@@ -14,10 +15,10 @@ ap.add_argument("pack_dir", type=Path, help="pack directory containing <slug>_sp
 args = ap.parse_args()
 PACK = args.pack_dir
 try:
-    SLUGS = [c["slug"] for c in json.loads(config.ROSTER.read_text())]
+    SLUGS = [slug(c["slug"]) for c in json.loads(config.ROSTER.read_text())]
 except FileNotFoundError:
     raise SystemExit(f"ERROR: roster file not found: {config.ROSTER} (set SF_ROSTER to override)")
-except (json.JSONDecodeError, OSError) as e:
+except (ValueError, KeyError, TypeError, OSError) as e:
     raise SystemExit(f"ERROR: roster file malformed or unreadable ({config.ROSTER}): {e}")
 
 PROMPT = ("You are a STRICT 3D game-asset QA reviewer. REFUTE BY DEFAULT.\n"
@@ -29,10 +30,17 @@ PROMPT = ("You are a STRICT 3D game-asset QA reviewer. REFUTE BY DEFAULT.\n"
   "geometry; missing/extra/duplicated limbs; a limb detached; not a single coherent humanoid figure.\n"
   'Respond with STRICT JSON only: {"pass": true|false, "issues": ["short defect", ...]}. JSON only.')
 
+# Validate the whole selected pack before starting any jury request.
+try:
+    FRONTS = {name: front_png(PACK, name) for name in SLUGS}
+except (ValueError, OSError) as exc:
+    raise SystemExit(f"ERROR: invalid front sprite: {exc}")
+
+
 def call(model, slug):
-    img = PACK / f"{slug}_sprite" / "sprite_0.png"
-    if not img.exists(): return {"model": model, "slug": slug, "pass": None, "issues": [], "error": "missing"}
-    b64 = base64.b64encode(img.read_bytes()).decode()
+    img = FRONTS[slug]
+    if img is None: return {"model": model, "slug": slug, "pass": None, "issues": [], "error": "missing"}
+    b64 = base64.b64encode(img).decode()
     payload = {"model": model, "stream": False, "think": False, "messages": [{"role": "user", "content": PROMPT, "images": [b64]}]}
     try:
         req = urllib.request.Request(OLLAMA, json.dumps(payload).encode(), {"Content-Type": "application/json"})

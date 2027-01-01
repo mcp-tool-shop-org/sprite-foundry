@@ -6,6 +6,7 @@ import json, time, uuid, urllib.request
 from pathlib import Path
 from PIL import Image
 import config
+from render_paths import child, comfy_output
 
 COMFY_URL = config.COMFY_URL
 COMFY_OUT = config.COMFY_OUT
@@ -46,16 +47,19 @@ def submit(g, dst):
     for _ in range(config.SUBMIT_TIMEOUT_S):
         hist = json.loads(urllib.request.urlopen(f"{COMFY_URL}/history/{pid}", timeout=30).read())
         if pid in hist and hist[pid].get("outputs"):
-            img = hist[pid]["outputs"]["9"]["images"][0]; src = COMFY_OUT / img["subfolder"] / img["filename"]
+            img = hist[pid]["outputs"]["9"]["images"][0]; src = comfy_output(COMFY_OUT, img)
             for _w in range(120):
-                if src.exists(): Image.open(src).convert("RGB").save(dst); return dst
+                if src.exists():
+                    with Image.open(comfy_output(COMFY_OUT, img), formats=["PNG"]) as rendered:
+                        rendered.convert("RGB").save(dst)
+                    return dst
                 time.sleep(0.5)
         time.sleep(0.5)
     raise RuntimeError("timed out")
 
 succeeded = []; failed = []
 for i, seed in enumerate([770701, 880812, 113344, 556677]):
-    dst = OUT / f"harpooner_side_{i}.png"
+    dst = child(OUT, f"harpooner_side_{i}.png")
     try:
         submit(graph(seed), dst); print(f"  harpooner_side_{i} -> {dst}", flush=True)
         succeeded.append(i)
