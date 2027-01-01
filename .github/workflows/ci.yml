@@ -32,6 +32,36 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  site-accessibility:
+    name: Check handbook contrast in Chrome
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=moderate
+      - run: npm run build
+      - name: Verify light and dark contrast
+        run: |
+          set -euo pipefail
+          ./node_modules/.bin/astro preview --host 127.0.0.1 --port 4321 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          url=http://127.0.0.1:4321/sprite-foundry/
+          curl --retry 15 --retry-delay 1 --retry-connrefused -fsS "$url" -o /dev/null
+          node check-site.mjs "$url"
+
   verify:
     runs-on: ubuntu-latest
     strategy:
