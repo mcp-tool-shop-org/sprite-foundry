@@ -1,4 +1,5 @@
-:root {
+/* Preserve Starlight’s light palette and user theme selection. */
+:root[data-theme="dark"] {
   --sl-color-accent-low: #022c22;
   --sl-color-accent: #34d399;
   --sl-color-accent-high: #6ee7b7;
