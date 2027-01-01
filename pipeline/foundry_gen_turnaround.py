@@ -304,7 +304,10 @@ def make_contact_sheet(pixel_images, config, run_id, out_dir):
 
 def generate_turnaround(config: dict):
     """Generate a turnaround sheet and crop into individual sprites."""
-    subject_id = config["subject_id"]
+    if __package__ in (None, ""):
+        sys.path.insert(0, str(FOUNDRY_ROOT))
+    from foundry.paths import asset_path, identifier
+    subject_id = identifier(config["subject_id"])
     char_name = config["display_name"]
     seed = config["seed"]
     subject_prompt = config["subject_prompt"]
@@ -316,7 +319,7 @@ def generate_turnaround(config: dict):
 
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     run_id = f"{subject_id}_turn_{ts}"
-    out_dir = FOUNDRY_ROOT / "bakeoff" / run_id
+    out_dir = asset_path(FOUNDRY_ROOT, "bakeoff", run_id)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     print(f"\n{'=' * 60}")

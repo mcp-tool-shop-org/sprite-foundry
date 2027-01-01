@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import db
+from .paths import InvalidAssetPath, asset_path, identifier
 
 
 def now_iso() -> str:
@@ -36,6 +37,7 @@ def cmd_init(args):
 
 def cmd_subject_add(args):
     """Register a subject in the foundry."""
+    identifier(args.id)
     conn = db.init_db()
 
     # Check for duplicate
@@ -59,6 +61,8 @@ def cmd_subject_add(args):
 
 def cmd_register_run(args):
     """Register an existing generation run (for backfilling Phase 1 survivors)."""
+    identifier(args.run_id)
+    identifier(args.subject)
     conn = db.init_db()
 
     # Verify subject exists
@@ -109,6 +113,8 @@ def cmd_register_run(args):
 
 def cmd_register_attempt(args):
     """Register an attempt (direction within a run) and its artifacts."""
+    identifier(args.run_id)
+    identifier(args.direction)
     conn = db.init_db()
 
     # Verify run exists
@@ -167,7 +173,7 @@ def cmd_register_attempt(args):
 
 def _resolve_body_class(subject_id: str) -> str | None:
     """Look up body_class from the character config JSON, if it exists."""
-    config_path = db.FOUNDRY_ROOT / "pipeline" / "chars" / f"{subject_id}.json"
+    config_path = asset_path(db.FOUNDRY_ROOT, "pipeline", "chars", identifier(subject_id) + ".json")
     if config_path.exists():
         try:
             with open(config_path) as f:
@@ -292,6 +298,7 @@ def cmd_check(args):
 
 def cmd_review_show(args):
     """Display review status for a run."""
+    identifier(args.run_id)
     conn = db.init_db()
 
     run = conn.execute(
@@ -379,8 +386,7 @@ def cmd_review_show(args):
 
     # Generate run board image
     from . import boards
-    board_dir = db.FOUNDRY_ROOT / "boards"
-    board_path = board_dir / f"run_{args.run_id}.png"
+    board_path = asset_path(db.FOUNDRY_ROOT, "boards", f"run_{identifier(args.run_id)}.png")
     try:
         boards.generate_run_board(conn, args.run_id, board_path)
         print(f"\n  Run board: {board_path}")
@@ -737,10 +743,10 @@ def cmd_attempt_detail(args):
 def cmd_finish_board(args):
     """Generate finish review board for a run."""
     from . import boards
+    identifier(args.run_id)
     conn = db.init_db()
 
-    board_dir = db.FOUNDRY_ROOT / "boards"
-    board_path = board_dir / f"finish_{args.run_id}.png"
+    board_path = asset_path(db.FOUNDRY_ROOT, "boards", f"finish_{identifier(args.run_id)}.png")
 
     try:
         boards.generate_finish_board(conn, args.run_id, board_path)
@@ -1445,6 +1451,7 @@ def cmd_export(args):
     import shutil
     import subprocess
 
+    identifier(args.run_id)
     conn = db.init_db()
     run_id = args.run_id
 
@@ -1455,7 +1462,7 @@ def cmd_export(args):
         conn.close()
         sys.exit(1)
 
-    subject_id = run["subject_id"]
+    subject_id = identifier(run["subject_id"])
     subject = conn.execute("SELECT * FROM subjects WHERE id = ?", (subject_id,)).fetchone()
     display_name = subject["display_name"] if subject else subject_id
 
@@ -1466,7 +1473,7 @@ def cmd_export(args):
            ORDER BY direction""",
         (run_id,),
     ).fetchall()
-    accepted_dirs = {r["direction"] for r in accepted}
+    accepted_dirs = {identifier(r["direction"]) for r in accepted}
     # Map direction -> the finish_accepted attempt id (the gated winner). The
     # partial UNIQUE index guarantees at most one finish_accepted per direction.
     accepted_attempt_by_dir = {r["direction"]: r["id"] for r in accepted}
@@ -1479,7 +1486,7 @@ def cmd_export(args):
         sys.exit(1)
 
     # -- Build export target path --
-    export_root = db.FOUNDRY_ROOT / "exports" / subject_id / run_id
+    export_root = asset_path(db.FOUNDRY_ROOT, "exports", subject_id, run_id)
     if export_root.exists() and not args.overwrite:
         print(f"Error: export already exists at {export_root}")
         print("  Use --overwrite to replace.")
@@ -1487,8 +1494,8 @@ def cmd_export(args):
         sys.exit(1)
 
     # -- Locate source files --
-    bakeoff_dir = db.FOUNDRY_ROOT / "bakeoff" / run_id
-    maps_dir = db.FOUNDRY_ROOT / "bakeoff" / f"{run_id}_maps"
+    bakeoff_dir = asset_path(db.FOUNDRY_ROOT, "bakeoff", run_id)
+    maps_dir = asset_path(db.FOUNDRY_ROOT, "bakeoff", f"{run_id}_maps")
 
     if not bakeoff_dir.exists():
         print(f"Error: bakeoff directory not found: {bakeoff_dir}")
@@ -1866,6 +1873,7 @@ def cmd_ship_export(args):
     import shutil
     import subprocess
 
+    identifier(args.run_id)
     conn = db.init_db()
     run_id = args.run_id
     state = args.state or "new"
@@ -1881,7 +1889,7 @@ def cmd_ship_export(args):
         conn.close()
         sys.exit(1)
 
-    subject_id = run["subject_id"]
+    subject_id = identifier(run["subject_id"])
     subject = conn.execute("SELECT * FROM subjects WHERE id = ?", (subject_id,)).fetchone()
     display_name = subject["display_name"] if subject else subject_id
 
@@ -1895,7 +1903,7 @@ def cmd_ship_export(args):
            ORDER BY direction""",
         (run_id,),
     ).fetchall()
-    accepted_dirs = [r["direction"] for r in accepted]
+    accepted_dirs = [identifier(r["direction"]) for r in accepted]
     accepted_attempt_by_dir = {r["direction"]: r["id"] for r in accepted}
 
     if not accepted_dirs:
@@ -1905,7 +1913,7 @@ def cmd_ship_export(args):
                ORDER BY direction""",
             (run_id,),
         ).fetchall()
-        accepted_dirs = [r["direction"] for r in accepted]
+        accepted_dirs = [identifier(r["direction"]) for r in accepted]
         accepted_attempt_by_dir = {r["direction"]: r["id"] for r in accepted}
 
     if not accepted_dirs:
@@ -1915,9 +1923,11 @@ def cmd_ship_export(args):
         sys.exit(1)
 
     # Export root is per-class (not per-run), states accumulate
-    export_root = db.FOUNDRY_ROOT / "exports" / "ships" / class_slug
-    state_dir = export_root / state / "albedo"
-    preview_dir = export_root / "preview"
+    export_root = asset_path(db.FOUNDRY_ROOT, "exports", "ships", class_slug)
+    state_dir = asset_path(export_root, state, "albedo")
+    preview_dir = asset_path(export_root, "preview")
+    asset_path(preview_dir, f"contact_sheet_{state}.png")
+    asset_path(export_root, "manifest.json")
 
     # Check if this state slot is already populated
     if state_dir.exists() and any(state_dir.iterdir()) and not args.overwrite:
@@ -1926,7 +1936,7 @@ def cmd_ship_export(args):
         conn.close()
         sys.exit(1)
 
-    bakeoff_dir = db.FOUNDRY_ROOT / "bakeoff" / run_id
+    bakeoff_dir = asset_path(db.FOUNDRY_ROOT, "bakeoff", run_id)
     if not bakeoff_dir.exists():
         print(f"Error: bakeoff directory not found: {bakeoff_dir}")
         conn.close()
@@ -2149,7 +2159,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     # subject-add
     p = sub.add_parser("subject-add", help="Register a subject")
-    p.add_argument("id", help="Subject slug (e.g. sera_vale)")
+    p.add_argument("id", type=identifier, help="Subject slug (e.g. sera_vale)")
     p.add_argument("--name", required=True, help="Display name")
     p.add_argument("--role", help="Character role")
     p.add_argument("--consumer", help="Game/project consumer")
@@ -2157,8 +2167,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     # register-run
     p = sub.add_parser("register-run", help="Register a generation run")
-    p.add_argument("run_id", help="Run ID")
-    p.add_argument("--subject", required=True, help="Subject ID")
+    p.add_argument("run_id", type=identifier, help="Run ID")
+    p.add_argument("--subject", type=identifier, required=True, help="Subject ID")
     p.add_argument("--stack", required=True, help="Stack name (e.g. A_v2)")
     p.add_argument("--seed", type=int, required=True, help="Generation seed")
     p.add_argument("--width", type=int, default=576, help="Gen width")
@@ -2169,8 +2179,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     # register-attempt
     p = sub.add_parser("register-attempt", help="Register an attempt within a run")
-    p.add_argument("run_id", help="Run ID")
-    p.add_argument("direction", help="Direction name")
+    p.add_argument("run_id", type=identifier, help="Run ID")
+    p.add_argument("direction", type=identifier, help="Direction name")
     p.add_argument("--seed", type=int, required=True, help="Seed used")
     p.add_argument("--state", help="Initial state (default: generated)")
     p.add_argument("--artifacts", nargs=2, action="append", metavar=("KIND", "PATH"),
@@ -2178,11 +2188,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     # check
     p = sub.add_parser("check", help="Run mechanical gates on a run")
-    p.add_argument("run_id", help="Run ID")
+    p.add_argument("run_id", type=identifier, help="Run ID")
 
     # review show
     p = sub.add_parser("review-show", help="Show review status for a run")
-    p.add_argument("run_id", help="Run ID")
+    p.add_argument("run_id", type=identifier, help="Run ID")
 
     # review accept
     p = sub.add_parser("review-accept", help="Accept an attempt")
@@ -2210,11 +2220,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     # finish-board
     p = sub.add_parser("finish-board", help="Generate finish review board for a run")
-    p.add_argument("run_id", help="Run ID")
+    p.add_argument("run_id", type=identifier, help="Run ID")
 
     # status
     p = sub.add_parser("status", help="Foundry dashboard")
-    p.add_argument("--subject", help="Filter to one subject")
+    p.add_argument("--subject", type=identifier, help="Filter to one subject")
     p.add_argument("--verbose", "-v", action="store_true", help="Show state breakdown")
 
     # story
@@ -2223,32 +2233,32 @@ def build_parser() -> argparse.ArgumentParser:
 
     # lineage
     p = sub.add_parser("lineage", help="Attempt lineage for a run")
-    p.add_argument("run_id", help="Run ID")
-    p.add_argument("--direction", "-d", help="Filter to one direction")
+    p.add_argument("run_id", type=identifier, help="Run ID")
+    p.add_argument("--direction", "-d", type=identifier, help="Filter to one direction")
 
     # winner
     p = sub.add_parser("winner", help="Canonical winner per direction")
-    p.add_argument("run_id", help="Run ID")
+    p.add_argument("run_id", type=identifier, help="Run ID")
     p.add_argument("--verbose", "-v", action="store_true", help="Show full explanations")
 
     # drift
     p = sub.add_parser("drift", help="Failure patterns and pass rates")
-    p.add_argument("run_id", nargs="?", help="Run ID (omit for foundry-wide)")
+    p.add_argument("run_id", type=identifier, nargs="?", help="Run ID (omit for foundry-wide)")
 
     # produce (Phase 4A)
     p = sub.add_parser("produce", help="One-command: maps + finish captures for an accepted run")
-    p.add_argument("run_id", help="Run ID")
+    p.add_argument("run_id", type=identifier, help="Run ID")
 
     # batch-accept (Phase 4A)
     p = sub.add_parser("batch-accept", help="Accept all pending attempts in a run")
-    p.add_argument("run_id", help="Run ID")
+    p.add_argument("run_id", type=identifier, help="Run ID")
     p.add_argument("--stage", choices=["raw", "pixel", "finish"], help="Review stage (auto-detect if omitted)")
     p.add_argument("--note", help="Reviewer note applied to all")
     p.add_argument("--reviewer", help="Reviewer name (default: batch_review)")
 
     # batch-reject (Phase 4A)
     p = sub.add_parser("batch-reject", help="Reject all pending attempts in a run with one code")
-    p.add_argument("run_id", help="Run ID")
+    p.add_argument("run_id", type=identifier, help="Run ID")
     p.add_argument("--code", required=True, help="Decision code applied to all")
     p.add_argument("--stage", choices=["raw", "pixel", "finish"], help="Review stage (auto-detect if omitted)")
     p.add_argument("--note", help="Reviewer note applied to all")
@@ -2256,21 +2266,21 @@ def build_parser() -> argparse.ArgumentParser:
 
     # metrics (Phase 4A)
     p = sub.add_parser("metrics", help="Throughput metrics for a run or the whole foundry")
-    p.add_argument("run_id", nargs="?", help="Run ID (omit for foundry-wide)")
+    p.add_argument("run_id", type=identifier, nargs="?", help="Run ID (omit for foundry-wide)")
 
     # export (Phase 6A)
     p = sub.add_parser("export", help="Export a finish-accepted run as a deterministic asset pack")
-    p.add_argument("run_id", help="Run ID")
+    p.add_argument("run_id", type=identifier, help="Run ID")
     p.add_argument("--overwrite", action="store_true", help="Overwrite existing export")
 
     # ship-check (Ship Lane)
     p = sub.add_parser("ship-check", help="Run ship-specific mechanical gates on a run")
-    p.add_argument("run_id", help="Run ID")
+    p.add_argument("run_id", type=identifier, help="Run ID")
     p.add_argument("--direction-count", type=int, default=8, help="Expected direction count (default: 8)")
 
     # ship-export (Ship Lane)
     p = sub.add_parser("ship-export", help="Export an accepted ship run into 3-state schema")
-    p.add_argument("run_id", help="Run ID")
+    p.add_argument("run_id", type=identifier, help="Run ID")
     p.add_argument("--state", choices=["new", "damaged", "destroyed"], default="new",
                    help="Ship state slot to populate (default: new)")
     p.add_argument("--overwrite", action="store_true", help="Overwrite existing state slot")
@@ -2309,7 +2319,10 @@ def main():
     }
 
     if args.command in commands:
-        commands[args.command](args)
+        try:
+            commands[args.command](args)
+        except InvalidAssetPath as exc:
+            parser.error(str(exc))
     else:
         parser.print_help()
         # No subcommand is a usage error, not success — exit 2 (argparse's

@@ -405,7 +405,10 @@ def generate_morph(config: dict, depth_refs_dir: Path,
                    edge_strength: float = 0.45,
                    edge_end_percent: float = 0.85):
     """Generate 8-direction sprites with morphology control and register in foundry."""
-    subject_id = config["subject_id"]
+    if __package__ in (None, ""):
+        sys.path.insert(0, str(FOUNDRY_ROOT))
+    from foundry.paths import asset_path, identifier
+    subject_id = identifier(config["subject_id"])
     char_name = config["display_name"]
     seed = config["seed"]
     subject_prompt = config["subject_prompt"]
@@ -413,7 +416,7 @@ def generate_morph(config: dict, depth_refs_dir: Path,
 
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     run_id = f"{subject_id}_p5a_{ts}"
-    out_dir = FOUNDRY_ROOT / "bakeoff" / run_id
+    out_dir = asset_path(FOUNDRY_ROOT, "bakeoff", run_id)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     stack_name = "A_v2_morph"

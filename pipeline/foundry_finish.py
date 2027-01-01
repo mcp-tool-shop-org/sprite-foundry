@@ -23,6 +23,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 FOUNDRY_ROOT = Path(__file__).parent.parent
+if __package__ in (None, ""):
+    sys.path.insert(0, str(FOUNDRY_ROOT))
+from foundry.paths import asset_path, identifier
+
 GODOT_PROJECT = FOUNDRY_ROOT / "game" / "godot" / "render-lab"
 
 
@@ -90,10 +94,10 @@ def now_iso() -> str:
 
 def copy_assets(conn, run_id: str, subject_id: str):
     """Copy 48px sprites and normals from foundry artifacts to Godot assets."""
-    sprites_dir = GODOT_PROJECT / "assets" / f"{subject_id}_sprites"
-    normals_dir = GODOT_PROJECT / "assets" / f"{subject_id}_normals"
-    sprites_dir.mkdir(parents=True, exist_ok=True)
-    normals_dir.mkdir(parents=True, exist_ok=True)
+    identifier(run_id)
+    identifier(subject_id)
+    sprites_dir = asset_path(GODOT_PROJECT, "assets", f"{subject_id}_sprites")
+    normals_dir = asset_path(GODOT_PROJECT, "assets", f"{subject_id}_normals")
 
     attempts = conn.execute(
         """SELECT id, direction FROM attempts
@@ -102,10 +106,16 @@ def copy_assets(conn, run_id: str, subject_id: str):
         (run_id,),
     ).fetchall()
 
+    for row in attempts:
+        direction = identifier(row["direction"])
+        asset_path(sprites_dir, f"{direction}.png")
+        asset_path(normals_dir, f"{direction}_normal.png")
+    sprites_dir.mkdir(parents=True, exist_ok=True)
+    normals_dir.mkdir(parents=True, exist_ok=True)
     copied = 0
     for a in attempts:
         aid = a["id"]
-        direction = a["direction"]
+        direction = identifier(a["direction"])
 
         # Copy pixel sprite
         pixel = conn.execute(
@@ -136,6 +146,10 @@ def copy_assets(conn, run_id: str, subject_id: str):
 
 def write_auto_lab(subject_id: str, directions: list[str], screenshot_prefix: str):
     """Write a parameterized auto_lab.gd for the given character and directions."""
+    identifier(subject_id)
+    identifier(screenshot_prefix)
+    for direction in directions:
+        identifier(direction)
     dirs_str = ", ".join(f'"{d}"' for d in directions)
     sprites_path = f"res://assets/{subject_id}_sprites"
     normals_path = f"res://assets/{subject_id}_normals"
@@ -372,7 +386,7 @@ func _process(_delta: float) -> void:
 \telse:
 \t\t_apply_state(STATES[current_state_idx])
 '''
-    script_path = GODOT_PROJECT / "scripts" / "auto_lab.gd"
+    script_path = asset_path(GODOT_PROJECT, "scripts", "auto_lab.gd")
     script_path.write_text(script, encoding="utf-8")
     print(f"  Wrote auto_lab.gd for {subject_id} ({len(directions)} dirs)")
 
@@ -467,7 +481,8 @@ def run_godot_capture(timeout_secs: int = 60):
 
 def register_captures(conn, run_id: str, subject_id: str, screenshot_prefix: str):
     """Register finish captures in the foundry and advance to finish_review_pending."""
-    screenshots_dir = GODOT_PROJECT / "screenshots"
+    identifier(screenshot_prefix)
+    screenshots_dir = asset_path(GODOT_PROJECT, "screenshots")
     from foundry.cli import now_iso
 
     attempts = conn.execute(
@@ -480,11 +495,11 @@ def register_captures(conn, run_id: str, subject_id: str, screenshot_prefix: str
     registered = 0
     for a in attempts:
         aid = a["id"]
-        direction = a["direction"]
+        direction = identifier(a["direction"])
 
         for state in LIGHTING_STATES:
             filename = f"{screenshot_prefix}_{direction}_{state}.png"
-            filepath = screenshots_dir / filename
+            filepath = asset_path(screenshots_dir, filename)
             if filepath.exists():
                 rel_path = str(filepath.relative_to(FOUNDRY_ROOT))
                 conn.execute(
@@ -512,7 +527,7 @@ def register_captures(conn, run_id: str, subject_id: str, screenshot_prefix: str
 
 def run_finish_pipeline(run_id: str):
     """Full finish pipeline for a run."""
-    sys.path.insert(0, str(FOUNDRY_ROOT))
+    identifier(run_id)
     from foundry import db
 
     conn = db.init_db()
@@ -523,7 +538,7 @@ def run_finish_pipeline(run_id: str):
         conn.close()
         return
 
-    subject_id = run["subject_id"]
+    subject_id = identifier(run["subject_id"])
     subject = conn.execute(
         "SELECT display_name FROM subjects WHERE id = ?", (subject_id,)
     ).fetchone()
@@ -557,7 +572,11 @@ def run_finish_pipeline(run_id: str):
     print("\n--- Step 3: Capture sweep ---")
 
     # Ensure screenshots directory exists
-    (GODOT_PROJECT / "screenshots").mkdir(exist_ok=True)
+    screenshots = asset_path(GODOT_PROJECT, "screenshots")
+    for direction in DIRECTIONS:
+        for state in LIGHTING_STATES:
+            asset_path(screenshots, f"{screenshot_prefix}_{direction}_{state}.png")
+    screenshots.mkdir(exist_ok=True)
 
     for batch_start in range(0, len(DIRECTIONS), BATCH_SIZE):
         batch_dirs = DIRECTIONS[batch_start:batch_start + BATCH_SIZE]
@@ -579,7 +598,8 @@ def run_finish_pipeline(run_id: str):
 
     # Summary
     total_expected = len(DIRECTIONS) * len(LIGHTING_STATES)
-    screenshots_dir = GODOT_PROJECT / "screenshots"
+    identifier(screenshot_prefix)
+    screenshots_dir = asset_path(GODOT_PROJECT, "screenshots")
     actual_files = list(screenshots_dir.glob(f"{screenshot_prefix}_*_*.png"))
     print(f"\n  Expected: {total_expected} captures")
     print(f"  Found:    {len(actual_files)} files")
@@ -594,7 +614,7 @@ def run_finish_pipeline(run_id: str):
 
 def main():
     parser = argparse.ArgumentParser(description="Foundry finish capture pipeline")
-    parser.add_argument("--run", required=True, help="Run ID")
+    parser.add_argument("--run", type=identifier, required=True, help="Run ID")
     args = parser.parse_args()
     run_finish_pipeline(args.run)
 
