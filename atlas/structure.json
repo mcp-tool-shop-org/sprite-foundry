@@ -3469,11 +3469,29 @@
         {
           "exports": [
             "generate_view",
+            "load_checkpoint_safe",
             "load_zero123_manual",
             "load_zero123_pipeline",
             "main"
           ],
-          "hash": "4b8ec365de5ed7f316d144c54bf3298fa396db4d6f4778058b7edd20481d64ab",
+          "failurePaths": [
+            {
+              "in": "load_checkpoint_safe",
+              "kind": "raise",
+              "line": 43
+            },
+            {
+              "in": "load_checkpoint_safe",
+              "kind": "raise",
+              "line": 45
+            },
+            {
+              "in": "load_checkpoint_safe",
+              "kind": "raise",
+              "line": 61
+            }
+          ],
+          "hash": "d807a34baebe3857c6cba70ae8d2dfeb475cc3ab2d9cc9f427cd7904fbeccef0",
           "path": "pipeline/zero123_direct.py"
         }
       ],
@@ -3508,7 +3526,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 3,
+      "testedBy": 4,
       "unresolvedSites": 0
     },
     {
@@ -4391,6 +4409,26 @@
           "path": "tests/test_mechanical.py",
           "pytestStyle": true,
           "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_get_device_reflects_cuda_availability",
+            "test_load_checkpoint_safe_passes_safe_load_true_to_custom_loader",
+            "test_load_checkpoint_safe_rejects_missing_and_directory_paths",
+            "test_load_checkpoint_safe_rejects_non_mapping_payload",
+            "test_load_checkpoint_safe_rejects_unsupported_extensions",
+            "test_load_checkpoint_safe_uses_safetensors_loader",
+            "test_load_checkpoint_safe_uses_weights_only_true_for_torch_ckpt",
+            "test_load_zero123_manual_enforces_safe_load_true",
+            "test_load_zero123_pipeline_skips_unsafe_torch_load_and_requires_safetensors"
+          ],
+          "hash": "fe10e5b45d7830caf817d106542468a1e39b5589a66fee8ae937bbe03f85cede",
+          "importsFiles": [
+            "pipeline/zero123_direct.py"
+          ],
+          "path": "tests/test_zero123_checkpoint_safety.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
         }
       ],
       "globs": [
@@ -4603,7 +4641,7 @@
         {
           "boundary": "pipeline",
           "depth": 0,
-          "files": 8
+          "files": 9
         },
         {
           "boundary": "root",
@@ -4618,7 +4656,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 11
+          "files": 12
         }
       ],
       "readers": [],
@@ -4778,7 +4816,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 15,
+          "files": 16,
           "job": "verify",
           "runner": "pytest",
           "step": "Run CPU test suite (with warnings as errors)"
@@ -5142,8 +5180,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "9d301e8d1d6405d29d49a4577fb25ee5ed46dfd9",
-    "tracked": 215
+    "commit": "7f68a4d2b4aa3a090dd1f03148aeefdce61020bc",
+    "tracked": 216
   },
   "landings": [
     {
@@ -5879,6 +5917,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 15,
+  "testFiles": 16,
   "unassigned": []
 }
