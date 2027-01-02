@@ -68,50 +68,35 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 1,
       "assigned": 0,
-      "changed": 8,
+      "changed": 1,
       "moved": 0,
-      "parts": 3,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "landing",
-        "sentence": "game/godot/render-lab/ is now read by pipeline/foundry_finish.py.",
-        "subjects": [
-          "game/godot/render-lab/",
-          "pipeline/foundry_finish.py"
-        ]
-      },
-      {
-        "kind": "origin",
-        "sentence": "render-lab was mixed and is now authored.",
-        "subjects": [
-          "render-lab"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "2 files added and 8 changed content, across 3 parts.",
+        "sentence": "Nothing structural changed since 2027-01-01; 1 file added and 1 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "8efec6d292bfab065e664270fb80b85ddaf7c034",
-      "generatedAt": "2027-01-01T05:28:06.305Z"
+      "commit": "9d301e8d1d6405d29d49a4577fb25ee5ed46dfd9",
+      "generatedAt": "2027-01-01T05:35:50.019Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "9d301e8d1d6405d29d49a4577fb25ee5ed46dfd9",
+  "commit": "7f68a4d2b4aa3a090dd1f03148aeefdce61020bc",
   "defaultBranch": "main",
-  "derived": "11 parts, mostly Python (71 files), GDScript (4), CSS (2), JavaScript (2), TypeScript (2), Astro (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 7 parts. It deploys a site to GitHub Pages. People run the Godot project.",
+  "derived": "11 parts, mostly Python (72 files), GDScript (4), CSS (2), JavaScript (2), TypeScript (2), Astro (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 7 parts. It deploys a site to GitHub Pages. People run the Godot project.",
   "doors": [
     {
       "checks": [
@@ -154,7 +139,7 @@
         {
           "boundary": "pipeline",
           "depth": 0,
-          "files": 8
+          "files": 9
         },
         {
           "boundary": "root",
@@ -169,7 +154,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 11
+          "files": 12
         }
       ],
       "runs": [
@@ -187,7 +172,7 @@
         "site/src/"
       ],
       "runsCount": 12,
-      "runsMore": 20,
+      "runsMore": 21,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -343,7 +328,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T05:35:50.019Z",
+  "generatedAt": "2027-01-02T07:27:02.369Z",
   "limits": [
     "24 writes and 17 reads use paths built at run time and are not named here.",
     "20 writes go to places this repository does not track, so they are not listed as generated.",
@@ -378,11 +363,11 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 15,
+  "testFiles": 16,
   "testedBy": {
     "3d-prerender": 3,
     "foundry": 11,
-    "pipeline": 3,
+    "pipeline": 4,
     "render-lab": 0
   },
   "testedCodeParts": 4,

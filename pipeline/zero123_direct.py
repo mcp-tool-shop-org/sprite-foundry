@@ -8,13 +8,14 @@ Usage:
 """
 
 import argparse
-import torch
-import numpy as np
 from pathlib import Path
+
+import numpy as np
 from PIL import Image
 
 CHECKPOINT = "F:/AI-Models/ComfyUI/models/checkpoints/stable_zero123.ckpt"
-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+COMFY_RUNTIME = "F:/AI-Models/ComfyUI-runtime"
+ALLOWED_CHECKPOINT_SUFFIXES = frozenset({".safetensors", ".ckpt", ".pt", ".pth", ".bin"})
 
 DIRECTIONS = [
     ("front", 0),
@@ -28,44 +29,70 @@ DIRECTIONS = [
 ]
 
 
-def load_zero123_pipeline():
-    """Load Stable Zero123 using the diffusers pipeline."""
-    from diffusers import StableDiffusionImageVariationPipeline
+def _get_device() -> str:
     import torch
 
-    # Load the raw state dict
-    print("Loading checkpoint...")
-    sd = torch.load(CHECKPOINT, map_location="cpu", weights_only=False)
-    if "state_dict" in sd:
-        sd = sd["state_dict"]
+    return "cuda" if torch.cuda.is_available() else "cpu"
 
-    # Stable Zero123 is based on SD 2.1 with custom conditioning
-    # Use the ComfyUI-compatible approach: load via diffusers
+
+def load_checkpoint_safe(checkpoint_path=None, *, loader=None):
+    """Load a Zero123 checkpoint without allowing arbitrary pickle execution."""
+    path = Path(CHECKPOINT if checkpoint_path is None else checkpoint_path)
+    suffix = path.suffix.lower()
+    if suffix not in ALLOWED_CHECKPOINT_SUFFIXES:
+        raise ValueError(f"Unsupported checkpoint format: {suffix or '<none>'}")
+    if not path.is_file():
+        raise FileNotFoundError(f"Checkpoint not found: {path}")
+
+    if loader is not None:
+        sd = loader(str(path), safe_load=True)
+    elif suffix == ".safetensors":
+        from safetensors.torch import load_file
+
+        sd = load_file(str(path), device="cpu")
+    else:
+        import torch
+
+        sd = torch.load(str(path), map_location="cpu", weights_only=True)
+
+    if isinstance(sd, dict) and "state_dict" in sd:
+        sd = sd["state_dict"]
+    if not isinstance(sd, dict):
+        raise TypeError("Checkpoint did not contain a state dict mapping")
+    return sd
+
+
+def load_zero123_pipeline():
+    """Load Stable Zero123 using the diffusers pipeline."""
     from diffusers import DiffusionPipeline
+    import torch
 
     pipe = DiffusionPipeline.from_pretrained(
         "stabilityai/stable-zero123",
         custom_pipeline="zero123",
         torch_dtype=torch.float16,
+        use_safetensors=True,
     )
-    pipe = pipe.to(DEVICE)
+    pipe = pipe.to(_get_device())
     return pipe
 
 
-def load_zero123_manual():
+def load_zero123_manual(checkpoint_path=None):
     """Load Zero123 manually from the checkpoint — no diffusers dependency."""
     import sys
-    sys.path.insert(0, "F:/AI-Models/ComfyUI-runtime")
+    import torch
+
+    if COMFY_RUNTIME and Path(COMFY_RUNTIME).is_dir() and COMFY_RUNTIME not in sys.path:
+        sys.path.insert(0, COMFY_RUNTIME)
 
     from comfy.utils import load_torch_file
     from comfy.model_detection import unet_prefix_from_state_dict, detect_unet_config, model_config_from_unet_config
     from comfy import model_management, model_base, model_patcher
-    import comfy.ops
     import comfy.sd
     import comfy.clip_vision
 
     print("Loading checkpoint via ComfyUI internals...")
-    sd = load_torch_file(CHECKPOINT)
+    sd = load_checkpoint_safe(checkpoint_path, loader=load_torch_file)
 
     # Stash cc_projection BEFORE anything else
     cc_weight = sd["cc_projection.weight"].clone()
@@ -100,16 +127,16 @@ def load_zero123_manual():
         cc_projection_weight=cc_weight,
         cc_projection_bias=cc_bias,
     )
-    print(f"  Stable_Zero123 model created")
+    print("  Stable_Zero123 model created")
 
     # Load weights
     model.load_model_weights(sd, prefix)
-    print(f"  Weights loaded")
+    print("  Weights loaded")
 
     # Load VAE
     vae_sd = {k.replace("first_stage_model.", ""): v for k, v in sd.items() if k.startswith("first_stage_model.")}
     vae = comfy.sd.VAE(sd=vae_sd)
-    print(f"  VAE loaded")
+    print("  VAE loaded")
 
     patcher = model_patcher.ModelPatcher(model, load_device=load_device, offload_device=torch.device("cpu"))
 
@@ -119,10 +146,11 @@ def load_zero123_manual():
 def generate_view(patcher, clipvision, vae, input_image, azimuth, elevation=5.0):
     """Generate a single rotated view."""
     import sys
-    sys.path.insert(0, "F:/AI-Models/ComfyUI-runtime")
+    import torch
+
+    if COMFY_RUNTIME and Path(COMFY_RUNTIME).is_dir() and COMFY_RUNTIME not in sys.path:
+        sys.path.insert(0, COMFY_RUNTIME)
     import comfy.sample
-    import comfy.samplers
-    import comfy.utils
 
     # Prepare image
     img = input_image.convert("RGB").resize((256, 256))
@@ -191,7 +219,7 @@ def main():
         print(f"\n  Generating view at azimuth {args.azimuth}...")
         result = generate_view(patcher, clipvision, vae, input_image, args.azimuth)
         result.save(str(out_dir / "output.png"))
-        print(f"  Saved output.png")
+        print("  Saved output.png")
     else:
         print("Specify --azimuth or --all-views")
 
