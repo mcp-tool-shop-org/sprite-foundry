@@ -1,21 +1,18 @@
 # sprite-foundry: how it works
 
-Mapped at 2027-01-02 from commit 30f494e by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit e380afc by Atlas 1.28.0.
 
 ## What this is
 
-11 parts, mostly Python (73 files), GDScript (4), Astro (2), CSS (2), JavaScript (2), TypeScript (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 7 parts. It deploys a site to GitHub Pages. People run the Godot project.
+11 parts, mostly Python (74 files), GDScript (4), Astro (2), CSS (2), JavaScript (2), TypeScript (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 7 parts. It deploys a site to GitHub Pages. People run the Godot project.
 
-## What changed since 2027-01-02 (7f68a4d)
+## What changed since 2027-01-02 (30f494e)
 
-- site/astro.config.mjs is now read by tests/test_wave_g16_foundry.py.
-- site/src/components/Search.astro is now read by tests/test_wave_g16_foundry.py.
-- site/src/styles/global.css is now read by tests/test_wave_g16_foundry.py.
-- 2 files added and 5 changed content, across 5 parts.
+Nothing structural changed since 2027-01-02; 1 file added and 3 changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push touching 14 paths; or by hand. Runs 3d-prerender/test_texture_patch_region.py, foundry/__init__.py, foundry/cli.py and 22 more; checks 3d-prerender/texture_patch_region.py, CHANGELOG.md, LICENSE and 15 more.
+1. **CI.** On a pull request; on a push touching 14 paths; or by hand. Runs 3d-prerender/test_texture_patch_region.py, foundry/__init__.py, foundry/cli.py and 23 more; checks 3d-prerender/texture_patch_region.py, CHANGELOG.md, LICENSE and 15 more.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`19 1 * * 6`), Saturday at 01:19 UTC; or by hand. Runs no file this map can see.
 4. **the Godot project** (what Godot runs). Starts game/godot/render-lab/scenes/render_lab.tscn.

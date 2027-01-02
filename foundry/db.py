@@ -154,6 +154,21 @@ CREATE TABLE IF NOT EXISTS gate_results (
 
 CREATE INDEX IF NOT EXISTS idx_gate_results_attempt
     ON gate_results(attempt_id);
+
+CREATE INDEX IF NOT EXISTS idx_runs_subject
+    ON runs(subject_id, created_at);
+
+CREATE INDEX IF NOT EXISTS idx_attempts_parent
+    ON attempts(parent_attempt_id);
+
+CREATE INDEX IF NOT EXISTS idx_artifacts_attempt_kind
+    ON artifacts(attempt_id, kind);
+
+CREATE INDEX IF NOT EXISTS idx_reviews_attempt
+    ON reviews(attempt_id, review_type);
+
+CREATE INDEX IF NOT EXISTS idx_finish_captures_attempt
+    ON finish_captures(attempt_id);
 """
 
 

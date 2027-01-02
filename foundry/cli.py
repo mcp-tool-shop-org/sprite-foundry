@@ -322,6 +322,35 @@ def cmd_review_show(args):
 
     attempts = db.get_run_status(conn, args.run_id)
 
+    # Batch-load artifacts, gates, reviews, and finish captures for all attempts in the run
+    attempt_ids = [a["id"] for a in attempts]
+    artifacts_by_attempt = {}
+    gates_by_attempt = {}
+    reviews_by_attempt = {}
+    captures_by_attempt = {}
+    if attempt_ids:
+        placeholders = ",".join("?" for _ in attempt_ids)
+        for row in conn.execute(
+            f"SELECT * FROM artifacts WHERE attempt_id IN ({placeholders}) ORDER BY id",
+            attempt_ids,
+        ).fetchall():
+            artifacts_by_attempt.setdefault(row["attempt_id"], []).append(dict(row))
+        for row in conn.execute(
+            f"SELECT * FROM gate_results WHERE attempt_id IN ({placeholders}) ORDER BY id",
+            attempt_ids,
+        ).fetchall():
+            gates_by_attempt.setdefault(row["attempt_id"], []).append(dict(row))
+        for row in conn.execute(
+            f"SELECT * FROM reviews WHERE attempt_id IN ({placeholders}) ORDER BY id",
+            attempt_ids,
+        ).fetchall():
+            reviews_by_attempt.setdefault(row["attempt_id"], []).append(dict(row))
+        for row in conn.execute(
+            f"SELECT attempt_id, lighting_state FROM finish_captures WHERE attempt_id IN ({placeholders}) ORDER BY id",
+            attempt_ids,
+        ).fetchall():
+            captures_by_attempt.setdefault(row["attempt_id"], []).append(row["lighting_state"])
+
     # Group by direction
     by_dir = {}
     for a in attempts:
@@ -338,13 +367,13 @@ def cmd_review_show(args):
             print(f"\n  {direction} [#{a['id']}] state={a['state']}{parent_str}")
 
             # Show artifacts
-            artifacts = db.get_attempt_artifacts(conn, a["id"])
+            artifacts = artifacts_by_attempt.get(a["id"], [])
             if artifacts:
                 art_kinds = [art["kind"] for art in artifacts]
                 print(f"    artifacts: {', '.join(art_kinds)}")
 
             # Show gate evidence
-            gates = db.get_attempt_gates(conn, a["id"])
+            gates = gates_by_attempt.get(a["id"], [])
             if gates:
                 gate_fails = [g for g in gates if g["result"] == "fail"]
                 if gate_fails:
@@ -354,20 +383,16 @@ def cmd_review_show(args):
                     print(f"    gates: {len(gates)}/{len(gates)} pass")
 
             # Show reviews
-            reviews = db.get_attempt_reviews(conn, a["id"])
+            reviews = reviews_by_attempt.get(a["id"], [])
             for rev in reviews:
                 code_str = f" code={rev['code']}" if rev["code"] else ""
                 note_str = f" -- {rev['note']}" if rev["note"] else ""
                 print(f"    [{rev['review_type']}] {rev['decision']}{code_str}{note_str} (by {rev['reviewer']})")
 
             # Show finish captures
-            captures = conn.execute(
-                "SELECT lighting_state FROM finish_captures WHERE attempt_id = ?",
-                (a["id"],),
-            ).fetchall()
+            captures = captures_by_attempt.get(a["id"], [])
             if captures:
-                states = [c["lighting_state"] for c in captures]
-                print(f"    finish captures: {', '.join(states)}")
+                print(f"    finish captures: {', '.join(captures)}")
 
     # Summary
     state_counts = {}
@@ -556,42 +581,74 @@ def cmd_status(args):
         conn.close()
         return
 
-    # ── Collect per-run data ──────────────────────────────
+    # ── Collect per-run data (batched indexed queries — O(1) SQL round-trips) ──
+    subject_ids = [s["id"] for s in subjects]
+    subj_placeholders = ",".join("?" for _ in subject_ids)
+    all_runs = conn.execute(
+        f"SELECT id, subject_id, stack, seed, created_at FROM runs "
+        f"WHERE subject_id IN ({subj_placeholders}) ORDER BY created_at",
+        subject_ids,
+    ).fetchall()
+    runs_by_subject = {}
+    for run in all_runs:
+        runs_by_subject.setdefault(run["subject_id"], []).append(run)
+
+    run_ids_all = [r["id"] for r in all_runs]
+    attempts_by_run = {}
+    captures_by_run = {}
+    rejects_by_run = {}
+    total_reviews = 0
+    if run_ids_all:
+        run_placeholders = ",".join("?" for _ in run_ids_all)
+        for row in conn.execute(
+            f"SELECT run_id, id, direction, state FROM attempts "
+            f"WHERE run_id IN ({run_placeholders}) ORDER BY direction",
+            run_ids_all,
+        ).fetchall():
+            attempts_by_run.setdefault(row["run_id"], []).append(row)
+
+        for row in conn.execute(
+            f"SELECT a.run_id, COUNT(*) as c FROM finish_captures fc "
+            f"JOIN attempts a ON fc.attempt_id = a.id "
+            f"WHERE a.run_id IN ({run_placeholders}) GROUP BY a.run_id",
+            run_ids_all,
+        ).fetchall():
+            captures_by_run[row["run_id"]] = row["c"]
+
+        for row in conn.execute(
+            f"SELECT a.run_id, r.code, COUNT(*) as c FROM reviews r "
+            f"JOIN attempts a ON r.attempt_id = a.id "
+            f"WHERE a.run_id IN ({run_placeholders}) AND r.decision IN ('fail', 'reject') AND r.code IS NOT NULL "
+            f"GROUP BY a.run_id, r.code ORDER BY a.run_id, c DESC",
+            run_ids_all,
+        ).fetchall():
+            bucket = rejects_by_run.setdefault(row["run_id"], [])
+            if len(bucket) < 3:
+                bucket.append({"code": row["code"], "c": row["c"]})
+
+        total_reviews = conn.execute(
+            f"SELECT COUNT(*) as c FROM reviews r JOIN attempts a ON r.attempt_id = a.id "
+            f"WHERE a.run_id IN ({run_placeholders})",
+            run_ids_all,
+        ).fetchone()["c"]
+
     run_data = []
     for subj in subjects:
-        runs = conn.execute(
-            "SELECT id, stack, seed, created_at FROM runs WHERE subject_id = ? ORDER BY created_at",
-            (subj["id"],),
-        ).fetchall()
-
-        for run in runs:
+        for run in runs_by_subject.get(subj["id"], []):
             rid = run["id"]
-            attempts = conn.execute(
-                "SELECT id, direction, state FROM attempts WHERE run_id = ? ORDER BY direction",
-                (rid,),
-            ).fetchall()
+            attempts = attempts_by_run.get(rid, [])
 
             states = {}
+            finish_dir_set = set()
             for a in attempts:
-                states[a["state"]] = states.get(a["state"], 0) + 1
+                st = a["state"]
+                states[st] = states.get(st, 0) + 1
+                if st == "finish_accepted":
+                    finish_dir_set.add(a["direction"])
 
-            finish_dirs = conn.execute(
-                "SELECT COUNT(DISTINCT direction) as c FROM attempts WHERE run_id = ? AND state = 'finish_accepted'",
-                (rid,),
-            ).fetchone()["c"]
-
-            captures = conn.execute(
-                "SELECT COUNT(*) as c FROM finish_captures fc JOIN attempts a ON fc.attempt_id = a.id WHERE a.run_id = ?",
-                (rid,),
-            ).fetchone()["c"]
-
-            reject_codes = conn.execute(
-                """SELECT r.code, COUNT(*) as c FROM reviews r
-                   JOIN attempts a ON r.attempt_id = a.id
-                   WHERE a.run_id = ? AND r.decision IN ('fail', 'reject') AND r.code IS NOT NULL
-                   GROUP BY r.code ORDER BY c DESC LIMIT 3""",
-                (rid,),
-            ).fetchall()
+            finish_dirs = len(finish_dir_set)
+            captures = captures_by_run.get(rid, 0)
+            reject_codes = rejects_by_run.get(rid, [])
 
             # Determine run phase and next action
             pending_states = {s: n for s, n in states.items() if s in db.REVIEW_PENDING_STATES}
@@ -698,15 +755,6 @@ def cmd_status(args):
     total_captures = sum(r["captures"] for r in run_data)
     total_runs = len(run_data)
     total_subjects = len(subjects)
-    run_ids = [r["run_id"] for r in run_data]
-    if run_ids:
-        placeholders = ",".join("?" for _ in run_ids)
-        total_reviews = conn.execute(
-            f"SELECT COUNT(*) as c FROM reviews r JOIN attempts a ON r.attempt_id = a.id WHERE a.run_id IN ({placeholders})",
-            run_ids,
-        ).fetchone()["c"]
-    else:
-        total_reviews = 0
 
     yield_pct = f"{100 * total_finish / max(total_attempts, 1):.0f}%"
 
@@ -1330,14 +1378,57 @@ def cmd_metrics(args):
     conn = db.init_db()
 
     if args.run_id:
-        runs = conn.execute("SELECT * FROM runs WHERE id = ?", (args.run_id,)).fetchall()
+        runs = conn.execute(
+            "SELECT r.*, s.display_name FROM runs r LEFT JOIN subjects s ON r.subject_id = s.id WHERE r.id = ?",
+            (args.run_id,),
+        ).fetchall()
     else:
-        runs = conn.execute("SELECT * FROM runs ORDER BY created_at").fetchall()
+        runs = conn.execute(
+            "SELECT r.*, s.display_name FROM runs r LEFT JOIN subjects s ON r.subject_id = s.id ORDER BY r.created_at"
+        ).fetchall()
 
     if not runs:
         print("No runs found.")
         conn.close()
         return
+
+    run_ids = [r["id"] for r in runs]
+    placeholders = ",".join("?" for _ in run_ids)
+    attempts_by_run = {}
+    for row in conn.execute(
+        f"SELECT run_id, id, direction, state, parent_attempt_id, regen_reason, created_at "
+        f"FROM attempts WHERE run_id IN ({placeholders})",
+        run_ids,
+    ).fetchall():
+        attempts_by_run.setdefault(row["run_id"], []).append(row)
+
+    captures_by_run = {
+        row["run_id"]: row["c"]
+        for row in conn.execute(
+            f"SELECT a.run_id, COUNT(*) as c FROM finish_captures fc "
+            f"JOIN attempts a ON fc.attempt_id = a.id "
+            f"WHERE a.run_id IN ({placeholders}) GROUP BY a.run_id",
+            run_ids,
+        ).fetchall()
+    }
+    reviews_by_run = {
+        row["run_id"]: row["c"]
+        for row in conn.execute(
+            f"SELECT a.run_id, COUNT(*) as c FROM reviews r "
+            f"JOIN attempts a ON r.attempt_id = a.id "
+            f"WHERE a.run_id IN ({placeholders}) GROUP BY a.run_id",
+            run_ids,
+        ).fetchall()
+    }
+    reject_codes_by_run = {}
+    for row in conn.execute(
+        f"SELECT a.run_id, r.code, COUNT(*) as c FROM reviews r "
+        f"JOIN attempts a ON r.attempt_id = a.id "
+        f"WHERE a.run_id IN ({placeholders}) AND r.decision IN ('fail', 'reject') AND r.code IS NOT NULL "
+        f"GROUP BY a.run_id, r.code ORDER BY a.run_id, c DESC",
+        run_ids,
+    ).fetchall():
+        reject_codes_by_run.setdefault(row["run_id"], []).append(row)
 
     print(f"\n{'=' * 70}")
     print("THROUGHPUT METRICS")
@@ -1352,26 +1443,15 @@ def cmd_metrics(args):
     for run in runs:
         rid = run["id"]
         sid = run["subject_id"]
+        char_name = run["display_name"] if run["display_name"] else sid
 
-        subject = conn.execute(
-            "SELECT display_name FROM subjects WHERE id = ?", (sid,)
-        ).fetchone()
-        char_name = subject["display_name"] if subject else sid
-
-        attempts = conn.execute(
-            "SELECT id, direction, state, parent_attempt_id, regen_reason, created_at FROM attempts WHERE run_id = ?",
-            (rid,),
-        ).fetchall()
-
+        attempts = attempts_by_run.get(rid, [])
         if not attempts:
             continue
 
         n_attempts = len(attempts)
         n_regens = sum(1 for a in attempts if a["parent_attempt_id"] is not None)
-        accepted_dirs = conn.execute(
-            "SELECT COUNT(DISTINCT direction) as c FROM attempts WHERE run_id = ? AND state = 'finish_accepted'",
-            (rid,),
-        ).fetchone()["c"]
+        accepted_dirs = len({a["direction"] for a in attempts if a["state"] == "finish_accepted"})
 
         rejected = [a for a in attempts if a["state"] in db.TERMINAL_FAIL_STATES]
         n_rejected = len(rejected)
@@ -1379,26 +1459,9 @@ def cmd_metrics(args):
         # Attempts per accepted direction
         apd = f"{n_attempts / max(accepted_dirs, 1):.1f}" if accepted_dirs else "n/a"
 
-        # Finish captures
-        captures = conn.execute(
-            "SELECT COUNT(*) as c FROM finish_captures fc JOIN attempts a ON fc.attempt_id = a.id WHERE a.run_id = ?",
-            (rid,),
-        ).fetchone()["c"]
-
-        # Reviews count
-        reviews = conn.execute(
-            "SELECT COUNT(*) as c FROM reviews r JOIN attempts a ON r.attempt_id = a.id WHERE a.run_id = ?",
-            (rid,),
-        ).fetchone()["c"]
-
-        # Reject codes
-        reject_codes = conn.execute(
-            """SELECT code, COUNT(*) as c FROM reviews r
-               JOIN attempts a ON r.attempt_id = a.id
-               WHERE a.run_id = ? AND r.decision IN ('fail', 'reject') AND r.code IS NOT NULL
-               GROUP BY code ORDER BY c DESC""",
-            (rid,),
-        ).fetchall()
+        captures = captures_by_run.get(rid, 0)
+        reviews = reviews_by_run.get(rid, 0)
+        reject_codes = reject_codes_by_run.get(rid, [])
 
         print(f"\n  {char_name} ({rid})")
         print(f"    Attempts: {n_attempts}  Accepted dirs: {accepted_dirs}/8  Attempts/dir: {apd}")
