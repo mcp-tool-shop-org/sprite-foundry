@@ -14,7 +14,7 @@ export const config: SiteConfig = {
     headlineAccent: 'for 2.5D RPGs.',
     description: 'Generate, review, and export 8-direction pixel sprites with normal and depth maps — all from a single CLI.',
     primaryCta: { href: '#usage', label: 'Get started' },
-    secondaryCta: { href: '#features', label: 'See the pipeline' },
+    secondaryCta: { href: 'handbook/', label: 'Read the Handbook' },
     previews: [
       { label: 'Clone', code: 'git clone https://github.com/mcp-tool-shop-org/sprite-foundry.git' },
       { label: 'Init', code: 'python -m foundry init' },
