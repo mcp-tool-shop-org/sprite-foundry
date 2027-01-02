@@ -1,18 +1,18 @@
 # sprite-foundry: how it works
 
-Mapped at 2027-01-02 from commit e380afc by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit d188e42 by Atlas 1.28.0.
 
 ## What this is
 
-11 parts, mostly Python (74 files), GDScript (4), Astro (2), CSS (2), JavaScript (2), TypeScript (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 7 parts. It deploys a site to GitHub Pages. People run the Godot project.
+11 parts, mostly Python (75 files), GDScript (4), Astro (2), CSS (2), JavaScript (2), TypeScript (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 7 parts. It deploys a site to GitHub Pages. People run the Godot project.
 
-## What changed since 2027-01-02 (30f494e)
+## What changed since 2027-01-02 (e380afc)
 
-Nothing structural changed since 2027-01-02; 1 file added and 3 changed content.
+Nothing structural changed since 2027-01-02; 1 file added and 1 changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push touching 14 paths; or by hand. Runs 3d-prerender/test_texture_patch_region.py, foundry/__init__.py, foundry/cli.py and 23 more; checks 3d-prerender/texture_patch_region.py, CHANGELOG.md, LICENSE and 15 more.
+1. **CI.** On a pull request; on a push touching 14 paths; or by hand. Runs 3d-prerender/test_texture_patch_region.py, foundry/__init__.py, foundry/cli.py and 24 more; checks 3d-prerender/texture_patch_region.py, CHANGELOG.md, LICENSE and 15 more.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`19 1 * * 6`), Saturday at 01:19 UTC; or by hand. Runs no file this map can see.
 4. **the Godot project** (what Godot runs). Starts game/godot/render-lab/scenes/render_lab.tscn.
@@ -68,7 +68,7 @@ These are candidates from names and call order, not a judgement.
 
 ## Hand-authored
 
-People write .github/, the repository root and site/. The data in pipeline/chars/ is written by no code this map names; 24 writes with paths built at run time may land here.
+People write .github/, the repository root and site/. The data in pipeline/chars/ is written by no code this map names; 23 writes with paths built at run time may land here.
 
 ## Where to start
 
@@ -78,7 +78,7 @@ Read those in order to follow one pull request end to end.
 
 ## What this map cannot see
 
-- 24 writes and 17 reads use paths built at run time and are not named here.
+- 23 writes and 17 reads use paths built at run time and are not named here.
 - 20 writes go to places this repository does not track, so they are not listed as generated.
 - 25 writes and 11 reads go to a path their caller passes, not to this repository.
 - 7 writes go to the directory the command is run in (bakeoff/) or a path their caller passes, not to this repository.

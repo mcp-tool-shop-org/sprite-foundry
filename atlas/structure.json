@@ -2257,7 +2257,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 13,
+      "testedBy": 14,
       "unresolvedSites": 0
     },
     {
@@ -2359,7 +2359,7 @@
       "dynamicReads": 3,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
-      "dynamicWrites": 19,
+      "dynamicWrites": 18,
       "entryPoints": [],
       "externals": 0,
       "files": [
@@ -2920,6 +2920,7 @@
             "get_image",
             "main",
             "make_depth_workflow",
+            "make_maps_workflow",
             "make_normal_workflow",
             "pixelate_map",
             "queue_prompt",
@@ -2930,70 +2931,75 @@
             {
               "in": "check_comfy_reachable",
               "kind": "except",
-              "line": 77
+              "line": 111
             },
             {
               "in": "check_comfy_reachable",
               "kind": "raise",
-              "line": 78
+              "line": 112
             },
             {
               "in": "_check_history_status",
               "kind": "raise",
-              "line": 97
+              "line": 131
             },
             {
               "in": "wait_for_completion",
               "kind": "except",
-              "line": 112
-            },
-            {
-              "in": "wait_for_completion",
-              "kind": "raise",
-              "line": 113
-            },
-            {
-              "in": "wait_for_completion",
-              "kind": "except",
-              "line": 114
+              "line": 147
             },
             {
               "in": "wait_for_completion",
               "kind": "raise",
-              "line": 117
+              "line": 148
             },
             {
               "in": "wait_for_completion",
               "kind": "except",
-              "line": 121
+              "line": 149
             },
             {
               "in": "wait_for_completion",
               "kind": "raise",
-              "line": 124
+              "line": 152
+            },
+            {
+              "in": "wait_for_completion",
+              "kind": "except",
+              "line": 156
+            },
+            {
+              "in": "wait_for_completion",
+              "kind": "raise",
+              "line": 163
             },
             {
               "in": "derive_maps",
               "kind": "except",
-              "line": 237
+              "line": 316
             },
             {
               "in": "derive_maps",
               "kind": "except",
-              "line": 280
+              "line": 363
             },
             {
               "in": "derive_maps",
               "kind": "except",
-              "line": 315
+              "line": 375
             },
             {
               "in": "derive_maps",
               "kind": "except",
-              "line": 347
+              "line": 391
+            },
+            {
+              "in": "derive_maps",
+              "kind": "except",
+              "line": 404
             }
           ],
-          "hash": "8729290a1b56a55020529947119412ddbc59ac72f4237ff2ce2e11029331903f",
+          "hash": "f93f49a95ef64e1a716bd659171dcbff21df50807a3da8edb11232b59c837781",
           "importOrder": [
             "foundry/__init__.py",
             "foundry/db.py",
@@ -3510,7 +3516,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 5,
+      "testedBy": 6,
       "unresolvedSites": 0
     },
     {
@@ -4344,6 +4350,23 @@
         },
         {
           "exports": [
+            "sqlite_connect",
+            "test_derive_maps_pipelines_8_unified_workflows_and_hashes_in_memory",
+            "test_make_maps_workflow_unifies_normal_and_depth_from_one_load",
+            "test_wait_for_completion_uses_adaptive_backoff_and_detects_errors"
+          ],
+          "hash": "c870d300b0597b2ed05df1260a602e4410dc82e0add52b482732264ffecb2fe4",
+          "importsFiles": [
+            "foundry/__init__.py",
+            "foundry/db.py",
+            "pipeline/foundry_maps.py"
+          ],
+          "path": "tests/test_foundry_maps.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
             "test_fuzz_corpus_inputs_do_not_crash",
             "test_fuzz_uniform_garment_percentile_100_no_nan",
             "test_real_repo_character_configs_parse_through_fuzz_target",
@@ -4700,7 +4723,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 14
+          "files": 15
         }
       ],
       "readers": [],
@@ -4860,7 +4883,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 18,
+          "files": 19,
           "job": "verify",
           "runner": "pytest",
           "step": "Run CPU test suite (with warnings as errors)"
@@ -5224,8 +5247,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "e380afc05d5c7c1ec6c98466bb579402f80cf88c",
-    "tracked": 219
+    "commit": "d188e42bd3bbf51cccb6275e38df22cf73db00f2",
+    "tracked": 220
   },
   "landings": [
     {
@@ -5997,6 +6020,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 18,
+  "testFiles": 19,
   "unassigned": []
 }
