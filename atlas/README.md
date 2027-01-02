@@ -1,19 +1,21 @@
 # sprite-foundry: how it works
 
-Mapped at 2027-01-02 from commit d188e42 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 1d5dfd9 by Atlas 1.28.0.
 
 ## What this is
 
 11 parts, mostly Python (75 files), GDScript (4), Astro (2), CSS (2), JavaScript (2), TypeScript (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 7 parts. It deploys a site to GitHub Pages. People run the Godot project.
 
-## What changed since 2027-01-02 (e380afc)
+## What changed since 2027-01-02 (d188e42)
 
-Nothing structural changed since 2027-01-02; 1 file added and 1 changed content.
+- CI's push trigger now also names `main`.
+- Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.
+- 2 files changed content, across 1 part.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push touching 14 paths; or by hand. Runs 3d-prerender/test_texture_patch_region.py, foundry/__init__.py, foundry/cli.py and 24 more; checks 3d-prerender/texture_patch_region.py, CHANGELOG.md, LICENSE and 15 more.
-2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
+1. **CI.** On a pull request; on a push to main touching 14 paths; or by hand. Runs 3d-prerender/test_texture_patch_region.py, foundry/__init__.py, foundry/cli.py and 24 more; checks 3d-prerender/texture_patch_region.py, CHANGELOG.md, LICENSE and 15 more.
+2. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`19 1 * * 6`), Saturday at 01:19 UTC; or by hand. Runs no file this map can see.
 4. **the Godot project** (what Godot runs). Starts game/godot/render-lab/scenes/render_lab.tscn.
 
@@ -27,7 +29,7 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on a push to main or by hand.
 
 **OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
