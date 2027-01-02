@@ -68,33 +68,47 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 1,
+      "changed": 2,
       "moved": 0,
-      "parts": 2,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI's push trigger now also names `main`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.",
+        "subjects": [
+          ".github/workflows/pages.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2027-01-02; 1 file added and 1 changed content.",
+        "sentence": "2 files changed content, across 1 part.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "e380afc05d5c7c1ec6c98466bb579402f80cf88c",
-      "generatedAt": "2027-01-02T13:00:00.371Z"
+      "commit": "d188e42bd3bbf51cccb6275e38df22cf73db00f2",
+      "generatedAt": "2027-01-02T13:43:32.069Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "d188e42bd3bbf51cccb6275e38df22cf73db00f2",
+  "commit": "1d5dfd990626f8922c608eebc433b15230884097",
   "defaultBranch": "main",
   "derived": "11 parts, mostly Python (75 files), GDScript (4), Astro (2), CSS (2), JavaScript (2), TypeScript (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 7 parts. It deploys a site to GitHub Pages. People run the Godot project.",
   "doors": [
@@ -177,7 +191,7 @@
       "stages": [],
       "triggers": [
         "on a pull request",
-        "on a push touching 14 paths",
+        "on a push to main touching 14 paths",
         "or by hand"
       ]
     },
@@ -204,10 +218,11 @@
       "runsCount": 2,
       "runsMore": 0,
       "sends": [
-        "deploys the site"
+        "deploys the site on a push to main or by hand"
       ],
       "stages": [],
       "triggers": [
+        "on a pull request to main touching 2 paths",
         "on a push to main touching 2 paths",
         "or by hand"
       ]
@@ -328,7 +343,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T13:43:32.069Z",
+  "generatedAt": "2027-01-02T14:21:55.363Z",
   "limits": [
     "23 writes and 17 reads use paths built at run time and are not named here.",
     "20 writes go to places this repository does not track, so they are not listed as generated.",

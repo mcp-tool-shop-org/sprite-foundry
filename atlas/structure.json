@@ -13,11 +13,11 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "e6b49deb09ebb202258585a150765fbacfb5277121220a137c91f4dd7d594f94",
+          "hash": "6bb06f7fc81bc516f91017fa18f57c62066ef752616dfc4cdc8d63bd2de228bf",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "3acb66c1cd8f7b22d0d61ca593a4231992f5d67c98d4d8bb1ed9c29d3f46d6ba",
+          "hash": "e6d1e1043993a07f598c277f159fa1dffd4b7c539fcd41e354e0ace7907348b7",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -4894,6 +4894,9 @@
           "event": "pull_request"
         },
         {
+          "branches": [
+            "main"
+          ],
           "event": "push",
           "paths": [
             ".github/workflows/**",
@@ -4956,6 +4959,26 @@
       ],
       "elsewhere": [],
       "file": ".github/workflows/pages.yml",
+      "gated": [
+        {
+          "jobs": [
+            "build",
+            "deploy"
+          ],
+          "pushes": false,
+          "sends": [
+            "deploysPages"
+          ],
+          "stages": [],
+          "when": {
+            "branches": [
+              "main"
+            ],
+            "byHand": true,
+            "event": "push"
+          }
+        }
+      ],
       "jobs": [
         {
           "basis": "declared",
@@ -5043,7 +5066,7 @@
       "runsCount": 2,
       "secrets": [],
       "sends": {
-        "deploysPages": true,
+        "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
         "opensIssuesOnFailure": false,
@@ -5054,6 +5077,16 @@
       },
       "stages": [],
       "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request",
+          "paths": [
+            ".github/workflows/pages.yml",
+            "site/**"
+          ]
+        },
         {
           "branches": [
             "main"
@@ -5247,7 +5280,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "d188e42bd3bbf51cccb6275e38df22cf73db00f2",
+    "commit": "1d5dfd990626f8922c608eebc433b15230884097",
     "tracked": 220
   },
   "landings": [
