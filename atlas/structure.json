@@ -293,15 +293,15 @@
             {
               "in": "main",
               "kind": "raise",
-              "line": 357
+              "line": 401
             },
             {
               "in": "main",
               "kind": "raise",
-              "line": 448
+              "line": 492
             }
           ],
-          "hash": "910c610f453d14574c6ce37ca3c496b87b3757fa22ee2f4dd064cd06d45dd56b",
+          "hash": "dde9db54e5ed5402cd2b983f04df6b41b11d07c54e0846d4a1f4f0cd9f7322a5",
           "importsFiles": [
             "3d-prerender/uv_rasterize.py"
           ],
@@ -2207,7 +2207,7 @@
             "gate_single_subject",
             "run_all_gates"
           ],
-          "hash": "22fda74760445f388ac77c5616913c001f19c7b50868f3b7f10b4b53aedfea57",
+          "hash": "668840840573f37eed515f91b7dac7a774de4abfe52cdd61faf9442cab05318a",
           "importsFiles": [
             "foundry/__init__.py",
             "foundry/db.py"
@@ -2278,7 +2278,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 11,
+      "testedBy": 12,
       "unresolvedSites": 0
     },
     {
@@ -2476,65 +2476,70 @@
             {
               "in": "validate_godot_exe",
               "kind": "raise",
-              "line": 70
+              "line": 69
             },
             {
               "in": "run_godot_import",
               "kind": "except",
-              "line": 415
+              "line": 414
             },
             {
               "in": "run_godot_import",
               "kind": "raise",
-              "line": 417
+              "line": 416
             },
             {
               "in": "run_godot_import",
               "kind": "except",
-              "line": 421
+              "line": 420
             },
             {
               "in": "run_godot_import",
               "kind": "raise",
-              "line": 423
+              "line": 422
             },
             {
               "in": "run_godot_import",
               "kind": "raise",
-              "line": 429
+              "line": 428
             },
             {
               "in": "run_godot_capture",
               "kind": "except",
-              "line": 451
+              "line": 450
             },
             {
               "in": "run_godot_capture",
               "kind": "raise",
-              "line": 453
+              "line": 452
             },
             {
               "in": "run_godot_capture",
               "kind": "except",
-              "line": 457
+              "line": 456
             },
             {
               "in": "run_godot_capture",
               "kind": "raise",
-              "line": 459
+              "line": 458
             },
             {
               "in": "run_godot_capture",
               "kind": "raise",
-              "line": 466
+              "line": 465
+            },
+            {
+              "in": "run_finish_pipeline",
+              "kind": "raise",
+              "line": 531
             },
             {
               "in": "run_finish_pipeline",
               "kind": "except",
-              "line": 552
+              "line": 553
             }
           ],
-          "hash": "58b2611db456adac93467a1eaad2f8e6e38dff68f7744f8ac74dde8c754612ea",
+          "hash": "bd99bd9c7b400ba755891ceef91efc1b9c06025e7d786066613e8cc9d4009bd1",
           "importOrder": [
             "foundry/paths.py",
             "foundry/cli.py",
@@ -3526,7 +3531,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 4,
+      "testedBy": 5,
       "unresolvedSites": 0
     },
     {
@@ -3864,7 +3869,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "3f2b1d238ce9426a3b18f842d99332fb6fadc492a0a8ecc3814b47fece2aa084",
+          "hash": "31a820a8ad3f47f4afbb2889f7d6b05df5b8c67736f2b3869054f0e9fac5102a",
           "importNames": [
             {
               "form": "import",
@@ -3950,6 +3955,30 @@
         {
           "hash": "aa84aa067e107432aaf152903b7146dbd0a92e3f7b59ca0b8eb76cd84aac6504",
           "path": "site/package.json"
+        },
+        {
+          "hash": "4fdf93a980df4305adc6e8f3c3aa505e4543efdf7b7b9b58f6f93b90844822f4",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/components/Search.astro",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
+          "path": "site/src/components/Search.astro"
         },
         {
           "constantOnly": true,
@@ -4143,7 +4172,7 @@
           "path": "site/src/site-config.ts"
         },
         {
-          "hash": "7688405aae27cae714db3b9d91be44d29857bd8c09c3fbd0ccdd4c69cbd74519",
+          "hash": "2835c7356cc54d9e3cfe33346763dc7cd96cadeb14f09b5e189997b1112d8048",
           "path": "site/src/styles/global.css"
         },
         {
@@ -4412,6 +4441,27 @@
         },
         {
           "exports": [
+            "test_foundry_finish_defaults_to_single_godot_capture_for_all_directions",
+            "test_run_all_gates_decodes_each_artifact_once_with_identical_evidence",
+            "test_run_all_gates_handles_missing_and_rgb_artifacts",
+            "test_site_wcag_overrides_for_border_contrast_search_and_tables"
+          ],
+          "hash": "dad540326538a23924c0e85b59951ab5ff1b7819f0ac8172e7a7542ab61434fa",
+          "importsFiles": [
+            "foundry/__init__.py",
+            "foundry/db.py",
+            "foundry/mechanical.py",
+            "pipeline/foundry_finish.py"
+          ],
+          "names": [
+            "site/astro.config.mjs"
+          ],
+          "path": "tests/test_wave_g16_foundry.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
             "test_get_device_reflects_cuda_availability",
             "test_load_checkpoint_safe_passes_safe_load_true_to_custom_loader",
             "test_load_checkpoint_safe_rejects_missing_and_directory_paths",
@@ -4651,12 +4701,12 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 12
+          "files": 13
         }
       ],
       "readers": [],
@@ -4816,7 +4866,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 16,
+          "files": 17,
           "job": "verify",
           "runner": "pytest",
           "step": "Run CPU test suite (with warnings as errors)"
@@ -4952,7 +5002,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 6
         }
       ],
       "readers": [],
@@ -5180,8 +5230,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "7f68a4d2b4aa3a090dd1f03148aeefdce61020bc",
-    "tracked": 216
+    "commit": "30f494edd066bddc801b0fc1a98c94f7a7b82ca0",
+    "tracked": 218
   },
   "landings": [
     {
@@ -5800,6 +5850,30 @@
     {
       "readers": [
         {
+          "by": "tests/test_wave_g16_foundry.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/astro.config.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_wave_g16_foundry.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/components/Search.astro",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "site/astro.config.mjs",
           "call": "content-collection",
           "confidence": "ast"
@@ -5817,6 +5891,18 @@
         }
       ],
       "target": "site/src/content/docs/handbook",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_wave_g16_foundry.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/styles/global.css",
       "writers": []
     }
   ],
@@ -5917,6 +6003,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 16,
+  "testFiles": 17,
   "unassigned": []
 }

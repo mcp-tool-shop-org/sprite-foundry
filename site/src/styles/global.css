@@ -1,4 +1,10 @@
 @import "tailwindcss";
 @import "@mcptoolshop/site-theme/styles/theme.css";
 @source "../../node_modules/@mcptoolshop/site-theme";
-@theme { --color-accent: #34d399; }
+@theme {
+  --color-accent: #34d399;
+  /* WCAG 2.2 SC 1.4.11 Non-text Contrast (>= 3:1 against #09090b surface: #71717a is 4.26:1) */
+  --color-edge: #71717a;
+}
+
+.grid > .rounded-2xl { min-width: 0; }

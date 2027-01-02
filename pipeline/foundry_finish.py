@@ -18,14 +18,13 @@ import os
 import shutil
 import subprocess
 import sys
-import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 FOUNDRY_ROOT = Path(__file__).parent.parent
 if __package__ in (None, ""):
     sys.path.insert(0, str(FOUNDRY_ROOT))
-from foundry.paths import asset_path, identifier
+from foundry.paths import asset_path, identifier  # noqa: E402
 
 GODOT_PROJECT = FOUNDRY_ROOT / "game" / "godot" / "render-lab"
 
@@ -84,8 +83,8 @@ DIRECTIONS = [
 
 LIGHTING_STATES = ["baseline", "moonlight", "torch", "moon_particles_depth"]
 
-# Process in batches of 2 to stay within Godot's quit-after timeout
-BATCH_SIZE = 2
+# Capture all 8 directions in a single Godot process by default (avoids 4x cold-start overhead).
+BATCH_SIZE = len(DIRECTIONS)
 
 
 def now_iso() -> str:
@@ -421,7 +420,7 @@ def run_godot_import():
     except subprocess.TimeoutExpired as e:
         print("TIMEOUT")
         raise RuntimeError(
-            f"Godot import pass timed out after 30s. Godot may have hung on import."
+            "Godot import pass timed out after 30s. Godot may have hung on import."
         ) from e
 
     if result.returncode != 0:
@@ -525,9 +524,11 @@ def register_captures(conn, run_id: str, subject_id: str, screenshot_prefix: str
     print(f"  Advanced {advanced} attempts to finish_review_pending")
 
 
-def run_finish_pipeline(run_id: str):
+def run_finish_pipeline(run_id: str, batch_size: int = BATCH_SIZE):
     """Full finish pipeline for a run."""
     identifier(run_id)
+    if batch_size < 1:
+        raise ValueError(f"batch_size must be >= 1, got {batch_size}")
     from foundry import db
 
     conn = db.init_db()
@@ -578,22 +579,23 @@ def run_finish_pipeline(run_id: str):
             asset_path(screenshots, f"{screenshot_prefix}_{direction}_{state}.png")
     screenshots.mkdir(exist_ok=True)
 
-    for batch_start in range(0, len(DIRECTIONS), BATCH_SIZE):
-        batch_dirs = DIRECTIONS[batch_start:batch_start + BATCH_SIZE]
+    for batch_start in range(0, len(DIRECTIONS), batch_size):
+        batch_dirs = DIRECTIONS[batch_start:batch_start + batch_size]
         print(f"\n  Batch: {', '.join(batch_dirs)}")
 
         write_auto_lab(subject_id, batch_dirs, screenshot_prefix)
         # run_godot_capture raises on a missing binary / non-zero exit / process
         # timeout, so a 0 here means Godot launched and exited cleanly but the
         # scene produced no captures — a slow-render retry is legitimate.
-        captures = run_godot_capture(timeout_secs=90)
+        capture_timeout = max(90, 20 * len(batch_dirs))
+        captures = run_godot_capture(timeout_secs=capture_timeout)
 
         if captures == 0:
-            print(f"  WARNING: No captures in this batch! Retrying with longer timeout...")
-            captures = run_godot_capture(timeout_secs=120)
+            print("  WARNING: No captures in this batch! Retrying with longer timeout...")
+            captures = run_godot_capture(timeout_secs=capture_timeout + 30)
 
     # Step 4: Register captures
-    print(f"\n--- Step 4: Register captures ---")
+    print("\n--- Step 4: Register captures ---")
     register_captures(conn, run_id, subject_id, screenshot_prefix)
 
     # Summary
@@ -615,8 +617,14 @@ def run_finish_pipeline(run_id: str):
 def main():
     parser = argparse.ArgumentParser(description="Foundry finish capture pipeline")
     parser.add_argument("--run", type=identifier, required=True, help="Run ID")
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=BATCH_SIZE,
+        help="Directions per Godot capture process (default: all 8 in one run)",
+    )
     args = parser.parse_args()
-    run_finish_pipeline(args.run)
+    run_finish_pipeline(args.run, batch_size=args.batch_size)
 
 
 if __name__ == "__main__":
