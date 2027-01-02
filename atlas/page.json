@@ -68,35 +68,59 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 2,
       "assigned": 0,
-      "changed": 1,
+      "changed": 5,
       "moved": 0,
-      "parts": 2,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "landing",
+        "sentence": "site/astro.config.mjs is now read by tests/test_wave_g16_foundry.py.",
+        "subjects": [
+          "site/astro.config.mjs",
+          "tests/test_wave_g16_foundry.py"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "site/src/components/Search.astro is now read by tests/test_wave_g16_foundry.py.",
+        "subjects": [
+          "site/src/components/Search.astro",
+          "tests/test_wave_g16_foundry.py"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "site/src/styles/global.css is now read by tests/test_wave_g16_foundry.py.",
+        "subjects": [
+          "site/src/styles/global.css",
+          "tests/test_wave_g16_foundry.py"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2027-01-01; 1 file added and 1 changed content.",
+        "sentence": "2 files added and 5 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "9d301e8d1d6405d29d49a4577fb25ee5ed46dfd9",
-      "generatedAt": "2027-01-01T05:35:50.019Z"
+      "commit": "7f68a4d2b4aa3a090dd1f03148aeefdce61020bc",
+      "generatedAt": "2027-01-02T07:27:02.369Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "7f68a4d2b4aa3a090dd1f03148aeefdce61020bc",
+  "commit": "30f494edd066bddc801b0fc1a98c94f7a7b82ca0",
   "defaultBranch": "main",
-  "derived": "11 parts, mostly Python (72 files), GDScript (4), CSS (2), JavaScript (2), TypeScript (2), Astro (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 7 parts. It deploys a site to GitHub Pages. People run the Godot project.",
+  "derived": "11 parts, mostly Python (73 files), GDScript (4), Astro (2), CSS (2), JavaScript (2), TypeScript (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 7 parts. It deploys a site to GitHub Pages. People run the Godot project.",
   "doors": [
     {
       "checks": [
@@ -149,12 +173,12 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 12
+          "files": 13
         }
       ],
       "runs": [
@@ -172,7 +196,7 @@
         "site/src/"
       ],
       "runsCount": 12,
-      "runsMore": 21,
+      "runsMore": 22,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -194,7 +218,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 6
         }
       ],
       "runs": [
@@ -328,7 +352,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T07:27:02.369Z",
+  "generatedAt": "2027-01-02T09:50:40.048Z",
   "limits": [
     "24 writes and 17 reads use paths built at run time and are not named here.",
     "20 writes go to places this repository does not track, so they are not listed as generated.",
@@ -363,11 +387,11 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 16,
+  "testFiles": 17,
   "testedBy": {
     "3d-prerender": 3,
-    "foundry": 11,
-    "pipeline": 4,
+    "foundry": 12,
+    "pipeline": 5,
     "render-lab": 0
   },
   "testedCodeParts": 4,

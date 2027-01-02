@@ -1,0 +1,31 @@
+---
+import DefaultSearch from '@astrojs/starlight/components/Search.astro';
+---
+
+<DefaultSearch {...Astro.props} />
+<script is:inline>
+  (() => {
+    const applyA11yFixes = () => {
+      // WCAG 2.2 SC 2.5.3 Label in Name: hide visual shortcut <kbd> from accessibility tree
+      // so button[data-open-modal] accessible name ("Search") matches its visible label.
+      document.querySelectorAll('button[data-open-modal] kbd').forEach((el) => {
+        el.setAttribute('aria-hidden', 'true');
+      });
+      // WCAG 2.2 SC 2.1.1 Keyboard: make horizontally scrollable handbook tables focusable.
+      document.querySelectorAll('.sl-markdown-content table').forEach((tbl) => {
+        if (!tbl.hasAttribute('tabindex')) {
+          tbl.setAttribute('tabindex', '0');
+          tbl.setAttribute('role', 'region');
+          if (!tbl.hasAttribute('aria-label')) {
+            tbl.setAttribute('aria-label', 'Scrollable data table');
+          }
+        }
+      });
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', applyA11yFixes, { once: true });
+    } else {
+      applyA11yFixes();
+    }
+  })();
+</script>

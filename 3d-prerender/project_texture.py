@@ -166,9 +166,26 @@ def project(pos: torch.Tensor, cx: float, cy: float, side: float,
     return torch.stack([px, py], dim=-1)
 
 
+def _prepare_target_silhouette(
+    fg: torch.Tensor, res: int = 1024, box=None
+) -> torch.Tensor:
+    """Downsample and flatten the concept foreground mask once per calibration region."""
+    if box is not None:
+        x0, y0, x1, y1 = box
+        fgm = torch.zeros_like(fg)
+        fgm[y0:y1, x0:x1] = fg[y0:y1, x0:x1]
+    else:
+        fgm = fg
+    b = torch.nn.functional.interpolate(
+        fgm.float()[None, None], size=(res, res), mode="area"
+    )[0, 0] > 0.5
+    return b.reshape(-1)
+
+
 def silhouette_iou(pos: torch.Tensor, cx: float, cy: float, side: float,
                    fg: torch.Tensor, img_w: int, img_h: int, res: int = 1024,
-                   box=None) -> float:
+                   box=None, *, _target_flat: torch.Tensor | None = None,
+                   _a_buf: torch.Tensor | None = None) -> float:
     """IoU between the mesh's front projection and the concept's foreground mask.
 
     `box` restricts the objective to an (x0, y0, x1, y1) region of the concept. The body
@@ -179,21 +196,21 @@ def silhouette_iou(pos: torch.Tensor, cx: float, cy: float, side: float,
     the face. Restricting the objective to the head buys face registration at the cost of a
     few pixels on the body, which is the right trade when the face is the deliverable.
     """
-    uvp = project(pos, cx, cy, side, img_w, img_h)
-    inb = ((uvp[:, 0] >= 0) & (uvp[:, 0] < img_w) & (uvp[:, 1] >= 0) & (uvp[:, 1] < img_h))
-    fgm = fg
+    px = cx + pos[:, 0] * side
+    py = cy - pos[:, 1] * side
+    inb = (px >= 0) & (px < img_w) & (py >= 0) & (py < img_h)
     if box is not None:
         x0, y0, x1, y1 = box
-        inb = inb & (uvp[:, 0] >= x0) & (uvp[:, 0] < x1) & (uvp[:, 1] >= y0) & (uvp[:, 1] < y1)
-        fgm = torch.zeros_like(fg)
-        fgm[y0:y1, x0:x1] = fg[y0:y1, x0:x1]
-    gx = (uvp[:, 0] / img_w * res).long().clamp(0, res - 1)
-    gy = (uvp[:, 1] / img_h * res).long().clamp(0, res - 1)
-    a = torch.zeros(res * res, dtype=torch.bool, device=pos.device)
-    a[(gy[inb] * res + gx[inb])] = True
-    b = torch.nn.functional.interpolate(
-        fgm.float()[None, None], size=(res, res), mode="area")[0, 0] > 0.5
-    b = b.reshape(-1)
+        inb = inb & (px >= x0) & (px < x1) & (py >= y0) & (py < y1)
+    gx = (px[inb] * (res / img_w)).long().clamp(0, res - 1)
+    gy = (py[inb] * (res / img_h)).long().clamp(0, res - 1)
+    if _a_buf is not None:
+        a = _a_buf
+        a.zero_()
+    else:
+        a = torch.zeros(res * res, dtype=torch.bool, device=pos.device)
+    a[gy * res + gx] = True
+    b = _target_flat if _target_flat is not None else _prepare_target_silhouette(fg, res=res, box=box)
     inter = (a & b).sum().item()
     union = (a | b).sum().item()
     return inter / max(union, 1)
@@ -284,7 +301,14 @@ def main() -> None:
     # --- calibrate: refine the mapping by silhouette IoU -----------------------------
     fg_t = torch.as_tensor(fg, device=dev)
     front = pos[nrm[:, 2] > 0]                       # only the camera-facing shell
-    iou0 = silhouette_iou(front, cx, cy, side, fg_t, iw, ih)
+    front_xy = front[:, :2].contiguous()
+    cal_res = 1024
+    target_body = _prepare_target_silhouette(fg_t, res=cal_res)
+    a_buf = torch.empty(cal_res * cal_res, dtype=torch.bool, device=dev)
+    iou0 = silhouette_iou(
+        front_xy, cx, cy, side, fg_t, iw, ih, res=cal_res,
+        _target_flat=target_body, _a_buf=a_buf,
+    )
     best = (iou0, cx, cy, side)
     if not args.no_refine:
         # Coarse-to-fine. A single coarse pass is not enough and the failure is quiet: the
@@ -300,10 +324,15 @@ def main() -> None:
                 for ds in (0.0, -step, step):
                     for dx in (0.0, -step, step):
                         for dy in (0.0, -step, step):
+                            if ds == 0.0 and dx == 0.0 and dy == 0.0:
+                                continue
                             s2 = best[3] * (1 + ds)
                             c2x = best[1] + dx * best[3]
                             c2y = best[2] + dy * best[3]
-                            v = silhouette_iou(front, c2x, c2y, s2, fg_t, iw, ih)
+                            v = silhouette_iou(
+                                front_xy, c2x, c2y, s2, fg_t, iw, ih, res=cal_res,
+                                _target_flat=target_body, _a_buf=a_buf,
+                            )
                             if v > best[0] + 1e-6:
                                 best = (v, c2x, c2y, s2)
                                 improved = True
@@ -312,10 +341,17 @@ def main() -> None:
 
     if args.align_head:
         # Head box = the top of the projected silhouette, in concept pixels.
-        uvh = project(front, cx, cy, side, iw, ih)
+        uvh = project(front_xy, cx, cy, side, iw, ih)
         top = float(uvh[:, 1].min())
         hb = (0, max(int(top) - 8, 0), iw, min(int(top + 0.20 * side), ih))
-        hbest = (silhouette_iou(front, cx, cy, side, fg_t, iw, ih, box=hb), cx, cy, side)
+        target_head = _prepare_target_silhouette(fg_t, res=cal_res, box=hb)
+        hbest = (
+            silhouette_iou(
+                front_xy, cx, cy, side, fg_t, iw, ih, res=cal_res, box=hb,
+                _target_flat=target_head, _a_buf=a_buf,
+            ),
+            cx, cy, side,
+        )
         print(f"[cal ] head box y[{hb[1]}:{hb[3]}]  head IoU before: {hbest[0]:.4f}")
         for step in (0.01, 0.0025, 0.000625):
             improved = True
@@ -324,14 +360,22 @@ def main() -> None:
                 for ds in (0.0, -step, step):
                     for dx in (0.0, -step, step):
                         for dy in (0.0, -step, step):
+                            if ds == 0.0 and dx == 0.0 and dy == 0.0:
+                                continue
                             s2 = hbest[3] * (1 + ds)
                             c2x = hbest[1] + dx * hbest[3]
                             c2y = hbest[2] + dy * hbest[3]
-                            v = silhouette_iou(front, c2x, c2y, s2, fg_t, iw, ih, box=hb)
+                            v = silhouette_iou(
+                                front_xy, c2x, c2y, s2, fg_t, iw, ih, res=cal_res, box=hb,
+                                _target_flat=target_head, _a_buf=a_buf,
+                            )
                             if v > hbest[0] + 1e-6:
                                 hbest = (v, c2x, c2y, s2); improved = True
-        print(f"[cal ] head IoU after : {hbest[0]:.4f}  "
-              f"(body IoU now {silhouette_iou(front, hbest[1], hbest[2], hbest[3], fg_t, iw, ih):.4f})")
+        final_body_iou = silhouette_iou(
+            front_xy, hbest[1], hbest[2], hbest[3], fg_t, iw, ih, res=cal_res,
+            _target_flat=target_body, _a_buf=a_buf,
+        )
+        print(f"[cal ] head IoU after : {hbest[0]:.4f}  (body IoU now {final_body_iou:.4f})")
         _, cx, cy, side = hbest
     print(f"[cal ] final centre=({cx:.1f},{cy:.1f}) side={side:.1f} px "
           f"({side/1.0:.1f} px per world unit)")

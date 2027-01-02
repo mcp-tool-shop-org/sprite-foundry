@@ -19,6 +19,9 @@ export default defineConfig({
         { label: 'Handbook', items: [{ autogenerate: { directory: 'handbook' } }] },
       ],
       customCss: ['./src/styles/starlight-custom.css'],
+      components: {
+        Search: './src/components/Search.astro',
+      },
       disable404Route: true,
     }),
   ],
