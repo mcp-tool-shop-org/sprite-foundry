@@ -9,6 +9,8 @@ Usage:
 """
 
 import argparse
+import hashlib
+import io
 import json
 import sys
 import time
@@ -69,6 +71,38 @@ def make_depth_workflow(image_filename: str, prefix: str) -> dict:
     }
 
 
+def make_maps_workflow(image_filename: str, prefix: str) -> dict:
+    """Single ComfyUI workflow producing both normal (node 3) and depth (node 5) maps."""
+    return {
+        "1": {"class_type": "LoadImage", "inputs": {"image": image_filename}},
+        "2": {
+            "class_type": "MiDaS-NormalMapPreprocessor",
+            "inputs": {
+                "image": ["1", 0],
+                "a": 6.283185307179586,
+                "bg_threshold": 0.1,
+                "resolution": 768,
+            },
+        },
+        "3": {
+            "class_type": "SaveImage",
+            "inputs": {"images": ["2", 0], "filename_prefix": f"{prefix}_normal"},
+        },
+        "4": {
+            "class_type": "DepthAnythingPreprocessor",
+            "inputs": {
+                "image": ["1", 0],
+                "ckpt_name": "depth_anything_vitl14.pth",
+                "resolution": 768,
+            },
+        },
+        "5": {
+            "class_type": "SaveImage",
+            "inputs": {"images": ["4", 0], "filename_prefix": f"{prefix}_depth"},
+        },
+    }
+
+
 def check_comfy_reachable():
     """Fail fast if ComfyUI is not reachable, before processing directions (F-007)."""
     try:
@@ -97,9 +131,10 @@ def _check_history_status(prompt_id, entry):
         raise RuntimeError(f"ComfyUI execution error for prompt {prompt_id[:8]}: {detail}")
 
 
-def wait_for_completion(prompt_id, timeout=180):
+def wait_for_completion(prompt_id, timeout=180, poll_initial=0.1, poll_max=0.5):
     start = time.time()
     connect_failures = 0
+    interval = poll_initial
     while time.time() - start < timeout:
         try:
             with urlopen(f"{COMFY_URL}/history/{prompt_id}", timeout=HTTP_TIMEOUT) as resp:
@@ -120,7 +155,11 @@ def wait_for_completion(prompt_id, timeout=180):
                 ) from e
         except Exception:
             pass
-        time.sleep(2)
+        remaining = timeout - (time.time() - start)
+        if remaining <= 0:
+            break
+        time.sleep(min(interval, remaining))
+        interval = min(poll_max, interval * 1.5)
     raise TimeoutError(f"Prompt {prompt_id} timed out after {timeout}s")
 
 
@@ -196,6 +235,46 @@ def pixelate_map(raw_img: Image.Image, target: int) -> Image.Image:
     return cropped.resize((target, target), Image.NEAREST)
 
 
+def _save_and_register_map(
+    conn,
+    attempt_id: int,
+    maps_dir: Path,
+    direction: str,
+    map_kind: str,
+    img_data: bytes,
+    asset_path_fn,
+    now_iso_fn,
+) -> None:
+    """Save raw + pixelated map PNGs and register both using in-memory hashing and sizes."""
+    raw_path = asset_path_fn(maps_dir, f"{direction}_{map_kind}_raw.png")
+    raw_path.write_bytes(img_data)
+    raw_hash = hashlib.sha256(img_data).hexdigest()
+
+    with Image.open(io.BytesIO(img_data)) as raw_img:
+        raw_w, raw_h = raw_img.size
+        px_img = pixelate_map(raw_img, SPRITE_TARGET)
+
+    px_buf = io.BytesIO()
+    px_img.save(px_buf, format="PNG")
+    px_bytes = px_buf.getvalue()
+    px_path = asset_path_fn(maps_dir, f"{direction}_{map_kind}.png")
+    px_path.write_bytes(px_bytes)
+    px_hash = hashlib.sha256(px_bytes).hexdigest()
+    px_w, px_h = px_img.size
+
+    ts = now_iso_fn()
+    for kind, p, w, h, digest in (
+        (f"{map_kind}_raw", raw_path, raw_w, raw_h, raw_hash),
+        (map_kind, px_path, px_w, px_h, px_hash),
+    ):
+        rel = str(p.relative_to(FOUNDRY_ROOT))
+        conn.execute(
+            """INSERT INTO artifacts (attempt_id, kind, path, width, height, hash, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?)""",
+            (attempt_id, kind, rel, w, h, digest, ts),
+        )
+
+
 def derive_maps(run_id: str):
     """Derive normal + depth maps for a run and register in foundry."""
     # Import foundry modules
@@ -203,7 +282,7 @@ def derive_maps(run_id: str):
     from foundry import db
     from foundry.paths import asset_path, identifier
     identifier(run_id)
-    from foundry.cli import hash_file, now_iso
+    from foundry.cli import now_iso
 
     conn = db.init_db()
 
@@ -251,9 +330,9 @@ def derive_maps(run_id: str):
     print(f"Output: {maps_dir}")
     print(f"{'=' * 60}\n")
 
-    normal_count = 0
-    depth_count = 0
-
+    # Stage 1: upload raws and queue one unified normal+depth workflow per direction
+    # up front so ComfyUI pipelines GPU execution without stalling on local I/O.
+    queued: list[tuple[int, str, str]] = []
     for attempt in attempts:
         aid = attempt["id"]
         direction = identifier(attempt["direction"])
@@ -273,75 +352,53 @@ def derive_maps(run_id: str):
             print(f"  [{direction}] SKIP -- raw file missing: {raw_path}")
             continue
 
-        # Upload raw to ComfyUI
-        print(f"  [{direction}] uploading...", end=" ", flush=True)
+        # Upload raw & queue unified normal+depth workflow
+        print(f"  [{direction}] uploading & queueing...", end=" ", flush=True)
         try:
             uploaded_name = upload_image(raw_path)
-        except Exception as e:
-            print(f"UPLOAD FAIL: {e}")
-            continue
-        print(f"OK", end="")
-
-        # Normal map
-        print(f" | normal...", end=" ", flush=True)
-        try:
-            wf = make_normal_workflow(uploaded_name, f"{prefix}_{direction}")
+            wf = make_maps_workflow(uploaded_name, f"{prefix}_{direction}")
             resp = queue_prompt(wf)
-            history = wait_for_completion(resp["prompt_id"])
-            img_info = history["outputs"]["3"]["images"][0]
+            queued.append((aid, direction, resp["prompt_id"]))
+            print("OK")
+        except Exception as e:
+            print(f"QUEUE FAIL: {e}")
+            continue
+
+    normal_count = 0
+    depth_count = 0
+
+    # Stage 2: collect outputs from queued prompts and save/register in memory.
+    for aid, direction, prompt_id in queued:
+        print(f"  [{direction}] collecting...", end=" ", flush=True)
+        try:
+            history = wait_for_completion(prompt_id)
+        except Exception as e:
+            print(f"FAIL({e})")
+            continue
+
+        outputs = history.get("outputs", {})
+
+        # Normal map (node 3)
+        print("normal...", end=" ", flush=True)
+        try:
+            img_info = outputs["3"]["images"][0]
             img_data = get_image(img_info["filename"], img_info.get("subfolder", ""))
-
-            normal_raw_path = asset_path(maps_dir, f"{direction}_normal_raw.png")
-            with open(normal_raw_path, "wb") as f:
-                f.write(img_data)
-
-            normal_raw = Image.open(normal_raw_path)
-            normal_px = pixelate_map(normal_raw, SPRITE_TARGET)
-            normal_px_path = asset_path(maps_dir, f"{direction}_normal.png")
-            normal_px.save(str(normal_px_path))
-
-            # Register artifacts
-            for kind, p in [("normal_raw", normal_raw_path), ("normal", normal_px_path)]:
-                rel = str(p.relative_to(FOUNDRY_ROOT))
-                img_obj = Image.open(p)
-                conn.execute(
-                    """INSERT INTO artifacts (attempt_id, kind, path, width, height, hash, created_at)
-                       VALUES (?, ?, ?, ?, ?, ?, ?)""",
-                    (aid, kind, rel, img_obj.size[0], img_obj.size[1], hash_file(p), now_iso()),
-                )
-
+            _save_and_register_map(
+                conn, aid, maps_dir, direction, "normal", img_data, asset_path, now_iso
+            )
             normal_count += 1
             print("OK", end="")
         except Exception as e:
             print(f"FAIL({e})", end="")
 
-        # Depth map
-        print(f" | depth...", end=" ", flush=True)
+        # Depth map (node 5)
+        print(" | depth...", end=" ", flush=True)
         try:
-            wf = make_depth_workflow(uploaded_name, f"{prefix}_{direction}")
-            resp = queue_prompt(wf)
-            history = wait_for_completion(resp["prompt_id"])
-            img_info = history["outputs"]["3"]["images"][0]
+            img_info = outputs["5"]["images"][0]
             img_data = get_image(img_info["filename"], img_info.get("subfolder", ""))
-
-            depth_raw_path = asset_path(maps_dir, f"{direction}_depth_raw.png")
-            with open(depth_raw_path, "wb") as f:
-                f.write(img_data)
-
-            depth_raw = Image.open(depth_raw_path)
-            depth_px = pixelate_map(depth_raw, SPRITE_TARGET)
-            depth_px_path = asset_path(maps_dir, f"{direction}_depth.png")
-            depth_px.save(str(depth_px_path))
-
-            for kind, p in [("depth_raw", depth_raw_path), ("depth", depth_px_path)]:
-                rel = str(p.relative_to(FOUNDRY_ROOT))
-                img_obj = Image.open(p)
-                conn.execute(
-                    """INSERT INTO artifacts (attempt_id, kind, path, width, height, hash, created_at)
-                       VALUES (?, ?, ?, ?, ?, ?, ?)""",
-                    (aid, kind, rel, img_obj.size[0], img_obj.size[1], hash_file(p), now_iso()),
-                )
-
+            _save_and_register_map(
+                conn, aid, maps_dir, direction, "depth", img_data, asset_path, now_iso
+            )
             depth_count += 1
             print("OK")
         except Exception as e:
