@@ -117,6 +117,56 @@ def attempt_story(conn: sqlite3.Connection, attempt_id: int) -> dict:
 
 # ── 2D.2: Lineage Chain ────────────────────────────────────
 
+def _build_lineage_chain(
+    conn: sqlite3.Connection,
+    attempts: list[sqlite3.Row],
+) -> list[dict]:
+    """Attach batched gate and review summaries to a sequence of attempt rows."""
+    if not attempts:
+        return []
+    attempt_ids = [a["id"] for a in attempts]
+    placeholders = ",".join("?" for _ in attempt_ids)
+
+    gates_by_attempt: dict[int, list[sqlite3.Row]] = {}
+    for g in conn.execute(
+        f"SELECT attempt_id, gate_name, result FROM gate_results WHERE attempt_id IN ({placeholders}) ORDER BY id",
+        attempt_ids,
+    ).fetchall():
+        gates_by_attempt.setdefault(g["attempt_id"], []).append(g)
+
+    reviews_by_attempt: dict[int, list[sqlite3.Row]] = {}
+    for r in conn.execute(
+        f"SELECT attempt_id, review_type, decision, code FROM reviews WHERE attempt_id IN ({placeholders}) ORDER BY id",
+        attempt_ids,
+    ).fetchall():
+        reviews_by_attempt.setdefault(r["attempt_id"], []).append(r)
+
+    chain = []
+    for raw in attempts:
+        a = dict(raw)
+        aid = a["id"]
+        gates = gates_by_attempt.get(aid, [])
+        gate_pass = sum(1 for g in gates if g["result"] == "pass")
+        gate_fail = sum(1 for g in gates if g["result"] == "fail")
+        gate_fail_names = [g["gate_name"] for g in gates if g["result"] == "fail"]
+
+        reviews = reviews_by_attempt.get(aid, [])
+        reject_codes = [r["code"] for r in reviews if r["decision"] in ("fail", "reject") and r["code"]]
+        accept_types = [r["review_type"] for r in reviews if r["decision"] in ("pass", "accept")]
+        is_winner = a["state"] == "finish_accepted"
+
+        chain.append(dict(
+            **a,
+            gate_pass=gate_pass,
+            gate_fail=gate_fail,
+            gate_fail_names=gate_fail_names,
+            reject_codes=reject_codes,
+            accept_types=accept_types,
+            is_winner=is_winner,
+        ))
+    return chain
+
+
 def direction_lineage(conn: sqlite3.Connection, run_id: str, direction: str) -> list[dict]:
     """
     Get all attempts for a direction in a run, ordered by creation.
@@ -132,37 +182,7 @@ def direction_lineage(conn: sqlite3.Connection, run_id: str, direction: str) -> 
            ORDER BY id""",
         (run_id, direction),
     ).fetchall()
-
-    chain = []
-    for a in attempts:
-        a = dict(a)
-        aid = a["id"]
-
-        # Gate summary
-        gates = db.get_attempt_gates(conn, aid)
-        gate_pass = sum(1 for g in gates if g["result"] == "pass")
-        gate_fail = sum(1 for g in gates if g["result"] == "fail")
-        gate_fail_names = [g["gate_name"] for g in gates if g["result"] == "fail"]
-
-        # Review summary
-        reviews = db.get_attempt_reviews(conn, aid)
-        reject_codes = [r["code"] for r in reviews if r["decision"] in ("fail", "reject") and r["code"]]
-        accept_types = [r["review_type"] for r in reviews if r["decision"] in ("pass", "accept")]
-
-        # Is this the winner?
-        is_winner = a["state"] == "finish_accepted"
-
-        chain.append(dict(
-            **a,
-            gate_pass=gate_pass,
-            gate_fail=gate_fail,
-            gate_fail_names=gate_fail_names,
-            reject_codes=reject_codes,
-            accept_types=accept_types,
-            is_winner=is_winner,
-        ))
-
-    return chain
+    return _build_lineage_chain(conn, attempts)
 
 
 def run_lineage_summary(conn: sqlite3.Connection, run_id: str) -> dict:
@@ -176,14 +196,22 @@ def run_lineage_summary(conn: sqlite3.Connection, run_id: str) -> dict:
     if not run:
         raise ValueError(f"Run '{run_id}' not found")
 
-    directions = {}
-    for d in db.DIRECTIONS:
-        chain = direction_lineage(conn, run_id, d)
-        directions[d] = chain
+    all_attempts = conn.execute(
+        """SELECT id, direction, state, seed, parent_attempt_id,
+                  regen_reason, regen_note, created_at
+           FROM attempts
+           WHERE run_id = ?
+           ORDER BY id""",
+        (run_id,),
+    ).fetchall()
+    enriched = _build_lineage_chain(conn, all_attempts)
+    by_dir: dict[str, list[dict]] = {d: [] for d in db.DIRECTIONS}
+    for entry in enriched:
+        by_dir.setdefault(entry["direction"], []).append(entry)
 
     return dict(
         run=dict(run),
-        directions=directions,
+        directions=by_dir,
     )
 
 
